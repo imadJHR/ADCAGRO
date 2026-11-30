@@ -1,16 +1,19 @@
-
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useRef } from "react";
 import { useDroneScrub } from "@/hooks/useDroneScrub";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface DronesVideoProps {
+  locale: Locale;
   src?: string;
   poster?: string;
 }
 
 export default function DronesVideo({
+  locale,
   src,
   poster,
 }: DronesVideoProps) {
@@ -56,7 +59,7 @@ export default function DronesVideo({
           }
         >
           {!poster && (
-            <span>Aerial Technology Experience</span>
+            <span>{tr(locale, "Aerial Technology Experience")}</span>
           )}
         </div>
       )}
@@ -65,11 +68,9 @@ export default function DronesVideo({
 
       <div className="adc-drones-video-meta">
         <span>
-          <i />
-          Aerial Operations
-        </span>
+          <i />{tr(locale, "Aerial Operations")}</span>
 
-        <span>ADC — Precision Agriculture</span>
+        <span>{tr(locale, "ADC — Precision Agriculture")}</span>
       </div>
 
       <div className="adc-drones-crosshair">

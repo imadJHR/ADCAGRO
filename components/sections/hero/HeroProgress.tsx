@@ -1,13 +1,16 @@
+import { tr, type Locale } from "@/lib/i18n";
 import type { CSSProperties } from "react";
 import { ArrowDown } from "lucide-react";
 
 interface HeroProgressProps {
+  locale: Locale;
   progress?: number;
   chapter?: number;
   totalChapters?: number;
 }
 
 export default function HeroProgress({
+  locale,
   progress = 0,
   chapter = 1,
   totalChapters = 9,
@@ -36,7 +39,7 @@ export default function HeroProgress({
       </span>
 
       <div className="adc-progress-scroll">
-        <span>Scroll to explore</span>
+        <span>{tr(locale, "Scroll to explore")}</span>
         <ArrowDown size={16} strokeWidth={1.5} />
       </div>
     </div>

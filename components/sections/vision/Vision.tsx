@@ -1,4 +1,6 @@
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -29,7 +31,7 @@ function GrowthArtwork() {
   );
 }
 
-export default function Vision() {
+export default function Vision({ locale }: { locale: Locale }) {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
     const section = ref.current;
@@ -57,41 +59,41 @@ export default function Vision() {
     <section ref={ref} id="vision" className="adc-vision" aria-labelledby="adc-vision-title">
       <div className="adc-container adc-vision-inner">
         <div className="adc-vision-meta">
-          <span>08 — Our Vision</span>
+          <span>{tr(locale, "08 — Our Vision")}</span>
           <span className="adc-vision-chapter">08 <i /> 09</span>
         </div>
         <div className="adc-vision-heading">
           <div>
-            <span className="adc-vision-kicker">A perspective beyond today</span>
-            <h2 id="adc-vision-title">Cultivating <span>tomorrow.</span></h2>
+            <span className="adc-vision-kicker">{tr(locale, "A perspective beyond today")}</span>
+            <h2 id="adc-vision-title">{tr(locale, "Cultivating")}{" "}<span>{tr(locale, "tomorrow.")}</span></h2>
           </div>
           <div className="adc-vision-emblem">
             <GrowthArtwork />
-            <span>ADC / GROWTH IN BALANCE</span>
+            <span>{tr(locale, "ADC / GROWTH IN BALANCE")}</span>
           </div>
         </div>
         <figure className="adc-vision-figure">
           <div className="adc-vision-photo">
-            <Image src="/images/vision/land.jpg" alt="Illustrative cultivated agricultural landscape" fill loading="lazy" sizes="(max-width: 767px) 90vw, 90vw" />
-            <div className="adc-vision-photo-caption"><span>THE LAND</span><span>THE NEXT GENERATION</span></div>
+            <Image src="/images/vision/land.jpg" alt={tr(locale, "Illustrative cultivated agricultural landscape")} fill loading="lazy" sizes="(max-width: 767px) 90vw, 90vw" />
+            <div className="adc-vision-photo-caption"><span>{tr(locale, "THE LAND")}</span><span>{tr(locale, "THE NEXT GENERATION")}</span></div>
           </div>
-          <figcaption>Looking ahead, grounded in agriculture.</figcaption>
+          <figcaption>{tr(locale, "Looking ahead, grounded in agriculture.")}</figcaption>
         </figure>
         <div className="adc-vision-bottom">
           <div className="adc-vision-statement">
-            <p>Our vision is to connect agricultural expertise, innovation and responsible resource management to create lasting value.</p>
-            <a className="adc-vision-link" href="#export">Explore our approach <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <p>{tr(locale, "Our vision is to connect agricultural expertise, innovation and responsible resource management to create lasting value.")}</p>
+            <a className="adc-vision-link" href="#export">{tr(locale, "Explore our approach")}<ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
           <ol className="adc-vision-principles">
             {principles.map((item, i) => (
               <li key={item.title} className="adc-vision-principle">
                 <span>{String(i + 1).padStart(2, "0")}</span>
-                <div><h3>{item.title}</h3><p>{item.description}</p></div>
+                <div><h3>{tr(locale, item.title)}</h3><p>{tr(locale, item.description)}</p></div>
               </li>
             ))}
           </ol>
         </div>
-        <div className="adc-vision-meta adc-vision-footer"><span>Rooted in nature.</span><span>Focused on tomorrow.</span></div>
+        <div className="adc-vision-meta adc-vision-footer"><span>{tr(locale, "Rooted in nature.")}</span><span>{tr(locale, "Focused on tomorrow.")}</span></div>
       </div>
     </section>
   );

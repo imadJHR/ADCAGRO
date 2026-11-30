@@ -1,38 +1,42 @@
+import { tr, type Locale } from "@/lib/i18n";
 import { ArrowRight } from "lucide-react";
 
-export default function HeroContent() {
+export default function HeroContent({ locale }: { locale: Locale }) {
   return (
     <div className="adc-hero-intro relative z-20 flex flex-col items-start">
       
       {/* Eyebrow */}
       <div className="adc-hero-eyebrow flex flex-wrap items-center font-semibold uppercase">
-        <span>Agriculture</span>
+        <span>{tr(locale, "Agriculture")}</span>
 
         <span className="size-1 rounded-full bg-adc-olive" />
 
-        <span>Technology</span>
+        <span>{tr(locale, "Technology")}</span>
 
         <span className="size-1 rounded-full bg-adc-olive" />
 
-        <span>Global Markets</span>
+        <span>{tr(locale, "Global Markets")}</span>
       </div>
 
       {/* Main heading */}
       <h1 className="adc-hero-title">
-        <span className="block">From</span>
-
-        <span className="block whitespace-nowrap">
-          <span className="text-adc-olive">Seed</span> to
-        </span>
-
-        <span className="block">World.</span>
+        {locale === "ar" ? (
+          <>
+            <span className="block">من</span>
+            <span className="block text-adc-olive">البذرة</span>
+            <span className="block">إلى العالم.</span>
+          </>
+        ) : (
+          <>
+            <span className="block">From</span>
+            <span className="block whitespace-nowrap"><span className="text-adc-olive">Seed</span> to</span>
+            <span className="block">World.</span>
+          </>
+        )}
       </h1>
 
       {/* Description */}
-      <p className="adc-hero-description font-medium tracking-tight">
-        We develop integrated agricultural solutions that grow
-        value from the land to global markets.
-      </p>
+      <p className="adc-hero-description font-medium tracking-tight">{tr(locale, "We develop integrated agricultural solutions that grow value from the land to global markets.")}</p>
 
       {/* Actions */}
       <div className="adc-hero-actions flex flex-wrap items-center">
@@ -40,10 +44,7 @@ export default function HeroContent() {
         <a
           href="#about"
           className="adc-discover-link group flex items-center gap-3 text-sm font-semibold"
-        >
-          Discover ADC
-
-          <ArrowRight
+        >{tr(locale, "Discover ADC")}<ArrowRight
             size={19}
             className="transition-transform duration-300 group-hover:translate-x-1"
           />

@@ -8,20 +8,22 @@ import Vision from "@/components/sections/vision/Vision";
 import Contact from "@/components/sections/contact/Contact";
 import Footer from "@/components/layout/Footer";
 
-export default function Home() {
+import type { Locale } from "@/lib/i18n";
+
+export default function Home({ locale }: { locale: Locale }) {
   return (
     <>
-      <Header />
+      <Header locale={locale} />
       <main className="relative bg-adc-ivory">
-        <Hero />
-        <Drones />
-        <Agritech />
-        <Crops />
-        <ExportSupply />
-        <Vision />
-        <Contact />
+        <Hero locale={locale} />
+        <Drones locale={locale} />
+        <Agritech locale={locale} />
+        <Crops locale={locale} />
+        <ExportSupply locale={locale} />
+        <Vision locale={locale} />
+        <Contact locale={locale} />
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

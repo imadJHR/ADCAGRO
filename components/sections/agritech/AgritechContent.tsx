@@ -1,4 +1,4 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "lucide-react";
 
 const capabilities = [
@@ -22,7 +22,7 @@ const capabilities = [
   },
 ];
 
-export default function AgritechContent() {
+export default function AgritechContent({ locale }: { locale: Locale }) {
   return (
     <div className="adc-agritech-capabilities">
       {capabilities.map((item) => (
@@ -35,8 +35,8 @@ export default function AgritechContent() {
           </span>
 
           <div>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
+            <h3>{tr(locale, item.title)}</h3>
+            <p>{tr(locale, item.description)}</p>
           </div>
 
           <ArrowUpRight

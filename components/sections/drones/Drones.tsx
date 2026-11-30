@@ -1,8 +1,8 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 import DronesContent from "./DronesContent";
 import DronesVideo from "./DronesVideo";
 
-export default function Drones() {
+export default function Drones({ locale }: { locale: Locale }) {
   return (
     <section
       id="agricultural-drones"
@@ -13,9 +13,7 @@ export default function Drones() {
         {/* Section identification */}
 
         <div className="adc-drones-top">
-          <span className="adc-drones-eyebrow">
-            04 — Agricultural Drones
-          </span>
+          <span className="adc-drones-eyebrow">{tr(locale, "04 — Agricultural Drones")}</span>
 
           <div
             className="adc-drones-chapter"
@@ -30,37 +28,29 @@ export default function Drones() {
         {/* Editorial heading */}
 
         <div className="adc-drones-heading">
-          <h2 className="adc-drones-title">
-            Precision
-            <span>from above.</span>
+          <h2 className="adc-drones-title">{tr(locale, "Precision")}<span>{tr(locale, "from above.")}</span>
           </h2>
 
-          <p className="adc-drones-description">
-            Bringing a new perspective to agriculture
-            through aerial technology, targeted
-            operations and intelligent field monitoring.
-          </p>
+          <p className="adc-drones-description">{tr(locale, "Bringing a new perspective to agriculture through aerial technology, targeted operations and intelligent field monitoring.")}</p>
         </div>
 
         {/* Cinematic experience */}
 
-        <DronesVideo
+        <DronesVideo locale={locale}
           src="/videos/drones/drone-scrub.mp4"
           poster="/images/drones/first-frame.png"
         />
 
         {/* Technical capabilities */}
 
-        <DronesContent />
+        <DronesContent locale={locale} />
 
         {/* Section footer */}
 
         <div className="adc-drones-footer">
-          <span>
-            Technology in service of agriculture.
-          </span>
+          <span>{tr(locale, "Technology in service of agriculture.")}</span>
 
-          <span>ADC / Aerial Systems</span>
+          <span>{tr(locale, "ADC / Aerial Systems")}</span>
         </div>
 
       </div>

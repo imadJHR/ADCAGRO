@@ -1,0 +1,49 @@
+/* Preserve the physical geometry used by the cinematic mask and GSAP. */
+html[lang="ar"] body {
+  font-family: var(--font-adc-arabic), Tahoma, Arial, sans-serif;
+}
+html[lang="ar"] :is(h1,h2,h3,h4,p,span,a,label,button,input,textarea,select,figcaption) {
+  letter-spacing: normal;
+}
+html[lang="ar"] .adc-story-stage { direction: ltr; }
+html[lang="ar"] :is(.adc-hero-intro,.adc-hero-fullscreen-copy,.adc-about-intro,.adc-about-activities,.adc-farm-heading,.adc-farm-stages,.adc-farm-footer,.adc-farm-top,.adc-farm-video-caption) {
+  direction: rtl;
+  text-align: start;
+}
+html[lang="ar"] :is(.adc-hero-title,.adc-hero-fullscreen-title,.adc-about-title,.adc-farm-title,.adc-drones-title,.adc-agritech-title,.adc-crops-heading h2,.adc-export-heading h2,.adc-vision-heading h2,.adc-contact-intro h2,.adc-footer-signature p) {
+  line-height: 1.22;
+  letter-spacing: 0;
+  overflow-wrap: normal;
+}
+html[lang="ar"] .adc-hero-title { font-size: clamp(42px, min(6.4vw, 13svh), 118px); }
+html[lang="ar"] .adc-hero-intro { align-items: flex-start; }
+html[lang="ar"] .adc-hero-description { line-height: 1.65; }
+html[lang="ar"] .adc-hero-fullscreen-title { font-size: clamp(35px, 5.2vw, 90px); }
+html[lang="ar"] .adc-about-title { font-size: clamp(44px, 6.2vw, 110px); }
+html[lang="ar"] .adc-farm-title, html[lang="ar"] .adc-drones-title { font-size: clamp(42px, 6vw, 108px); }
+html[lang="ar"] .adc-agritech-title { font-size: clamp(36px, 4.4vw, 80px); }
+html[lang="ar"] .adc-crops-heading h2, html[lang="ar"] .adc-export-heading h2, html[lang="ar"] .adc-vision-heading h2, html[lang="ar"] .adc-contact-intro h2 { font-size: clamp(40px, 5.8vw, 100px); }
+html[lang="ar"] .adc-footer-signature p { font-size: clamp(40px, 6.6vw, 118px); }
+html[lang="ar"] .adc-header-language { direction: ltr; font-family: var(--font-geist-sans), Arial, sans-serif; }
+.adc-header-language a { opacity: .55; }
+.adc-header-language a[aria-current="page"] { opacity: 1; color: var(--adc-dark); text-decoration: underline; text-underline-offset: 4px; }
+html[lang="ar"] :is(.adc-header-mobile-link,.adc-footer-group a,.adc-about-activity,.adc-vision-link,.adc-contact-submit) svg { transform: scaleX(-1); }
+html[lang="ar"] .adc-discover-link svg { transform: scaleX(-1); }
+html[lang="ar"] :is(.adc-hero-progress,.adc-about-chapter,.adc-farm-chapter,.adc-drones-chapter,.adc-agritech-chapter,.adc-crops-chapter,.adc-export-chapter,.adc-vision-chapter,.adc-contact-chapter,.adc-crop-index) { direction: ltr; }
+html[lang="ar"] .adc-export-route { transform: scaleX(-1); }
+html[lang="ar"] .adc-contact-panel input[type="email"] { text-align: left; }
+@media (max-width: 1023px), (max-height: 649px) {
+  html[lang="ar"] .adc-hero-title { font-size: clamp(42px, 9vw, 94px); }
+}
+@media (max-width: 600px) {
+  html[lang="ar"] .adc-hero-title { font-size: clamp(42px, 10vw, 70px); }
+  html[lang="ar"] :is(.adc-about-title,.adc-farm-title,.adc-drones-title,.adc-agritech-title,.adc-crops-heading h2,.adc-export-heading h2,.adc-vision-heading h2,.adc-contact-intro h2) { font-size: clamp(35px, 8.5vw, 54px); }
+}
+
+html[lang="ar"] .adc-header-language { border-left: 0; padding-left: 0; }
+@media (min-width: 1200px) {
+  html[lang="ar"] .adc-header-language { border-right: 1px solid rgb(37 44 27 / 18%); padding-right: clamp(12px, 1.5vw, 24px); }
+  html[lang="ar"] .adc-nav-link { font-size: 13px; }
+}
+html[lang="ar"] .adc-crop-index { left: auto; right: 16px; }
+@media (max-width: 767px) { html[lang="ar"] .adc-crop-index { right: 12px; } }

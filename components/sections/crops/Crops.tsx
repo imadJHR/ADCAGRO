@@ -1,4 +1,6 @@
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -22,7 +24,7 @@ function FieldLines() {
   );
 }
 
-export default function Crops() {
+export default function Crops({ locale }: { locale: Locale }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
@@ -75,23 +77,23 @@ export default function Crops() {
     <section ref={sectionRef} id="products" className="adc-crops" aria-labelledby="adc-crops-title">
       <div className="adc-container adc-crops-inner">
         <div className="adc-crops-top">
-          <span className="adc-crops-eyebrow">06 — Our Crops</span>
+          <span className="adc-crops-eyebrow">{tr(locale, "06 — Our Crops")}</span>
           <div className="adc-crops-chapter" aria-hidden="true"><span>06</span><i /><span>09</span></div>
         </div>
 
         <div className="adc-crops-heading">
           <div>
-            <span className="adc-crops-kicker">The diversity of agriculture</span>
-            <h2 id="adc-crops-title">A land of <span>possibilities.</span></h2>
+            <span className="adc-crops-kicker">{tr(locale, "The diversity of agriculture")}</span>
+            <h2 id="adc-crops-title">{tr(locale, "A land of")}{" "}<span>{tr(locale, "possibilities.")}</span></h2>
           </div>
-          <p>From orchards to open fields, five crop families reflect the diversity of agricultural production.</p>
+          <p>{tr(locale, "From orchards to open fields, five crop families reflect the diversity of agricultural production.")}</p>
         </div>
 
         <div className="adc-crops-atlas-strip" aria-hidden="true">
           <FieldLines />
           <div className="adc-crops-atlas-label">
-            <span>ADC / FIELD ATLAS</span>
-            <span>05 CROP FAMILIES</span>
+            <span>{tr(locale, "ADC / FIELD ATLAS")}</span>
+            <span>{tr(locale, "05 CROP FAMILIES")}</span>
           </div>
         </div>
 
@@ -102,7 +104,7 @@ export default function Crops() {
                 <div className="adc-crop-photograph">
                   <Image
                     src={`/images/crops/${crop.image}`}
-                    alt={crop.alt}
+                    alt={tr(locale, crop.alt)}
                     fill
                     loading="lazy"
                     sizes={index === 0
@@ -115,16 +117,16 @@ export default function Crops() {
                 <span className="adc-crop-index" aria-hidden="true">{crop.motif} / 05</span>
               </div>
               <div className="adc-crop-caption">
-                <h3>{crop.name}</h3>
-                <span>{crop.detail}</span>
+                <h3>{tr(locale, crop.name)}</h3>
+                <span>{tr(locale, crop.detail)}</span>
               </div>
             </article>
           ))}
         </div>
 
         <div className="adc-crops-footer">
-          <span>Rooted in diversity.</span>
-          <span>ADC / Crop Portfolio</span>
+          <span>{tr(locale, "Rooted in diversity.")}</span>
+          <span>{tr(locale, "ADC / Crop Portfolio")}</span>
         </div>
       </div>
     </section>

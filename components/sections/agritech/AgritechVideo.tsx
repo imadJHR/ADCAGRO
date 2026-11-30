@@ -1,16 +1,19 @@
-
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useRef } from "react";
 import { useAgritechScrub } from "@/hooks/useAgritechScrub";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface AgritechVideoProps {
+  locale: Locale;
   src?: string;
   poster?: string;
 }
 
 export default function AgritechVideo({
+  locale,
   src,
   poster,
 }: AgritechVideoProps) {
@@ -58,7 +61,7 @@ export default function AgritechVideo({
             }
           >
             {!poster && (
-              <span>Connected Agriculture</span>
+              <span>{tr(locale, "Connected Agriculture")}</span>
             )}
           </div>
         )}
@@ -66,16 +69,13 @@ export default function AgritechVideo({
         <div className="adc-agritech-overlay" />
 
         <div className="adc-agritech-visual-label">
-          <span className="adc-agritech-status" />
-
-          Agriculture meets intelligence.
-        </div>
+          <span className="adc-agritech-status" />{tr(locale, "Agriculture meets intelligence.")}</div>
       </div>
 
       <div className="adc-agritech-media-caption">
-        <span>ADC / FILAHI</span>
+        <span>{tr(locale, "ADC / FILAHI")}</span>
 
-        <span>05.01 — Digital Agriculture</span>
+        <span>{tr(locale, "05.01 — Digital Agriculture")}</span>
       </div>
     </div>
   );

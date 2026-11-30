@@ -1,4 +1,6 @@
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -30,7 +32,7 @@ function RouteArtwork() {
   );
 }
 
-export default function ExportSupply() {
+export default function ExportSupply({ locale }: { locale: Locale }) {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
     const section = ref.current;
@@ -59,26 +61,26 @@ export default function ExportSupply() {
     <section id="export" ref={ref} className="adc-export" aria-labelledby="adc-export-title">
       <div className="adc-container adc-export-inner">
         <div className="adc-export-meta">
-          <span>07 — Export &amp; Supply Chain</span>
+          <span>{tr(locale, "07 — Export & Supply Chain")}</span>
           <span className="adc-export-chapter">07 <i /> 09</span>
         </div>
         <div className="adc-export-heading">
-          <h2 id="adc-export-title">From harvest to <span>global markets.</span></h2>
-          <p>Connecting agriculture with distribution through a coordinated supply chain, from the field to the market.</p>
+          <h2 id="adc-export-title">{tr(locale, "From harvest to")}{" "}<span>{tr(locale, "global markets.")}</span></h2>
+          <p>{tr(locale, "Connecting agriculture with distribution through a coordinated supply chain, from the field to the market.")}</p>
         </div>
 
         <div className="adc-export-diagram" aria-hidden="true">
-          <div className="adc-export-diagram-label"><span>THE JOURNEY</span><span>FIELD → MARKET</span></div>
+          <div className="adc-export-diagram-label"><span>{tr(locale, "THE JOURNEY")}</span><span>{tr(locale, "FIELD → MARKET")}</span></div>
           <RouteArtwork />
         </div>
 
         <div className="adc-export-grid">
           <figure className="adc-export-figure">
             <div className="adc-export-photo">
-              <Image src={exportImage.src} alt={exportImage.alt} fill loading="lazy" sizes="(max-width: 900px) 90vw, (max-width: 1920px) 48vw, 950px" />
-              <div className="adc-export-photo-label"><span>ADC / SUPPLY CHAIN</span><span>FIELD TO MARKET</span></div>
+              <Image src={exportImage.src} alt={tr(locale, exportImage.alt)} fill loading="lazy" sizes="(max-width: 900px) 90vw, (max-width: 1920px) 48vw, 950px" />
+              <div className="adc-export-photo-label"><span>{tr(locale, "ADC / SUPPLY CHAIN")}</span><span>{tr(locale, "FIELD TO MARKET")}</span></div>
             </div>
-            <figcaption>From harvest to preparation.</figcaption>
+            <figcaption>{tr(locale, "From harvest to preparation.")}</figcaption>
           </figure>
 
           <ol className="adc-export-steps">
@@ -86,15 +88,15 @@ export default function ExportSupply() {
               <li key={title} className="adc-export-step">
                 <span className="adc-export-step-number">{String(index + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3>{tr(locale, title)}</h3>
+                  <p>{tr(locale, description)}</p>
                 </div>
                 <Icon size={27} strokeWidth={1.35} aria-hidden="true" />
               </li>
             ))}
           </ol>
         </div>
-        <div className="adc-export-meta adc-export-footer"><span>Rooted in production.</span><span>Connected to markets.</span></div>
+        <div className="adc-export-meta adc-export-footer"><span>{tr(locale, "Rooted in production.")}</span><span>{tr(locale, "Connected to markets.")}</span></div>
       </div>
     </section>
   );

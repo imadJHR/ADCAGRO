@@ -1,7 +1,10 @@
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const leftLinks = [
@@ -17,7 +20,7 @@ const rightLinks = [
 
 const links = [...leftLinks, ...rightLinks];
 
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
@@ -56,10 +59,10 @@ export default function Header() {
   return (
     <header className="adc-header absolute inset-x-0 top-0 z-50 text-adc-dark">
       <div className="adc-container adc-header-inner">
-        <nav aria-label="Main navigation" className="adc-header-desktop-nav">
+        <nav aria-label={tr(locale, "Main navigation")} className="adc-header-desktop-nav">
           {leftLinks.map((link) => (
             <a key={link.href} href={link.href} className="adc-nav-link">
-              {link.label}
+              {tr(locale, link.label)}
             </a>
           ))}
         </nav>
@@ -67,7 +70,7 @@ export default function Header() {
         <button
           ref={toggleRef}
           type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={tr(locale, menuOpen ? "Close menu" : "Open menu")}
           aria-expanded={menuOpen}
           aria-controls="adc-mobile-menu"
           className="adc-header-toggle"
@@ -76,10 +79,10 @@ export default function Header() {
           {menuOpen ? <X size={24} strokeWidth={1.6} /> : <Menu size={24} strokeWidth={1.6} />}
         </button>
 
-        <a href="#home" aria-label="ADC — Home" className="adc-header-logo" onClick={() => setMenuOpen(false)}>
+        <a href="#home" aria-label={tr(locale, "ADC — Home")} className="adc-header-logo" onClick={() => setMenuOpen(false)}>
           <Image
             src="/brand/logo-header.svg"
-            alt="Agricultural Development Company"
+            alt={tr(locale, "Agricultural Development Company")}
             width={92}
             height={70}
             priority
@@ -88,18 +91,18 @@ export default function Header() {
         </a>
 
         <div className="adc-header-right">
-          <nav aria-label="Secondary navigation" className="adc-header-desktop-nav">
+          <nav aria-label={tr(locale, "Secondary navigation")} className="adc-header-desktop-nav">
             {rightLinks.map((link) => (
               <a key={link.href} href={link.href} className="adc-nav-link">
-                {link.label}
+                {tr(locale, link.label)}
               </a>
             ))}
           </nav>
 
-          <div className="adc-header-language" aria-label="Language">
-            <span aria-current="true">EN</span>
+          <div className="adc-header-language" aria-label={tr(locale, "Language")}>
+            <Link prefetch={false} href="/" lang="ar" hrefLang="ar" aria-current={locale === "ar" ? "page" : undefined} aria-label="العربية">AR</Link>
             <span className="adc-header-language-divider" aria-hidden="true" />
-            <button type="button" disabled aria-label="Arabic — coming soon">AR</button>
+            <Link prefetch={false} href="/en" lang="en" hrefLang="en" aria-current={locale === "en" ? "page" : undefined} aria-label="English">EN</Link>
           </div>
         </div>
       </div>
@@ -107,18 +110,18 @@ export default function Header() {
       <nav
         ref={menuRef}
         id="adc-mobile-menu"
-        aria-label="Mobile navigation"
+        aria-label={tr(locale, "Mobile navigation")}
         hidden={!menuOpen}
         className="adc-container adc-header-mobile-menu"
       >
         {links.map((link, index) => (
           <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className="adc-header-mobile-link">
             <span className="adc-header-mobile-index">{String(index + 1).padStart(2, "0")}</span>
-            <span>{link.label}</span>
+            <span>{tr(locale, link.label)}</span>
             <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
           </a>
         ))}
-        <p className="adc-header-mobile-signature">Agricultural Development Company</p>
+        <p className="adc-header-mobile-signature">{tr(locale, "Agricultural Development Company")}</p>
       </nav>
     </header>
   );
