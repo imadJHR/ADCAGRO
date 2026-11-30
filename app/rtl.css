@@ -47,3 +47,42 @@ html[lang="ar"] .adc-header-language { border-left: 0; padding-left: 0; }
 }
 html[lang="ar"] .adc-crop-index { left: auto; right: 16px; }
 @media (max-width: 767px) { html[lang="ar"] .adc-crop-index { right: 12px; } }
+
+
+/* Arabic hero: keep the RTL copy inside the ivory area, away from the moving mask. */
+html[lang="ar"] .adc-hero-intro .adc-hero-title {
+  width: 100%;
+  line-height: 1.22;
+  font-size: clamp(42px, 9vw, 86px);
+}
+html[lang="ar"] .adc-hero-intro .adc-hero-title > span { display: block; }
+html[lang="ar"] .adc-hero-intro .adc-hero-description {
+  width: 100%;
+  max-width: 460px;
+  line-height: 1.75;
+}
+@media (min-width: 1024px) and (min-height: 650px) {
+  html[lang="ar"] .adc-hero-content { direction: ltr; }
+  html[lang="ar"] .adc-hero-intro {
+    width: 34%;
+    max-width: 620px;
+    align-self: flex-start;
+    direction: rtl;
+    text-align: right;
+  }
+  html[lang="ar"] .adc-hero-intro .adc-hero-title {
+    font-size: clamp(37px, min(5.15vw, 10.5svh), 98px);
+  }
+  html[lang="ar"] .adc-hero-eyebrow { gap: 8px; margin-bottom: 22px; }
+  html[lang="ar"] .adc-hero-intro .adc-hero-description { margin-top: 24px; }
+  html[lang="ar"] .adc-hero-actions { margin-top: 20px; }
+}
+@media (min-width: 1024px) and (min-height: 650px) and (max-height: 800px) {
+  html[lang="ar"] .adc-hero-eyebrow { margin-bottom: 14px; }
+  html[lang="ar"] .adc-hero-intro .adc-hero-description { margin-top: 16px; }
+  html[lang="ar"] .adc-hero-actions { margin-top: 14px; }
+}
+@media (max-width: 1023px), (max-height: 649px) {
+  html[lang="ar"] .adc-hero-intro { width: 100%; }
+  html[lang="ar"] .adc-hero-intro .adc-hero-title { font-size: clamp(40px, 9vw, 84px); }
+}

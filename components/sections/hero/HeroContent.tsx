@@ -22,8 +22,7 @@ export default function HeroContent({ locale }: { locale: Locale }) {
       <h1 className="adc-hero-title">
         {locale === "ar" ? (
           <>
-            <span className="block">من</span>
-            <span className="block text-adc-olive">البذرة</span>
+            <span className="block">من <span className="text-adc-olive">البذرة</span></span>
             <span className="block">إلى العالم.</span>
           </>
         ) : (
