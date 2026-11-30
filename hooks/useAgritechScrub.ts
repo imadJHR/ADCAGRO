@@ -40,6 +40,14 @@ export function useAgritechScrub(
 
         const canPin = Boolean(context.conditions?.desktop) &&
           grid.getBoundingClientRect().height <= window.innerHeight - 32;
+        console.table({
+          desktop: context.conditions?.desktop,
+          viewportHeight: window.innerHeight,
+          gridHeight: grid.getBoundingClientRect().height,
+          canPin,
+          videoDuration: video.duration,
+          videoReadyState: video.readyState,
+        });
 
         local = gsap.context(() => {
           const timeline = gsap.timeline({
@@ -60,7 +68,11 @@ export function useAgritechScrub(
 
           const render = (progress: number) => {
             const p = gsap.utils.clamp(0, 1, progress);
-            scrubber.render(p);
+            const videoProgress = canPin
+              ? gsap.utils.clamp(0, 1, (p - 0.08) / 0.8)
+              : p;
+
+            scrubber.render(videoProgress);
             if (canPin) timeline.time(Math.min(p, timeline.duration()), true);
           };
 
@@ -68,7 +80,7 @@ export function useAgritechScrub(
             id: "adc-agritech-cinematic",
             trigger: canPin ? grid : visual,
             start: canPin ? "center center" : "top 85%",
-            end: canPin ? () => `+=${window.innerHeight * 2.4}` : "clamp(bottom 15%)",
+            end: canPin ? () => `+=${window.innerHeight * 4}` : "clamp(bottom 15%)",
             pin: canPin ? grid : false,
             pinSpacing: canPin,
             anticipatePin: 1,
