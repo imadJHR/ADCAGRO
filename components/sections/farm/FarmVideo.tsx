@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import { tr, type Locale } from "@/lib/i18n";
+import { useDeferredPoster } from "@/hooks/useDeferredPoster";
 interface FarmVideoProps {
   locale: Locale;
   src?: string;
@@ -10,13 +14,17 @@ export default function FarmVideo({
   src,
   poster,
 }: FarmVideoProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useDeferredPoster(videoRef);
+
   return (
     <div className="adc-farm-visual" aria-hidden="true">
       {src ? (
         <video
+          ref={videoRef}
           className="adc-farm-video"
           data-src={src}
-          poster={poster}
+          data-poster={poster}
           muted
           playsInline
           preload="none"

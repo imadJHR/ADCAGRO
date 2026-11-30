@@ -10,7 +10,7 @@ export default function About({ locale }: { locale: Locale }) {
 
       <AboutVideo
         src="/videos/about/agriculture-scrub.mp4"
-        poster="/images/about/first-frame.png"
+        poster="/images/about/first-frame.avif"
       />
 
       {/* Editorial content */}

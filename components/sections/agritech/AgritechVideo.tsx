@@ -5,6 +5,7 @@ import { tr, type Locale } from "@/lib/i18n";
 import { useRef } from "react";
 import { useAgritechScrub } from "@/hooks/useAgritechScrub";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useDeferredPoster } from "@/hooks/useDeferredPoster";
 
 interface AgritechVideoProps {
   locale: Locale;
@@ -28,6 +29,7 @@ export default function AgritechVideo({
     videoRef,
     Boolean(src) && !reducedMotion
   );
+  useDeferredPoster(videoRef);
 
   return (
     <div className="adc-agritech-media">
@@ -41,7 +43,7 @@ export default function AgritechVideo({
             ref={videoRef}
             className="adc-agritech-video"
             data-src={src}
-            poster={poster}
+            data-poster={poster}
             muted
             playsInline
             preload="none"

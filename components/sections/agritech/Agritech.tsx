@@ -44,7 +44,7 @@ export default function Agritech({ locale }: { locale: Locale }) {
 
           <AgritechVideo locale={locale}
             src="/videos/agritech/agritech-scrub.mp4"
-            poster="/images/agritech/first-frame.png"
+            poster="/images/agritech/first-frame.avif"
           />
 
         </div>

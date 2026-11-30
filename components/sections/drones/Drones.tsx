@@ -38,7 +38,7 @@ export default function Drones({ locale }: { locale: Locale }) {
 
         <DronesVideo locale={locale}
           src="/videos/drones/drone-scrub.mp4"
-          poster="/images/drones/first-frame.png"
+          poster="/images/drones/first-frame.webp"
         />
 
         {/* Technical capabilities */}

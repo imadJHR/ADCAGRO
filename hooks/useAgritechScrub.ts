@@ -1,7 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, requestRefresh } from "@/lib/gsap";
 import { createVideoScrubber } from "@/hooks/useVideoScrub";
 
 export function useAgritechScrub(
@@ -86,7 +86,7 @@ export function useAgritechScrub(
         }, section);
 
         ScrollTrigger.sort();
-        ScrollTrigger.refresh();
+        requestRefresh();
       };
 
       const scheduleConfigure = () => {

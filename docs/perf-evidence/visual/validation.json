@@ -1,0 +1,2522 @@
+[
+  {
+    "tag": "ar-desktop-1366",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 5672,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 11343,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 17015,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 22686,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 13612,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 3.14,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 6806,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 3.58,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "ar-desktop-1920",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 7447,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 14894,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 6.39,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 22341,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 29788,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 17873,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 1.56,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 8936,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 1.65,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "ar-tablet-768",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 4129,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 8257,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 12386,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 16514,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 9908,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 4954,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 2.04,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "ar-mobile-390",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 4033,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 2.03,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 8066,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 3.71,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 12099,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 16132,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 9679,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 4840,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "en-desktop-1366",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 5690,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 11380,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 17070,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 22760,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 13656,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 3.11,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 6828,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 3.67,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "en-tablet-768",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 4219,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 8439,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 12658,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 16877,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 10127,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.93,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 5063,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 2.19,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "en-mobile-390",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 4127,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 2.39,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 8255,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 3.65,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 12382,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 1,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 16509,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 9905,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 4953,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 3.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 7.97,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": "/videos/hero/germination-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/about/agriculture-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/farm/farm-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/drones/drone-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          },
+          {
+            "src": "/videos/agritech/agritech-scrub.mp4",
+            "time": 0,
+            "ready": 4,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  },
+  {
+    "tag": "en-reduced-motion",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "ok": true,
+    "errors": [],
+    "samples": [
+      {
+        "label": "00-initial",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-25",
+        "scrollY": 2964,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-50",
+        "scrollY": 5927,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-75",
+        "scrollY": 8891,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "fwd-100",
+        "scrollY": 11854,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-60",
+        "scrollY": 7112,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-30",
+        "scrollY": 3556,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      },
+      {
+        "label": "back-0",
+        "scrollY": 0,
+        "overflow": 0,
+        "videos": [
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          },
+          {
+            "src": null,
+            "time": 0,
+            "ready": 0,
+            "error": null
+          }
+        ],
+        "triggers": null
+      }
+    ]
+  }
+]

@@ -14,11 +14,11 @@ export default function HeroVideo({ src, poster }: HeroVideoProps) {
     <div className="adc-hero-media">
       <video
         className="adc-hero-video"
-        src={allowSrc ? src : undefined}
+        data-src={allowSrc ? src : undefined}
         poster={poster}
         muted
         playsInline
-        preload={allowSrc ? "auto" : "none"}
+        preload="none"
         disablePictureInPicture
         controls={false}
       />

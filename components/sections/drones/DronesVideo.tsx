@@ -5,6 +5,7 @@ import { tr, type Locale } from "@/lib/i18n";
 import { useRef } from "react";
 import { useDroneScrub } from "@/hooks/useDroneScrub";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useDeferredPoster } from "@/hooks/useDeferredPoster";
 
 interface DronesVideoProps {
   locale: Locale;
@@ -27,6 +28,7 @@ export default function DronesVideo({
     videoRef,
     Boolean(src) && !reducedMotion
   );
+  useDeferredPoster(videoRef);
 
   return (
     <div
@@ -39,7 +41,7 @@ export default function DronesVideo({
           ref={videoRef}
           className="adc-drones-video"
           data-src={src}
-          poster={poster}
+          data-poster={poster}
           muted
           playsInline
           preload="none"

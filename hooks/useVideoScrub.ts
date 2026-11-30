@@ -2,7 +2,7 @@
 "use client";
 
 import type { RefObject } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, requestRefresh } from "@/lib/gsap";
 
 // ========================================
 // ADC — Configuration
@@ -1227,7 +1227,7 @@ export function useVideoScrub(
 
             void document.fonts.ready.then(() => {
               if (!cancelled) {
-                ScrollTrigger.refresh();
+                requestRefresh();
               }
             });
 
@@ -1338,7 +1338,7 @@ export function useVideoScrub(
 
           void document.fonts.ready.then(() => {
             if (!cancelled) {
-              ScrollTrigger.refresh();
+              requestRefresh();
             }
           });
 
