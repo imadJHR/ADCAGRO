@@ -1,4 +1,4 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "lucide-react";
 
 const activities = [
@@ -8,32 +8,22 @@ const activities = [
   "Export & Supply Chain",
 ];
 
-export default function AboutContent() {
+export default function AboutContent({ locale }: { locale: Locale }) {
   return (
     <div className="adc-about-content">
 
       <div className="adc-about-intro">
-        <span className="adc-about-eyebrow">
-          02 — Who we are
-        </span>
+        <span className="adc-about-eyebrow">{tr(locale, "02 — Who we are")}</span>
 
-        <h2 className="adc-about-title">
-          Agriculture.
-          <span>Connected.</span>
+        <h2 className="adc-about-title">{tr(locale, "Agriculture.")}<span>{tr(locale, "Connected.")}</span>
         </h2>
 
-        <p className="adc-about-description">
-          We connect agricultural production,
-          precision technology and global markets
-          into one integrated ecosystem.
-        </p>
+        <p className="adc-about-description">{tr(locale, "We connect agricultural production, precision technology and global markets into one integrated ecosystem.")}</p>
       </div>
 
       <div className="adc-about-activities" id="activities">
 
-        <span className="adc-about-activities-label">
-          Our fields of expertise
-        </span>
+        <span className="adc-about-activities-label">{tr(locale, "Our fields of expertise")}</span>
 
         {activities.map((activity, index) => (
           <div
@@ -44,7 +34,7 @@ export default function AboutContent() {
               {String(index + 1).padStart(2, "0")}
             </span>
 
-            <h3>{activity}</h3>
+            <h3>{tr(locale, activity)}</h3>
 
             <ArrowUpRight
               size={22}

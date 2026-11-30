@@ -1,4 +1,4 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 const stages = [
   {
     number: "01",
@@ -26,7 +26,7 @@ const stages = [
   },
 ];
 
-export default function FarmContent() {
+export default function FarmContent({ locale }: { locale: Locale }) {
   return (
     <div className="adc-farm-stages">
       {stages.map((stage) => (
@@ -40,11 +40,11 @@ export default function FarmContent() {
 
           <div>
             <h3 className="adc-farm-step-title">
-              {stage.title}
+              {tr(locale, stage.title)}
             </h3>
 
             <p className="adc-farm-step-description">
-              {stage.description}
+              {tr(locale, stage.description)}
             </p>
           </div>
         </article>

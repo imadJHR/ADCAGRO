@@ -1,8 +1,8 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 import FarmContent from "./FarmContent";
 import FarmVideo from "./FarmVideo";
 
-export default function Farm() {
+export default function Farm({ locale }: { locale: Locale }) {
   return (
     <section
       id="farm-management"
@@ -13,9 +13,7 @@ export default function Farm() {
         {/* Section identification */}
 
         <div className="adc-farm-top">
-          <span className="adc-farm-eyebrow">
-            03 — Farm Management & Production
-          </span>
+          <span className="adc-farm-eyebrow">{tr(locale, "03 — Farm Management & Production")}</span>
 
           <div
             className="adc-farm-chapter"
@@ -30,22 +28,15 @@ export default function Farm() {
         {/* Editorial heading */}
 
         <div className="adc-farm-heading">
-          <h2 className="adc-farm-title">
-            Growing with
-            <span>purpose.</span>
+          <h2 className="adc-farm-title">{tr(locale, "Growing with")}<span>{tr(locale, "purpose.")}</span>
           </h2>
 
-          <p className="adc-farm-description">
-            From land preparation to harvest, we
-            combine agricultural expertise, resource
-            management and technology to guide every
-            stage of production.
-          </p>
+          <p className="adc-farm-description">{tr(locale, "From land preparation to harvest, we combine agricultural expertise, resource management and technology to guide every stage of production.")}</p>
         </div>
 
         {/* Cinematic experience */}
 
-        <FarmVideo
+        <FarmVideo locale={locale}
           src="/videos/farm/farm-scrub.mp4"
           poster="/images/farm/first-frame.png"
         />
@@ -59,14 +50,14 @@ export default function Farm() {
 
         {/* Agricultural operations */}
 
-        <FarmContent />
+        <FarmContent locale={locale} />
 
         {/* Editorial footer */}
 
         <div className="adc-farm-footer">
-          <span>Rooted in nature.</span>
+          <span>{tr(locale, "Rooted in nature.")}</span>
 
-          <span>Driven by expertise.</span>
+          <span>{tr(locale, "Driven by expertise.")}</span>
         </div>
 
       </div>

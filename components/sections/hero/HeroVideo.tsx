@@ -1,43 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface HeroVideoProps {
   src: string;
   poster: string;
 }
 
-function subscribe(callback: () => void) {
-  const mediaQuery = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  mediaQuery.addEventListener("change", callback);
-
-  return () => mediaQuery.removeEventListener("change", callback);
-}
-
-function getSnapshot() {
-  return !window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
-/**
- * La source n'est attachée qu'aux utilisateurs qui n'ont pas demandé
- * une réduction des animations : en `prefers-reduced-motion: reduce`,
- * aucun octet vidéo n'est téléchargé, seul le poster est affiché.
- */
 export default function HeroVideo({ src, poster }: HeroVideoProps) {
-  const allowSrc = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  const allowSrc = !useReducedMotion();
 
   return (
     <div className="adc-hero-media">

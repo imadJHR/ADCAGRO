@@ -1,8 +1,8 @@
-
+import type { Locale } from "@/lib/i18n";
 import AboutContent from "./AboutContent";
 import AboutVideo from "./AboutVideo";
 
-export default function About() {
+export default function About({ locale }: { locale: Locale }) {
   return (
     <section id="about" className="adc-about">
 
@@ -16,7 +16,7 @@ export default function About() {
       {/* Editorial content */}
 
       <div className="adc-container adc-about-inner">
-        <AboutContent />
+        <AboutContent locale={locale} />
       </div>
 
       {/* Chapter indicator */}

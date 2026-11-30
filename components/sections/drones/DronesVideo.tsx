@@ -1,47 +1,26 @@
-
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
 
-import { useRef, useSyncExternalStore } from "react";
 
+import { useRef } from "react";
 import { useDroneScrub } from "@/hooks/useDroneScrub";
-
-const QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribe(callback: () => void) {
-  const media = window.matchMedia(QUERY);
-
-  media.addEventListener("change", callback);
-
-  return () => {
-    media.removeEventListener("change", callback);
-  };
-}
-
-function getSnapshot() {
-  return window.matchMedia(QUERY).matches;
-}
-
-function getServerSnapshot() {
-  return true;
-}
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface DronesVideoProps {
+  locale: Locale;
   src?: string;
   poster?: string;
 }
 
 export default function DronesVideo({
+  locale,
   src,
   poster,
 }: DronesVideoProps) {
   const visualRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const reducedMotion = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  const reducedMotion = useReducedMotion();
 
   useDroneScrub(
     visualRef,
@@ -59,11 +38,11 @@ export default function DronesVideo({
         <video
           ref={videoRef}
           className="adc-drones-video"
-          src={reducedMotion ? undefined : src}
+          data-src={src}
           poster={poster}
           muted
           playsInline
-          preload={reducedMotion ? "none" : "auto"}
+          preload="none"
           autoPlay={false}
           controls={false}
           disablePictureInPicture
@@ -80,7 +59,7 @@ export default function DronesVideo({
           }
         >
           {!poster && (
-            <span>Aerial Technology Experience</span>
+            <span>{tr(locale, "Aerial Technology Experience")}</span>
           )}
         </div>
       )}
@@ -89,11 +68,9 @@ export default function DronesVideo({
 
       <div className="adc-drones-video-meta">
         <span>
-          <i />
-          Aerial Operations
-        </span>
+          <i />{tr(locale, "Aerial Operations")}</span>
 
-        <span>ADC — Precision Agriculture</span>
+        <span>{tr(locale, "ADC — Precision Agriculture")}</span>
       </div>
 
       <div className="adc-drones-crosshair">

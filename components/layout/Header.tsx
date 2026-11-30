@@ -1,13 +1,16 @@
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
 
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const leftLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Our Activities", href: "#activities" },
+  { label: "Our Activities", href: "#farm-management" },
 ];
 
 const rightLinks = [
@@ -17,136 +20,109 @@ const rightLinks = [
 
 const links = [...leftLinks, ...rightLinks];
 
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 1200px)");
+    const onResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return;
+      if (menuRef.current?.contains(event.target) ||
+          toggleRef.current?.contains(event.target)) return;
+      setMenuOpen(false);
+    };
+
+    desktop.addEventListener("change", onResize);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+
+    return () => {
+      desktop.removeEventListener("change", onResize);
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   return (
-    <header
-      className="absolute inset-x-0 top-0 z-50 text-adc-dark"
-    >
-      <div
-        className="
-          adc-container
-          grid grid-cols-[1fr_auto_1fr]
-          items-center
-          h-(--header-height)
-        "
-      >
-        {/* Left navigation */}
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:flex xl:gap-12"
-        >
+    <header className="adc-header absolute inset-x-0 top-0 z-50 text-adc-dark">
+      <div className="adc-container adc-header-inner">
+        <nav aria-label={tr(locale, "Main navigation")} className="adc-header-desktop-nav">
           {leftLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="adc-nav-link"
-            >
-              {link.label}
+            <a key={link.href} href={link.href} className="adc-nav-link">
+              {tr(locale, link.label)}
             </a>
           ))}
         </nav>
 
-        {/* Mobile menu toggle */}
         <button
+          ref={toggleRef}
           type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={tr(locale, menuOpen ? "Close menu" : "Open menu")}
           aria-expanded={menuOpen}
           aria-controls="adc-mobile-menu"
-          className="flex size-11 items-center justify-start lg:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
+          className="adc-header-toggle"
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          {menuOpen ? <X size={24} strokeWidth={1.6} /> : <Menu size={24} strokeWidth={1.6} />}
         </button>
 
-        {/* Centered logo */}
-        <a
-          href="#home"
-          aria-label="ADC — Home"
-          className="relative z-10 justify-self-center"
-        >
+        <a href="#home" aria-label={tr(locale, "ADC — Home")} className="adc-header-logo" onClick={() => setMenuOpen(false)}>
           <Image
-            src="/brand/logo.svg"
-            alt="Agricultural Development Company"
-            width={92}
-            height={70}
+            src="/brand/logo-header.png"
+            alt={tr(locale, "Agricultural Development Company")}
+            width={640}
+            height={468}
+            sizes="(min-width: 1200px) 93px, (max-width: 359px) 74px, 80px"
             priority
-            className="h-[52px] w-auto lg:h-[64px]"
+            className="adc-header-logo-image"
           />
         </a>
 
-        {/* Right navigation */}
-        <div className="flex items-center justify-end gap-8 xl:gap-12">
-          <nav
-            aria-label="Secondary navigation"
-            className="hidden items-center gap-8 lg:flex xl:gap-12"
-          >
+        <div className="adc-header-right">
+          <nav aria-label={tr(locale, "Secondary navigation")} className="adc-header-desktop-nav">
             {rightLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="adc-nav-link"
-              >
-                {link.label}
+              <a key={link.href} href={link.href} className="adc-nav-link">
+                {tr(locale, link.label)}
               </a>
             ))}
           </nav>
 
-          {/* Language selector */}
-          <div
-            className="
-              flex items-center gap-3
-              text-xs font-medium
-              lg:border-l lg:border-adc-dark/20 lg:pl-6
-            "
-          >
-            <span aria-current="true">EN</span>
-
-            <button
-              type="button"
-              disabled
-              aria-label="Arabic — coming soon"
-              className="opacity-40 disabled:cursor-default"
-            >
-              AR
-            </button>
+          <div className="adc-header-language" aria-label={tr(locale, "Language")}>
+            <Link prefetch={false} href="/" lang="ar" hrefLang="ar" aria-current={locale === "ar" ? "page" : undefined} aria-label="العربية">AR</Link>
+            <span className="adc-header-language-divider" aria-hidden="true" />
+            <Link prefetch={false} href="/en" lang="en" hrefLang="en" aria-current={locale === "en" ? "page" : undefined} aria-label="English">EN</Link>
           </div>
         </div>
       </div>
 
-      {/* Mobile navigation */}
       <nav
+        ref={menuRef}
         id="adc-mobile-menu"
-        aria-label="Mobile navigation"
+        aria-label={tr(locale, "Mobile navigation")}
         hidden={!menuOpen}
-        className="
-          adc-container
-          bg-adc-ivory
-          border-t border-adc-dark/10
-          py-10
-          lg:hidden
-        "
+        className="adc-container adc-header-mobile-menu"
       >
-        <div className="flex flex-col gap-6">
-          {links.map((link, index) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="
-                flex items-center gap-5
-                text-3xl font-medium tracking-tight
-              "
-            >
-              <span className="text-xs text-adc-olive">
-                0{index + 1}
-              </span>
-
-              {link.label}
-            </a>
-          ))}
-        </div>
+        {links.map((link, index) => (
+          <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className="adc-header-mobile-link">
+            <span className="adc-header-mobile-index">{String(index + 1).padStart(2, "0")}</span>
+            <span>{tr(locale, link.label)}</span>
+            <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
+          </a>
+        ))}
+        <p className="adc-header-mobile-signature">{tr(locale, "Agricultural Development Company")}</p>
       </nav>
     </header>
   );

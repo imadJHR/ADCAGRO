@@ -1,0 +1,22 @@
+{
+  "name": "ADC — Agricultural Development Company",
+  "short_name": "ADC",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f0e5",
+  "theme_color": "#252c1b",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

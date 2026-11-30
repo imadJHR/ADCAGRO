@@ -1,39 +1,19 @@
-
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
 
-import {
-  useRef,
-  useSyncExternalStore,
-} from "react";
 
+import { useRef } from "react";
 import { useAgritechScrub } from "@/hooks/useAgritechScrub";
-
-const QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribe(callback: () => void) {
-  const media = window.matchMedia(QUERY);
-
-  media.addEventListener("change", callback);
-
-  return () => {
-    media.removeEventListener("change", callback);
-  };
-}
-
-function getSnapshot() {
-  return window.matchMedia(QUERY).matches;
-}
-
-function getServerSnapshot() {
-  return true;
-}
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface AgritechVideoProps {
+  locale: Locale;
   src?: string;
   poster?: string;
 }
 
 export default function AgritechVideo({
+  locale,
   src,
   poster,
 }: AgritechVideoProps) {
@@ -41,11 +21,7 @@ export default function AgritechVideo({
 
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const reducedMotion = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  const reducedMotion = useReducedMotion();
 
   useAgritechScrub(
     visualRef,
@@ -64,13 +40,11 @@ export default function AgritechVideo({
           <video
             ref={videoRef}
             className="adc-agritech-video"
-            src={reducedMotion ? undefined : src}
+            data-src={src}
             poster={poster}
             muted
             playsInline
-            preload={
-              reducedMotion ? "none" : "auto"
-            }
+            preload="none"
             autoPlay={false}
             controls={false}
             disablePictureInPicture
@@ -87,7 +61,7 @@ export default function AgritechVideo({
             }
           >
             {!poster && (
-              <span>Connected Agriculture</span>
+              <span>{tr(locale, "Connected Agriculture")}</span>
             )}
           </div>
         )}
@@ -95,16 +69,13 @@ export default function AgritechVideo({
         <div className="adc-agritech-overlay" />
 
         <div className="adc-agritech-visual-label">
-          <span className="adc-agritech-status" />
-
-          Agriculture meets intelligence.
-        </div>
+          <span className="adc-agritech-status" />{tr(locale, "Agriculture meets intelligence.")}</div>
       </div>
 
       <div className="adc-agritech-media-caption">
-        <span>ADC / FILAHI</span>
+        <span>{tr(locale, "ADC / FILAHI")}</span>
 
-        <span>05.01 — Digital Agriculture</span>
+        <span>{tr(locale, "05.01 — Digital Agriculture")}</span>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "lucide-react";
 
 const capabilities = [
@@ -22,7 +22,7 @@ const capabilities = [
   },
 ];
 
-export default function DronesContent() {
+export default function DronesContent({ locale }: { locale: Locale }) {
   return (
     <div className="adc-drones-capabilities">
       {capabilities.map((item) => (
@@ -40,9 +40,9 @@ export default function DronesContent() {
             />
           </div>
 
-          <h3>{item.title}</h3>
+          <h3>{tr(locale, item.title)}</h3>
 
-          <p>{item.description}</p>
+          <p>{tr(locale, item.description)}</p>
         </article>
       ))}
     </div>

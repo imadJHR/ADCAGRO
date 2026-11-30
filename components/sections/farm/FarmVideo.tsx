@@ -1,10 +1,12 @@
-
+import { tr, type Locale } from "@/lib/i18n";
 interface FarmVideoProps {
+  locale: Locale;
   src?: string;
   poster?: string;
 }
 
 export default function FarmVideo({
+  locale,
   src,
   poster,
 }: FarmVideoProps) {
@@ -13,11 +15,11 @@ export default function FarmVideo({
       {src ? (
         <video
           className="adc-farm-video"
-          src={src}
+          data-src={src}
           poster={poster}
           muted
           playsInline
-          preload="auto"
+          preload="none"
           autoPlay={false}
           controls={false}
           disablePictureInPicture
@@ -34,7 +36,7 @@ export default function FarmVideo({
           }
         >
           {!poster && (
-            <span>Cinematic Farm Experience</span>
+            <span>{tr(locale, "Cinematic Farm Experience")}</span>
           )}
         </div>
       )}
@@ -42,9 +44,9 @@ export default function FarmVideo({
       <div className="adc-farm-video-overlay" />
 
       <div className="adc-farm-video-caption">
-        <span>01 — From the land</span>
+        <span>{tr(locale, "01 — From the land")}</span>
 
-        <span>ADC / Field Operations</span>
+        <span>{tr(locale, "ADC / Field Operations")}</span>
       </div>
     </div>
   );

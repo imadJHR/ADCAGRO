@@ -1,5 +1,6 @@
-
 "use client";
+import { tr, type Locale } from "@/lib/i18n";
+
 
 import { useRef } from "react";
 
@@ -13,7 +14,7 @@ import Farm from "../farm/Farm";
 
 import { useVideoScrub } from "@/hooks/useVideoScrub";
 
-export default function Hero() {
+export default function Hero({ locale }: { locale: Locale }) {
   const stageRef = useRef<HTMLDivElement>(null);
 
   useVideoScrub(stageRef);
@@ -25,27 +26,20 @@ export default function Hero() {
     >
       <section id="home" className="adc-hero">
         <div
-          className="
-            adc-container
-            adc-hero-content
-            relative z-10
-            flex flex-col
-            pb-6
-            pt-[calc(var(--header-height)+40px)]
-            lg:min-h-svh
-            lg:justify-center
-            lg:pb-12
-          "
+          className="adc-container adc-hero-content"
         >
-          <HeroContent />
+          <HeroContent locale={locale} />
         </div>
 
-        <HeroMask>
-          <HeroVideo
-            src="/videos/hero/germination-scrub.mp4"
-            poster="/images/hero/first-frame.png"
-          />
-        </HeroMask>
+        <div className="adc-hero-scene">
+          <HeroMask>
+            <HeroVideo
+              src="/videos/hero/germination-scrub.mp4"
+              poster="/images/hero/first-frame.png"
+            />
+          </HeroMask>
+          <HeroProgress locale={locale} />
+        </div>
 
         <div
           className="adc-hero-fullscreen-overlay"
@@ -53,29 +47,20 @@ export default function Hero() {
         />
 
         <div className="adc-hero-fullscreen-copy">
-          <span className="adc-hero-fullscreen-eyebrow">
-            01 — The Origin
-          </span>
+          <span className="adc-hero-fullscreen-eyebrow">{tr(locale, "01 — The Origin")}</span>
 
-          <h2 className="adc-hero-fullscreen-title">
-            It begins with
-            <br />
-            <span>a single seed.</span>
+          <h2 className="adc-hero-fullscreen-title">{tr(locale, "It begins with")}<br />
+            <span>{tr(locale, "a single seed.")}</span>
           </h2>
 
-          <p className="adc-hero-fullscreen-text">
-            From the first stage of growth, we cultivate
-            agricultural potential through expertise,
-            technology and a global vision.
-          </p>
+          <p className="adc-hero-fullscreen-text">{tr(locale, "From the first stage of growth, we cultivate agricultural potential through expertise, technology and a global vision.")}</p>
         </div>
 
-        <HeroProgress />
       </section>
 
-      <About />
+      <About locale={locale} />
 
-      <Farm />
+      <Farm locale={locale} />
     </div>
   );
 }

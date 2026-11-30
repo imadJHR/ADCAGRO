@@ -58,7 +58,7 @@ export function useDroneScrub(
 
           if (reducedMotion) return;
 
-          const scrubber = createVideoScrubber(video);
+          const scrubber = createVideoScrubber(video, section);
 
           // ========================================
           // 01 — Chapter identification
@@ -225,7 +225,16 @@ export function useDroneScrub(
             );
           }
 
+          ScrollTrigger.sort();
+          ScrollTrigger.refresh();
+
+          let cancelled = false;
+          void document.fonts.ready.then(() => {
+            if (!cancelled) ScrollTrigger.refresh();
+          });
+
           return () => {
+            cancelled = true;
             scrubber.destroy();
           };
         }
