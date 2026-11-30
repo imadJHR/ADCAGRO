@@ -67,14 +67,29 @@ const mapCinematicProgress = (progress: number) => {
 // ========================================
 
 export function createVideoScrubber(
-  video: HTMLVideoElement
+  video: HTMLVideoElement,
+  preloadTarget?: Element
 ) {
   let desiredProgress = 0;
   let rafId = 0;
   let retryId = 0;
   let cancelled = false;
+  let attachedSource = false;
+  let observer: IntersectionObserver | undefined;
 
   video.pause();
+
+  // Deferred videos retain their poster until their scene approaches.
+  const warm = () => {
+    if (cancelled) return;
+    const source = video.dataset.src;
+    if (!source || video.hasAttribute("src")) return;
+
+    attachedSource = true;
+    video.preload = "auto";
+    video.src = source;
+    observer?.disconnect();
+  };
 
   /*
     HAVE_METADATA (1) is enough to assign currentTime. Requiring
@@ -214,17 +229,34 @@ export function createVideoScrubber(
     handleError
   );
 
+  if (preloadTarget && video.dataset.src) {
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) warm();
+        },
+        { rootMargin: "150% 0px", threshold: 0 }
+      );
+      observer.observe(preloadTarget);
+    } else {
+      warm();
+    }
+  }
+
   scheduleSeek();
 
   return {
+    warm,
+
     render(progress: number) {
       desiredProgress = clamp(progress);
-
+      if (desiredProgress > 0) warm();
       scheduleSeek();
     },
 
     destroy() {
       cancelled = true;
+      observer?.disconnect();
 
       clearRetry();
 
@@ -261,6 +293,13 @@ export function createVideoScrubber(
         "error",
         handleError
       );
+
+      if (attachedSource) {
+        video.pause();
+        video.removeAttribute("src");
+        video.preload = "none";
+        video.load();
+      }
     },
   };
 }
@@ -447,8 +486,8 @@ export function useVideoScrub(
 
       media.add(
         {
-          desktop: "(min-width: 1024px)",
-          mobile: "(width < 1024px)",
+          desktop: "(min-width: 1024px) and (min-height: 650px)",
+          all: "all",
           reducedMotion:
             "(prefers-reduced-motion: reduce)",
         },
@@ -470,10 +509,10 @@ export function useVideoScrub(
             createVideoScrubber(heroVideo);
 
           const aboutScrub =
-            createVideoScrubber(aboutVideo);
+            createVideoScrubber(aboutVideo, desktop ? undefined : about);
 
           const farmScrub =
-            createVideoScrubber(farmVideo);
+            createVideoScrubber(farmVideo, desktop ? undefined : farm);
 
           let cancelled = false;
 
@@ -483,6 +522,13 @@ export function useVideoScrub(
 
           if (desktop) {
             stage.classList.add("is-cinematic");
+
+            const geometryProperties = ["left", "top", "width", "height"] as const;
+            const originalGeometry = geometryProperties.map((property) => ({
+              property,
+              value: farmVisual?.style.getPropertyValue(property) ?? "",
+              priority: farmVisual?.style.getPropertyPriority(property) ?? "",
+            }));
 
             gsap.set(heroVideo, {
               opacity: 1,
@@ -599,6 +645,18 @@ export function useVideoScrub(
               );
             }
 
+            if (fullscreenCopy) {
+              heroTimeline.to(
+                fullscreenCopy,
+                {
+                  autoAlpha: 0,
+                  duration: 0.1 / 0.33,
+                  ease: "power2.in",
+                },
+                1
+              );
+            }
+
             // ========================================
             // About Timeline
             // ========================================
@@ -622,18 +680,6 @@ export function useVideoScrub(
               },
               0.33
             );
-
-            if (fullscreenCopy) {
-              aboutTimeline.to(
-                fullscreenCopy,
-                {
-                  autoAlpha: 0,
-                  duration: 0.1,
-                  ease: "power2.in",
-                },
-                0.33
-              );
-            }
 
             // Gradual camera framing
 
@@ -709,6 +755,65 @@ export function useVideoScrub(
               0.51
             );
 
+            // 1. Hold the last About frame, then fade its copy and
+            //    overlay away. (66% -> 71%)
+
+            if (aboutIntro) {
+              aboutTimeline.to(
+                aboutIntro,
+                {
+                  autoAlpha: 0,
+                  duration: 0.05,
+                  ease: "power2.in",
+                },
+                0.66
+              );
+            }
+
+            if (aboutOverlay) {
+              aboutTimeline.to(
+                aboutOverlay,
+                {
+                  autoAlpha: 0,
+                  duration: 0.05,
+                  ease: "power2.in",
+                },
+                0.66
+              );
+            }
+
+            if (aboutChapter) {
+              aboutTimeline.to(
+                aboutChapter,
+                {
+                  autoAlpha: 0,
+                  duration: 0.05,
+                },
+                0.66
+              );
+            }
+
+            if (activitiesLabel) {
+              aboutTimeline.to(
+                activitiesLabel,
+                {
+                  autoAlpha: 0,
+                  duration: 0.05,
+                },
+                0.66
+              );
+            }
+
+            aboutTimeline.to(
+              activityRows,
+              {
+                autoAlpha: 0,
+                duration: 0.05,
+                ease: "power2.in",
+              },
+              0.66
+            );
+
             // ========================================
             // Farm Timeline
             // ========================================
@@ -759,65 +864,6 @@ export function useVideoScrub(
                 ease: "none",
               },
             });
-
-            // 1. Hold the last About frame, then fade its copy and
-            //    overlay away. (66% -> 71%)
-
-            if (aboutIntro) {
-              farmTimeline.to(
-                aboutIntro,
-                {
-                  autoAlpha: 0,
-                  duration: 0.05,
-                  ease: "power2.in",
-                },
-                0.66
-              );
-            }
-
-            if (aboutOverlay) {
-              farmTimeline.to(
-                aboutOverlay,
-                {
-                  autoAlpha: 0,
-                  duration: 0.05,
-                  ease: "power2.in",
-                },
-                0.66
-              );
-            }
-
-            if (aboutChapter) {
-              farmTimeline.to(
-                aboutChapter,
-                {
-                  autoAlpha: 0,
-                  duration: 0.05,
-                },
-                0.66
-              );
-            }
-
-            if (activitiesLabel) {
-              farmTimeline.to(
-                activitiesLabel,
-                {
-                  autoAlpha: 0,
-                  duration: 0.05,
-                },
-                0.66
-              );
-            }
-
-            farmTimeline.to(
-              activityRows,
-              {
-                autoAlpha: 0,
-                duration: 0.05,
-                ease: "power2.in",
-              },
-              0.66
-            );
 
             // 2. Crossfade About -> Farm fullscreen. (66% -> 72%)
 
@@ -1048,7 +1094,7 @@ export function useVideoScrub(
               // Synchronize timelines
 
               heroTimeline.time(
-                Math.min(heroProgress, heroTimeline.duration()),
+                Math.min(p / 0.33, heroTimeline.duration()),
                 true
               );
 
@@ -1061,6 +1107,10 @@ export function useVideoScrub(
                 Math.min(p, farmTimeline.duration()),
                 true
               );
+
+              // Warm the next scene before its crossfade.
+              if (p >= 0.16) aboutScrub.warm();
+              if (p >= 0.48) farmScrub.warm();
 
               // Synchronize video frames
 
@@ -1113,6 +1163,57 @@ export function useVideoScrub(
             measureFarmGeometry();
             render(master.progress);
 
+            // Overlapping chapters cannot use their raw DOM offsets.
+            const navigateToChapter = (hash: string) => {
+              let position: number;
+              switch (hash) {
+                case "#home":
+                  position = 0;
+                  break;
+                case "#about":
+                case "#activities":
+                  position = (CINEMATIC_DISTANCE * ABOUT_HOLD_POINT +
+                    ABOUT_HOLD_DISTANCE / 2) / DESKTOP_DISTANCE;
+                  break;
+                case "#farm-management":
+                  position = 1;
+                  break;
+                default:
+                  return false;
+              }
+
+              window.scrollTo({
+                top: master.start + (master.end - master.start) * position,
+                behavior: "auto",
+              });
+              ScrollTrigger.update();
+              return true;
+            };
+
+            const handleChapterClick = (event: MouseEvent) => {
+              if (event.defaultPrevented || event.button !== 0 ||
+                  event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+              const link = event.target instanceof Element
+                ? event.target.closest<HTMLAnchorElement>("a[href^='#']")
+                : null;
+              const hash = link?.getAttribute("href");
+              if (!hash || !navigateToChapter(hash)) return;
+
+              event.preventDefault();
+              if (window.location.hash !== hash) {
+                window.history.pushState(null, "", hash);
+              }
+            };
+
+            const handleHashChange = () => {
+              navigateToChapter(window.location.hash);
+            };
+
+            document.addEventListener("click", handleChapterClick);
+            window.addEventListener("hashchange", handleHashChange);
+            const initialHashFrame = requestAnimationFrame(handleHashChange);
+
             void document.fonts.ready.then(() => {
               if (!cancelled) {
                 ScrollTrigger.refresh();
@@ -1129,6 +1230,17 @@ export function useVideoScrub(
               stage.classList.remove(
                 "is-cinematic"
               );
+
+              cancelAnimationFrame(initialHashFrame);
+              document.removeEventListener("click", handleChapterClick);
+              window.removeEventListener("hashchange", handleHashChange);
+
+              if (farmVisual) {
+                for (const { property, value, priority } of originalGeometry) {
+                  if (value) farmVisual.style.setProperty(property, value, priority);
+                  else farmVisual.style.removeProperty(property);
+                }
+              }
 
               progressFill?.style.removeProperty(
                 "--progress"

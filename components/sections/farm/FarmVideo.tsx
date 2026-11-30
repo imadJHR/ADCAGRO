@@ -13,11 +13,11 @@ export default function FarmVideo({
       {src ? (
         <video
           className="adc-farm-video"
-          src={src}
+          data-src={src}
           poster={poster}
           muted
           playsInline
-          preload="auto"
+          preload="none"
           autoPlay={false}
           controls={false}
           disablePictureInPicture

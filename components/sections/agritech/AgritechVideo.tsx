@@ -1,32 +1,9 @@
 
 "use client";
 
-import {
-  useRef,
-  useSyncExternalStore,
-} from "react";
-
+import { useRef } from "react";
 import { useAgritechScrub } from "@/hooks/useAgritechScrub";
-
-const QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribe(callback: () => void) {
-  const media = window.matchMedia(QUERY);
-
-  media.addEventListener("change", callback);
-
-  return () => {
-    media.removeEventListener("change", callback);
-  };
-}
-
-function getSnapshot() {
-  return window.matchMedia(QUERY).matches;
-}
-
-function getServerSnapshot() {
-  return true;
-}
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface AgritechVideoProps {
   src?: string;
@@ -41,11 +18,7 @@ export default function AgritechVideo({
 
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const reducedMotion = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  const reducedMotion = useReducedMotion();
 
   useAgritechScrub(
     visualRef,
@@ -64,13 +37,11 @@ export default function AgritechVideo({
           <video
             ref={videoRef}
             className="adc-agritech-video"
-            src={reducedMotion ? undefined : src}
+            data-src={src}
             poster={poster}
             muted
             playsInline
-            preload={
-              reducedMotion ? "none" : "auto"
-            }
+            preload="none"
             autoPlay={false}
             controls={false}
             disablePictureInPicture
