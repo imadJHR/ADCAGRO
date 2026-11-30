@@ -19,3 +19,19 @@ Until then the abstract field-line compositions are intentional placeholders.
 
 Verify desktop/tablet/mobile layout, the #products navigation anchor,
 image crop and loading, TypeScript, lint and build before merge.
+
+## Integration — uploaded assets
+
+The five asset paths were found in the uploaded commit 51bcd0508b73c3b5e6e35fbb0024604a965d5ed5.
+Citrus and wheat were visually inspected and identified by their JPEG file
+signatures despite their .webp filenames. They are renamed to .jpg without
+changing their original bytes. The connector could not return the binary
+contents of dates, olives and alfalfa; their current paths are preserved.
+The Next.js optimizer serves responsive variants from the originals.
+True WebP conversion and verification of the three remaining formats can be
+performed locally; merely changing a filename does not convert image data.
+
+The photos are enabled, with SVG field lines and subtle unpinned GSAP motion.
+Mobile uses a single column and reduced motion keeps content static.
+All images are illustrative, not verified photographs of ADC-owned fields.
+Build, visual QA and network measurements remain pending.

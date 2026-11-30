@@ -1,29 +1,78 @@
-import Image from "next/image";
+"use client";
 
-// Enable only once all five commissioned photographs exist in public/images/crops.
-const photographsReady = false;
+import { useRef } from "react";
+import Image from "next/image";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const crops = [
-  { name: "Dates", detail: "Date palms", image: "dates.webp", alt: "Ripe dates on a date palm", motif: "01", color: "dates" },
-  { name: "Olives", detail: "Olive groves", image: "olives.webp", alt: "Fresh olives on a silvery olive branch", motif: "02", color: "olives" },
-  { name: "Citrus", detail: "Citrus orchards", image: "citrus.webp", alt: "Ripe citrus fruit among green leaves", motif: "03", color: "citrus" },
-  { name: "Wheat", detail: "Cereal crops", image: "wheat.webp", alt: "Golden wheat heads in a cultivated field", motif: "04", color: "wheat" },
-  { name: "Alfalfa", detail: "Forage crops", image: "alfalfa.webp", alt: "Healthy green alfalfa leaves in a field", motif: "05", color: "alfalfa" },
+  { name: "Dates", detail: "Date palms", image: "dates.webp", alt: "Date palms in a cultivated plantation", motif: "01", color: "dates" },
+  { name: "Olives", detail: "Olive groves", image: "olives.webp", alt: "Olive trees in an orchard", motif: "02", color: "olives" },
+  { name: "Citrus", detail: "Citrus orchards", image: "citrus.jpg", alt: "Rows of orange trees bearing ripe fruit", motif: "03", color: "citrus" },
+  { name: "Wheat", detail: "Cereal crops", image: "wheat.jpg", alt: "Golden wheat heads and curved rows of a wheat field", motif: "04", color: "wheat" },
+  { name: "Alfalfa", detail: "Forage crops", image: "alfalfa.webp", alt: "Cultivated alfalfa vegetation", motif: "05", color: "alfalfa" },
 ] as const;
 
-function FieldLines({ className }: { className?: string }) {
+function FieldLines() {
   return (
-    <svg className={className} viewBox="0 0 640 440" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      {Array.from({ length: 15 }, (_, index) => (
-        <path key={index} d={`M ${-240 + index * 45} 480 C ${70 + index * 25} 340, ${-30 + index * 36} 180, ${340 + index * 34} -60`} stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+    <svg className="adc-crops-field-art" viewBox="0 0 640 240" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      {Array.from({ length: 19 }, (_, index) => (
+        <path key={index} d={`M ${-180 + index * 40} 260 C ${100 + index * 18} 180, ${-40 + index * 36} 45, ${270 + index * 34} -40`} stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       ))}
     </svg>
   );
 }
 
 export default function Crops() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const media = gsap.matchMedia();
+    media.add({
+      all: "all",
+      desktop: "(min-width: 1024px) and (min-height: 650px)",
+      reducedMotion: "(prefers-reduced-motion: reduce)",
+    }, (context) => {
+      if (context.conditions?.reducedMotion) return;
+
+      const desktop = Boolean(context.conditions?.desktop);
+      const heading = section.querySelector<HTMLElement>(".adc-crops-heading");
+      if (heading) {
+        gsap.fromTo(heading, { y: desktop ? 28 : 12 }, {
+          y: 0, ease: "none",
+          scrollTrigger: { trigger: heading, start: "top 95%", end: "top 55%", scrub: true, invalidateOnRefresh: true },
+        });
+      }
+
+      section.querySelectorAll<HTMLElement>(".adc-crop").forEach((card) => {
+        const frame = card.querySelector<HTMLElement>(".adc-crop-media");
+        const photograph = card.querySelector<HTMLElement>(".adc-crop-photograph");
+        const caption = card.querySelector<HTMLElement>(".adc-crop-caption");
+        if (frame && photograph && desktop) {
+          gsap.fromTo(photograph, { yPercent: -3, scale: 1.08 }, {
+            yPercent: 3, scale: 1.08, ease: "none",
+            scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+          });
+        }
+        if (caption) {
+          gsap.fromTo(caption, { y: desktop ? 16 : 8 }, {
+            y: 0, ease: "none",
+            scrollTrigger: { trigger: card, start: "top 95%", end: "top 50%", scrub: true, invalidateOnRefresh: true },
+          });
+        }
+      });
+
+      // Crops adds no pin or spacer. Upstream cinematic stages retain their own geometry.
+      ScrollTrigger.sort();
+    });
+
+    return () => media.revert();
+  }, { scope: sectionRef });
+
   return (
-    <section id="products" className="adc-crops" aria-labelledby="adc-crops-title">
+    <section ref={sectionRef} id="products" className="adc-crops" aria-labelledby="adc-crops-title">
       <div className="adc-container adc-crops-inner">
         <div className="adc-crops-top">
           <span className="adc-crops-eyebrow">06 — Our Crops</span>
@@ -38,18 +87,31 @@ export default function Crops() {
           <p>From orchards to open fields, five crop families reflect the diversity of agricultural production.</p>
         </div>
 
+        <div className="adc-crops-atlas-strip" aria-hidden="true">
+          <FieldLines />
+          <div className="adc-crops-atlas-label">
+            <span>ADC / FIELD ATLAS</span>
+            <span>05 CROP FAMILIES</span>
+          </div>
+        </div>
+
         <div className="adc-crops-grid">
           {crops.map((crop, index) => (
             <article key={crop.name} className={`adc-crop adc-crop--${crop.color}`}>
               <div className="adc-crop-media">
-                {photographsReady ? (
-                  <Image src={`/images/crops/${crop.image}`} alt={crop.alt} fill sizes={index < 2 ? "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 55vw" : "(max-width: 767px) 100vw, 33vw"} />
-                ) : (
-                  <div className="adc-crop-placeholder" aria-hidden="true">
-                    <FieldLines className="adc-crop-field-lines" />
-                    <span className="adc-crop-placeholder-index">{crop.motif}</span>
-                  </div>
-                )}
+                <div className="adc-crop-photograph">
+                  <Image
+                    src={`/images/crops/${crop.image}`}
+                    alt={crop.alt}
+                    fill
+                    loading="lazy"
+                    sizes={index === 0
+                      ? "(max-width: 767px) 90vw, (max-width: 1023px) 90vw, (max-width: 1920px) 52vw, 1000px"
+                      : index === 1
+                        ? "(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 37vw"
+                        : "(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 29vw"}
+                  />
+                </div>
                 <span className="adc-crop-index" aria-hidden="true">{crop.motif} / 05</span>
               </div>
               <div className="adc-crop-caption">
