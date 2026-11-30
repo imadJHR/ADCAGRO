@@ -3085,3 +3085,15 @@ video {
 @media (prefers-reduced-motion: reduce) {
   .adc-crop-photograph { transform: none; }
 }
+
+
+/* Mobile-only compact cinematic flow. Keep original media sizes, copy,
+   spacing inside sections and full-bleed About composition. */
+@media (max-width: 1023px) {
+  .adc-hero,
+  .adc-farm,
+  .adc-drones,
+  .adc-agritech {
+    min-height: 0;
+  }
+}

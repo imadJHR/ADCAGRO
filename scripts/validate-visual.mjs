@@ -7,6 +7,11 @@ const out = path.resolve("docs/perf-evidence/visual");
 await fs.mkdir(out, { recursive: true });
 
 const profiles = [
+  ...["ar", "en"].flatMap(locale => [320, 360, 430, 768].map(width => ({
+    name: `compact-${width}`, locale, url: locale === "ar" ? "/" : "/en",
+    viewport: { width, height: width === 768 ? 1024 : width === 320 ? 568 : width === 360 ? 780 : 932 },
+    isMobile: width < 768, hasTouch: true, deviceScaleFactor: 1,
+  }))),
   { name: "desktop-1366", locale: "ar", url: "/", viewport: { width: 1366, height: 768 } },
   { name: "desktop-1920", locale: "ar", url: "/", viewport: { width: 1920, height: 1080 } },
   { name: "tablet-768", locale: "ar", url: "/", viewport: { width: 768, height: 1024 } },
@@ -51,6 +56,12 @@ try {
             ready: v.readyState,
             error: v.error?.code ?? null,
           })),
+          mobilePinSpacers: document.querySelectorAll(".pin-spacer-adc-mobile-hero, .pin-spacer-adc-mobile-about, .pin-spacer-adc-mobile-farm").length,
+          heroExtraBottom: (() => {
+            const hero = document.querySelector(".adc-hero");
+            const scene = document.querySelector(".adc-hero-scene");
+            return hero && scene ? Math.round(hero.getBoundingClientRect().bottom - scene.getBoundingClientRect().bottom) : null;
+          })(),
           triggers: typeof window.ScrollTrigger !== "undefined" ? window.ScrollTrigger.getAll().length : null,
         }));
         samples.push({ label, ...state });
@@ -74,7 +85,8 @@ try {
         await shot(`back-${Math.round(f * 100)}`);
       }
 
-      const ok = errors.length === 0 && samples.every((s) => s.overflow <= 1 && s.videos.every((v) => v.error === null));
+      const compact = options.viewport.width < 1024;
+      const ok = errors.length === 0 && samples.every((s) => s.overflow <= 1 && s.videos.every((v) => v.error === null) && (!compact || (s.mobilePinSpacers === 0 && s.heroExtraBottom !== null && Math.abs(s.heroExtraBottom) <= 24)));
       if (!ok) failed = true;
       const record = { tag, viewport: options.viewport, ok, errors, samples };
       results.push(record);
