@@ -20,6 +20,25 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ADC — Agricultural Development Company",
   description: "From Seed to World.",
+  metadataBase: new URL("https://www.adcagro.com"),
+  icons: {
+    icon: [{ url: "/favicon.ico" }, { url: "/brand/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
+  openGraph: {
+    title: "ADC — Agricultural Development Company",
+    description: "From Seed to World.",
+    type: "website",
+    siteName: "ADC",
+    images: [{ url: "/brand/social-logo.png", width: 1200, height: 630, alt: "Agricultural Development Company logo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ADC — Agricultural Development Company",
+    description: "From Seed to World.",
+    images: ["/brand/social-logo.png"],
+  },
 };
 
 interface RootLayoutProps {
