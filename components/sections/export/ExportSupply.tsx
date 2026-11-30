@@ -6,8 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { Boxes, ClipboardCheck, Sprout, Truck } from "lucide-react";
 import "./export.css";
 
-// Existing orchard visual, pending the approved dedicated logistics photograph.
-const exportImage = { src: "/images/crops/citrus.jpg", alt: "An orchard of orange trees carrying ripe fruit" };
+const exportImage = { src: "/images/export/packing.jpg", alt: "Illustrative agricultural produce packing facility" };
 
 const stages = [
   { title: "Harvest & sourcing", description: "Connecting agricultural production with market requirements.", Icon: Sprout },
@@ -79,7 +78,7 @@ export default function ExportSupply() {
               <Image src={exportImage.src} alt={exportImage.alt} fill loading="lazy" sizes="(max-width: 900px) 90vw, (max-width: 1920px) 48vw, 950px" />
               <div className="adc-export-photo-label"><span>ADC / SUPPLY CHAIN</span><span>FIELD TO MARKET</span></div>
             </div>
-            <figcaption>Every journey begins with the land.</figcaption>
+            <figcaption>From harvest to preparation.</figcaption>
           </figure>
 
           <ol className="adc-export-steps">

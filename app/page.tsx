@@ -5,6 +5,7 @@ import Drones from "@/components/sections/drones/Drones";
 import Agritech from "@/components/sections/agritech/Agritech";
 import Crops from "@/components/sections/crops/Crops";
 import ExportSupply from "@/components/sections/export/ExportSupply";
+import Vision from "@/components/sections/vision/Vision";
 
 export default function Home() {
   return (
@@ -20,6 +21,8 @@ export default function Home() {
       <Crops />
 
       <ExportSupply />
+
+      <Vision />
     </main>
   );
 }
