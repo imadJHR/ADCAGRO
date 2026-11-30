@@ -52,7 +52,10 @@ export default function Agritech() {
 
           </div>
 
-          <AgritechVideo />
+          <AgritechVideo
+            src="/videos/agritech/agritech-scrub.mp4"
+            poster="/images/agritech/first-frame.png"
+          />
 
         </div>
 

@@ -2260,3 +2260,74 @@ video {
     line-height: 1.6;
   }
 }
+
+/* ========================================
+   27 — AGRITECH CINEMATIC OPTIMIZATION
+======================================== */
+
+@media (min-width: 1024px) {
+
+  .adc-agritech-grid {
+    position: relative;
+    width: 100%;
+  }
+
+  .adc-agritech-media {
+    align-self: start;
+  }
+
+  .adc-agritech-capability {
+    min-width: 0;
+  }
+}
+
+/* Short desktop viewports */
+
+@media (min-width: 1024px) and (max-height: 900px) {
+
+  .adc-agritech-title {
+    font-size: clamp(44px, 5vw, 78px);
+  }
+
+  .adc-agritech-copy {
+    gap: 24px;
+  }
+
+  .adc-agritech-description {
+    margin-top: 18px;
+
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .adc-agritech-capability {
+    padding-block: 12px;
+  }
+
+  .adc-agritech-capability h3 {
+    font-size: clamp(20px, 1.7vw, 28px);
+  }
+
+  .adc-agritech-capability p {
+    margin-top: 6px;
+
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .adc-agritech-visual {
+    height: 72svh;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .adc-agritech-capability {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
