@@ -6,11 +6,14 @@ import Agritech from "@/components/sections/agritech/Agritech";
 import Crops from "@/components/sections/crops/Crops";
 import ExportSupply from "@/components/sections/export/ExportSupply";
 import Vision from "@/components/sections/vision/Vision";
+import Contact from "@/components/sections/contact/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <main className="relative bg-adc-ivory">
+    <>
       <Header />
+      <main className="relative bg-adc-ivory">
 
       <Hero />
 
@@ -22,7 +25,10 @@ export default function Home() {
 
       <ExportSupply />
 
-      <Vision />
-    </main>
+        <Vision />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

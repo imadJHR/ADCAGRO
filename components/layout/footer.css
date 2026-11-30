@@ -1,0 +1,16 @@
+.adc-footer { background:var(--adc-ivory); color:var(--adc-dark); }
+.adc-footer-inner { padding-block:clamp(44px,6vw,90px) 28px; }
+.adc-footer-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:24px; padding-bottom:clamp(32px,5vw,70px); border-bottom:1px solid rgb(37 44 27 / 22%); }
+.adc-footer-brand { display:flex; align-items:center; gap:16px; }
+.adc-footer-brand img { width:92px; height:auto; }
+.adc-footer-brand span { font-size:13px; font-weight:600; line-height:1.2; letter-spacing:-.025em; }
+.adc-footer-top > p { font-size:clamp(24px,3vw,46px); line-height:1.05; font-weight:500; letter-spacing:-.05em; margin:0; }
+.adc-footer-back { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; min-height:44px; white-space:nowrap; }
+.adc-footer-middle { display:grid; grid-template-columns:minmax(100px,.35fr) minmax(0,1fr); gap:24px; padding-block:32px; border-bottom:1px solid rgb(37 44 27 / 22%); }
+.adc-footer-label { text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:600; color:var(--adc-olive); padding-top:12px; }
+.adc-footer-middle nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 24px; }
+.adc-footer-middle nav a { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:500; min-height:44px; }
+.adc-footer-middle nav svg { color:var(--adc-olive); flex-shrink:0; }
+.adc-footer-bottom { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:22px; font-size:10px; color:var(--adc-olive); text-transform:uppercase; letter-spacing:.07em; }
+@media(max-width:900px) { .adc-footer-top { grid-template-columns:1fr 1fr; } .adc-footer-back { justify-self:start; } .adc-footer-middle nav { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .adc-footer-top,.adc-footer-middle { grid-template-columns:1fr; } .adc-footer-top { gap:20px; } .adc-footer-middle { gap:12px; } .adc-footer-middle nav { gap:4px 16px; } .adc-footer-brand img { width:80px; } }

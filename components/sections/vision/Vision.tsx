@@ -72,7 +72,7 @@ export default function Vision() {
         </div>
         <figure className="adc-vision-figure">
           <div className="adc-vision-photo">
-            <Image src="/images/farm/first-frame.png" alt="Illustrative cultivated agricultural landscape" fill loading="lazy" sizes="(max-width: 767px) 90vw, 90vw" />
+            <Image src="/images/vision/land.jpg" alt="Illustrative cultivated agricultural landscape" fill loading="lazy" sizes="(max-width: 767px) 90vw, 90vw" />
             <div className="adc-vision-photo-caption"><span>THE LAND</span><span>THE NEXT GENERATION</span></div>
           </div>
           <figcaption>Looking ahead, grounded in agriculture.</figcaption>
