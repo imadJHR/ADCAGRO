@@ -25,7 +25,6 @@ export default function Hero({ locale }: { locale: Locale }) {
           <HeroMask>
             <HeroVideo
               src="/videos/hero/germination-scrub.mp4"
-              poster="/images/hero/first-frame.webp"
             />
           </HeroMask>
           <HeroProgress locale={locale} />

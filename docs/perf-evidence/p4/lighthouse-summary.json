@@ -1,0 +1,251 @@
+{
+  "protocol": "Lighthouse 13.6.0, mobile, 390x844 DPR2, simulate, 4x CPU, RTT 562.5ms, 1474.56kbps down, 675kbps up",
+  "hostLoadPercentAtFinalRuns": 59,
+  "before": {
+    "ar": [
+      {
+        "performance": 80,
+        "fcp": 1062,
+        "lcp": 5037,
+        "tbt": 130,
+        "cls": 0.0015,
+        "si": 1730,
+        "tti": 5044,
+        "bytes": 1141,
+        "mainThread": 2243,
+        "bootup": 632
+      },
+      {
+        "performance": 87,
+        "fcp": 1068,
+        "lcp": 3843,
+        "tbt": 128,
+        "cls": 0,
+        "si": 2289,
+        "tti": 4806,
+        "bytes": 1141,
+        "mainThread": 2248,
+        "bootup": 660
+      },
+      {
+        "performance": 88,
+        "fcp": 1065,
+        "lcp": 3840,
+        "tbt": 79,
+        "cls": 0,
+        "si": 2478,
+        "tti": 4703,
+        "bytes": 1141,
+        "mainThread": 1949,
+        "bootup": 652
+      }
+    ],
+    "en": [
+      {
+        "performance": 86,
+        "fcp": 1064,
+        "lcp": 3839,
+        "tbt": 171,
+        "cls": 0,
+        "si": 1717,
+        "tti": 3951,
+        "bytes": 947,
+        "mainThread": 1875,
+        "bootup": 859
+      },
+      {
+        "performance": 88,
+        "fcp": 1063,
+        "lcp": 3838,
+        "tbt": 117,
+        "cls": 0,
+        "si": 1900,
+        "tti": 3970,
+        "bytes": 947,
+        "mainThread": 1563,
+        "bootup": 645
+      },
+      {
+        "performance": 87,
+        "fcp": 1064,
+        "lcp": 3839,
+        "tbt": 140,
+        "cls": 0,
+        "si": 1877,
+        "tti": 3989,
+        "bytes": 947,
+        "mainThread": 1841,
+        "bootup": 738
+      }
+    ]
+  },
+  "after": {
+    "ar": [
+      {
+        "performance": 92,
+        "fcp": 1075,
+        "lcp": 2994,
+        "tbt": 167,
+        "cls": 0.0007,
+        "si": 1717,
+        "tti": 3976,
+        "bytes": 614,
+        "mainThread": 2187,
+        "bootup": 778
+      },
+      {
+        "performance": 91,
+        "fcp": 1106,
+        "lcp": 2977,
+        "tbt": 213,
+        "cls": 0.0007,
+        "si": 1844,
+        "tti": 4122,
+        "bytes": 614,
+        "mainThread": 2620,
+        "bootup": 831
+      },
+      {
+        "performance": 82,
+        "fcp": 1064,
+        "lcp": 4227,
+        "tbt": 211,
+        "cls": 0.0007,
+        "si": 1632,
+        "tti": 4257,
+        "bytes": 614,
+        "mainThread": 2287,
+        "bootup": 754
+      },
+      {
+        "performance": 78,
+        "fcp": 1110,
+        "lcp": 4000,
+        "tbt": 388,
+        "cls": 0.0007,
+        "si": 1771,
+        "tti": 4099,
+        "bytes": 614,
+        "mainThread": 3145,
+        "bootup": 1087
+      },
+      {
+        "performance": 82,
+        "fcp": 1064,
+        "lcp": 4221,
+        "tbt": 224,
+        "cls": 0.0007,
+        "si": 1383,
+        "tti": 4251,
+        "bytes": 614,
+        "mainThread": 2492,
+        "bootup": 793
+      },
+      {
+        "performance": 80,
+        "fcp": 1067,
+        "lcp": 4234,
+        "tbt": 267,
+        "cls": 0.0007,
+        "si": 1673,
+        "tti": 4264,
+        "bytes": 614,
+        "mainThread": 2637,
+        "bootup": 890
+      }
+    ],
+    "en": [
+      {
+        "performance": 94,
+        "fcp": 1064,
+        "lcp": 2963,
+        "tbt": 81,
+        "cls": 0,
+        "si": 1388,
+        "tti": 3268,
+        "bytes": 419,
+        "mainThread": 1758,
+        "bootup": 721
+      },
+      {
+        "performance": 92,
+        "fcp": 1065,
+        "lcp": 2966,
+        "tbt": 173,
+        "cls": 0,
+        "si": 1478,
+        "tti": 3305,
+        "bytes": 419,
+        "mainThread": 2014,
+        "bootup": 797
+      },
+      {
+        "performance": 94,
+        "fcp": 1061,
+        "lcp": 2955,
+        "tbt": 73,
+        "cls": 0,
+        "si": 1358,
+        "tti": 3254,
+        "bytes": 419,
+        "mainThread": 1696,
+        "bootup": 706
+      }
+    ]
+  },
+  "medians": {
+    "before": {
+      "ar": {
+        "performance": 87,
+        "fcp": 1065,
+        "lcp": 3843,
+        "tbt": 128,
+        "cls": 0,
+        "si": 2289,
+        "tti": 4806,
+        "bytes": 1141,
+        "mainThread": 2243,
+        "bootup": 652
+      },
+      "en": {
+        "performance": 87,
+        "fcp": 1064,
+        "lcp": 3839,
+        "tbt": 140,
+        "cls": 0,
+        "si": 1877,
+        "tti": 3970,
+        "bytes": 947,
+        "mainThread": 1841,
+        "bootup": 738
+      }
+    },
+    "after": {
+      "ar": {
+        "performance": 82,
+        "fcp": 1075,
+        "lcp": 4221,
+        "tbt": 224,
+        "cls": 0.0007,
+        "si": 1717,
+        "tti": 4251,
+        "bytes": 614,
+        "mainThread": 2620,
+        "bootup": 831
+      },
+      "en": {
+        "performance": 94,
+        "fcp": 1064,
+        "lcp": 2963,
+        "tbt": 81,
+        "cls": 0,
+        "si": 1388,
+        "tti": 3268,
+        "bytes": 419,
+        "mainThread": 1758,
+        "bootup": 721
+      }
+    }
+  },
+  "note": "Les runs AR finaux sont très dispersés (score 78-92, LCP 2.98-4.23 s, TBT 166-388 ms) alors que la charge CPU de l'hôte était de 59%. La médiane AR n'est pas décisionnelle. Les trois premiers runs AR donnaient 92, 91, 82 et LCP 2.98-4.23. EN est stable (92-94). Les octets et les tailles de poster sont des mesures déterministes."
+}

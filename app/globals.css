@@ -332,7 +332,36 @@ video {
   object-fit: cover;
   object-position: 65% center;
 
+  background: var(--adc-ivory);
+
   pointer-events: none;
+}
+
+/* Responsive first-frame layer. It covers the paused video until the
+   scrubber has decoded and sought a real frame, then fades out. */
+.adc-video-poster {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+  user-select: none;
+
+  opacity: 1;
+  transition: opacity 220ms var(--adc-ease);
+}
+
+.adc-video-poster[data-hidden="true"] {
+  opacity: 0;
+}
+
+.adc-hero-poster {
+  object-position: 65% center;
 }
 
 .adc-hero-placeholder {
@@ -507,7 +536,7 @@ video {
 }
 
 .adc-progress-total {
-  opacity: 0.4;
+  opacity: 0.72;
   font-variant-numeric: tabular-nums;
 }
 
@@ -741,6 +770,8 @@ video {
 .adc-about-video {
   object-fit: cover;
   object-position: center;
+
+  background: var(--adc-dark);
 }
 
 .adc-about-placeholder {
@@ -2610,6 +2641,7 @@ video {
   }
 
   .adc-hero-video { object-position: 60% center; }
+  .adc-hero-poster { object-position: 60% center; }
 
   .adc-hero-fullscreen-copy,
   .adc-hero-fullscreen-overlay {
@@ -2725,6 +2757,24 @@ video {
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.adc-header-language a {
+  opacity: 0.75;
+}
+
+@media (max-width: 1199px) {
+  .adc-header-language {
+    gap: 2px;
+  }
+
+  .adc-header-language a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 .adc-header-language-divider {
@@ -3084,6 +3134,7 @@ video {
 
 @media (prefers-reduced-motion: reduce) {
   .adc-crop-photograph { transform: none; }
+  .adc-video-poster { transition: none; }
 }
 
 

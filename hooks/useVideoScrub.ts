@@ -69,7 +69,8 @@ const mapCinematicProgress = (progress: number) => {
 export function createVideoScrubber(
   video: HTMLVideoElement,
   preloadTarget?: Element,
-  preloadMargin = "150% 0px"
+  preloadMargin = "150% 0px",
+  warmAtProgress = 0
 ) {
   let desiredProgress = 0;
   let rafId = 0;
@@ -251,7 +252,7 @@ export function createVideoScrubber(
 
     render(progress: number) {
       desiredProgress = clamp(progress);
-      if (desiredProgress > 0) warm();
+      if (desiredProgress > warmAtProgress) warm();
       scheduleSeek();
     },
 
@@ -520,7 +521,8 @@ export function useVideoScrub(
               desktop || context.conditions?.compactMobile ? undefined : about,
               // Mobile: preload near the next chapter, not while the visitor
               // is still at the beginning. Pixel margin follows viewport height.
-              `0px 0px ${Math.round(window.innerHeight * 0.2)}px 0px`
+              `0px 0px ${Math.round(window.innerHeight * 0.2)}px 0px`,
+              context.conditions?.compactMobile ? 0.2 : 0
             );
 
           const farmScrub =

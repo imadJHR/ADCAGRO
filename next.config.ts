@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+const heroPosterPreload = [
+  "</images/hero/first-frame-960.webp>; rel=preload; as=image; fetchpriority=high",
+  'imagesrcset="/images/hero/first-frame-960.webp 960w, /images/hero/first-frame-1440.webp 1440w, /images/hero/first-frame-1920.webp 1920w, /images/hero/first-frame-2560.webp 2560w"',
+  'imagesizes="(min-width: 1024px) 72vw, 100vw"',
+].join("; ");
+
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
@@ -19,11 +25,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/",
-        headers: [{ key: "Link", value: "</images/hero/first-frame.webp>; rel=preload; as=image; fetchpriority=high" }],
+        headers: [{ key: "Link", value: heroPosterPreload }],
       },
       {
         source: "/en",
-        headers: [{ key: "Link", value: "</images/hero/first-frame.webp>; rel=preload; as=image; fetchpriority=high" }],
+        headers: [{ key: "Link", value: heroPosterPreload }],
       },
     ];
     return cache;

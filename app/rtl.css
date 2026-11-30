@@ -25,7 +25,7 @@ html[lang="ar"] .adc-agritech-title { font-size: clamp(36px, 4.4vw, 80px); }
 html[lang="ar"] .adc-crops-heading h2, html[lang="ar"] .adc-export-heading h2, html[lang="ar"] .adc-vision-heading h2, html[lang="ar"] .adc-contact-intro h2 { font-size: clamp(40px, 5.8vw, 100px); }
 html[lang="ar"] .adc-footer-signature p { font-size: clamp(40px, 6.6vw, 118px); }
 html[lang="ar"] .adc-header-language { direction: ltr; font-family: var(--font-geist-sans), Arial, sans-serif; }
-.adc-header-language a { opacity: .55; }
+.adc-header-language a { opacity: .75; }
 .adc-header-language a[aria-current="page"] { opacity: 1; color: var(--adc-dark); text-decoration: underline; text-underline-offset: 4px; }
 html[lang="ar"] :is(.adc-header-mobile-link,.adc-footer-group a,.adc-about-activity,.adc-vision-link,.adc-contact-submit) svg { transform: scaleX(-1); }
 html[lang="ar"] .adc-discover-link svg { transform: scaleX(-1); }

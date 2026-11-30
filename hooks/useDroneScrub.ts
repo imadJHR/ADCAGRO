@@ -57,7 +57,11 @@ export function useDroneScrub(
 
           if (reducedMotion) return;
 
-          const scrubber = createVideoScrubber(video, section);
+          const scrubber = createVideoScrubber(
+            video,
+            visual,
+            `0px 0px ${Math.round(window.innerHeight * 0.6)}px 0px`
+          );
 
           // ========================================
           // 01 — Chapter identification
