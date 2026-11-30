@@ -1307,29 +1307,27 @@ export function useVideoScrub(
             },
           });
 
-          ScrollTrigger.create({
+          // Farm can be taller than the screen on mobile. Pin only its
+          // cinematic window so the video stays visible throughout the scrub.
+          const farmScene = farmVisual ?? farm;
+          const pinFarmScene = Boolean(context.conditions?.heroScenePin && farmVisual);
+
+          const mobileFarm = ScrollTrigger.create({
             id: "adc-mobile-farm",
-
-            trigger: farm,
-
-            start: "bottom bottom",
-
-            end: () =>
-              `+=${window.innerHeight * MOBILE_DISTANCE}`,
-
-            pin: true,
-            pinSpacing: true,
-
+            trigger: farmScene,
+            start: pinFarmScene ? "center center" : "top 90%",
+            end: pinFarmScene
+              ? () => `+=${window.innerHeight * MOBILE_DISTANCE}`
+              : "bottom 10%",
+            pin: pinFarmScene ? farmScene : false,
+            pinSpacing: pinFarmScene,
+            anticipatePin: pinFarmScene ? 1 : 0,
             invalidateOnRefresh: true,
-
-            onUpdate: (self) => {
-              farmScrub.render(self.progress);
-            },
-
-            onRefresh: (self) => {
-              farmScrub.render(self.progress);
-            },
+            onUpdate: (self) => farmScrub.render(self.progress),
+            onRefresh: (self) => farmScrub.render(self.progress),
           });
+
+          farmScrub.render(mobileFarm.progress);
 
           void document.fonts.ready.then(() => {
             if (!cancelled) {
