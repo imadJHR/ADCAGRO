@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/hero/Hero";
 import Drones from "@/components/sections/drones/Drones";
 import Agritech from "@/components/sections/agritech/Agritech";
+import Crops from "@/components/sections/crops/Crops";
 
 export default function Home() {
   return (
@@ -14,6 +15,8 @@ export default function Home() {
       <Drones />
 
       <Agritech />
+
+      <Crops />
     </main>
   );
 }
