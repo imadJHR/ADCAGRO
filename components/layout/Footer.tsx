@@ -16,7 +16,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div className="adc-footer-top">
           <div className="adc-footer-brand-block">
             <a href="#home" className="adc-footer-brand" aria-label={tr(locale, "ADC — Home")}>
-              <Image src="/brand/logo-footer.svg" alt={tr(locale, "Agricultural Development Company")} width={92} height={70} loading="lazy" />
+              <Image src="/brand/logo-footer.png" alt={tr(locale, "Agricultural Development Company")} width={640} height={468} sizes="(max-width: 1111px) 100px, (min-width: 1600px) 144px, 9vw" loading="lazy" />
             </a>
             <p>{tr(locale, "Rooted in nature.")}<br />{tr(locale, "Driven by expertise.")}</p>
           </div>

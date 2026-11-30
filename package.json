@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "perf:posters": "node scripts/optimize-posters.mjs",
+    "perf:check": "node scripts/check-homepage.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

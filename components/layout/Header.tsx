@@ -81,10 +81,11 @@ export default function Header({ locale }: { locale: Locale }) {
 
         <a href="#home" aria-label={tr(locale, "ADC — Home")} className="adc-header-logo" onClick={() => setMenuOpen(false)}>
           <Image
-            src="/brand/logo-header.svg"
+            src="/brand/logo-header.png"
             alt={tr(locale, "Agricultural Development Company")}
-            width={92}
-            height={70}
+            width={640}
+            height={468}
+            sizes="(min-width: 1200px) 93px, (max-width: 359px) 74px, 80px"
             priority
             className="adc-header-logo-image"
           />
