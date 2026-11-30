@@ -1,26 +1,2262 @@
 @import "tailwindcss";
 
+/* ========================================
+   01 — ADC DESIGN SYSTEM
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base colors */
+  --background: #f4f0e5;
+  --foreground: #252c1b;
+
+  /* Brand colors */
+  --adc-ivory: #f4f0e5;
+  --adc-dark: #252c1b;
+  --adc-olive: #636f3d;
+  --adc-green: #7c914c;
+  --adc-lime: #b4c778;
+  --adc-earth: #b28a50;
+  --adc-white: #ffffff;
+
+  /* Layout */
+  --page-padding: clamp(24px, 5vw, 96px);
+  --header-height: 88px;
+
+  /* Typography */
+  --hero-title-size: clamp(64px, 9vw, 176px);
+  --section-title-size: clamp(48px, 6vw, 112px);
+
+  /* Motion */
+  --adc-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* ========================================
+   02 — TAILWIND THEME
+======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-adc-ivory: var(--adc-ivory);
+  --color-adc-dark: var(--adc-dark);
+  --color-adc-olive: var(--adc-olive);
+  --color-adc-green: var(--adc-green);
+  --color-adc-lime: var(--adc-lime);
+  --color-adc-earth: var(--adc-earth);
+  --color-adc-white: var(--adc-white);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   03 — GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--background);
 }
 
 body {
+  margin: 0;
+  min-height: 100svh;
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Arial,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+p {
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--adc-lime);
+  color: var(--adc-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--adc-olive);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   04 — TYPOGRAPHY
+======================================== */
+
+.adc-hero-title {
+  font-size: var(--hero-title-size);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+}
+
+.adc-section-title {
+  font-size: var(--section-title-size);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+/* ========================================
+   05 — LAYOUT UTILITIES
+======================================== */
+
+.adc-container {
+  width: 100%;
+  padding-inline: var(--page-padding);
+}
+
+/* ========================================
+   06 — HEADER & NAVIGATION
+======================================== */
+
+.adc-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.adc-nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--adc-olive);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 350ms var(--adc-ease);
+}
+
+.adc-nav-link:hover::after,
+.adc-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ========================================
+   07 — HERO SECTION
+======================================== */
+
+.adc-hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  overflow: clip;
+
+  background: var(--adc-ivory);
+}
+
+/*
+  Important:
+  No transform on the pinned section.
+  ScrollTrigger controls the pinning.
+*/
+
+.adc-hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* ========================================
+   08 — HERO ACTIONS
+======================================== */
+
+.adc-play-icon {
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    transform 350ms var(--adc-ease);
+}
+
+.adc-story-button:not(:disabled):hover
+  .adc-play-icon {
+  background-color: var(--adc-dark);
+  color: var(--adc-ivory);
+
+  transform: scale(1.05);
+}
+
+.adc-story-button:disabled {
+  cursor: default;
+}
+
+.adc-discover-link {
+  position: relative;
+  padding-block: 10px;
+}
+
+.adc-discover-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--adc-olive);
+
+  transform-origin: left;
+
+  transition: transform 350ms var(--adc-ease);
+}
+
+.adc-discover-link:hover::after {
+  transform: scaleX(0.65);
+}
+
+/* ========================================
+   09 — CINEMATIC HERO VISUAL
+======================================== */
+
+.adc-hero-visual {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 72%;
+
+  z-index: 1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+  The width is controlled exclusively by GSAP.
+  No CSS transitions on width.
+*/
+
+.adc-hero-mask {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  -webkit-clip-path: url(#adc-hero-mask);
+  clip-path: url(#adc-hero-mask);
+}
+
+/*
+  The SVG path is animated directly by GSAP.
+  Avoid transform and translateZ on the mask.
+  Avoid CSS transitions on clip-path.
+*/
+
+/* ========================================
+   10 — VIDEO ENGINE
+======================================== */
+
+.adc-hero-media {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.adc-hero-video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 65% center;
+
+  pointer-events: none;
+}
+
+.adc-hero-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 35%,
+      #7c914c,
+      transparent 55%
+    ),
+    linear-gradient(
+      155deg,
+      #404f1d 0%,
+      #252c1b 55%,
+      #382c20 100%
+    );
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ========================================
+   11 — FULLSCREEN CINEMATIC OVERLAY
+======================================== */
+
+.adc-hero-fullscreen-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgb(15 20 10 / 75%) 0%,
+    rgb(15 20 10 / 45%) 30%,
+    rgb(15 20 10 / 15%) 55%,
+    transparent 75%
+  );
+}
+
+/* ========================================
+   12 — FULLSCREEN EDITORIAL CONTENT
+======================================== */
+
+.adc-hero-fullscreen-copy {
+  position: absolute;
+
+  left: var(--page-padding);
+  bottom: clamp(48px, 12vh, 160px);
+
+  z-index: 25;
+
+  width: min(680px, 45vw);
+
+  color: var(--adc-white);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(45px);
+
+  pointer-events: none;
+}
+
+/* Chapter label */
+
+.adc-hero-fullscreen-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 16px;
+  margin-bottom: 26px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: var(--adc-lime);
+}
+
+.adc-hero-fullscreen-eyebrow::after {
+  content: "";
+
+  display: block;
+
+  width: 48px;
+  height: 1px;
+
+  background: var(--adc-lime);
+}
+
+/* Cinematic title */
+
+.adc-hero-fullscreen-title {
+  margin: 0;
+
+  font-size: clamp(52px, 6vw, 112px);
+  font-weight: 500;
+
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.adc-hero-fullscreen-title span {
+  color: var(--adc-lime);
+}
+
+/* Cinematic description */
+
+.adc-hero-fullscreen-text {
+  max-width: 480px;
+
+  margin-top: 30px;
+  margin-bottom: 0;
+
+  font-size: clamp(16px, 1.2vw, 21px);
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: rgb(255 255 255 / 95%);
+}
+
+/* ========================================
+   13 — SCROLL PROGRESS INDICATOR
+======================================== */
+
+.adc-hero-progress {
+  position: absolute;
+
+  top: 50%;
+  right: 24px;
+
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 14px;
+  padding: 18px 10px;
+
+  transform: translateY(-50%);
+
+  color: var(--adc-dark);
+  background: var(--adc-ivory);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  pointer-events: none;
+}
+
+.adc-progress-current {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.adc-progress-total {
+  opacity: 0.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Progress track */
+
+.adc-progress-track {
+  position: relative;
+
+  width: 1px;
+  height: 110px;
+
+  background: rgb(37 44 27 / 20%);
+}
+
+.adc-progress-fill {
+  position: absolute;
+  inset: 0;
+
+  background: var(--adc-dark);
+
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top;
+}
+
+/* Scroll label */
+
+.adc-progress-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.adc-progress-scroll span {
+  writing-mode: vertical-rl;
+
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   14 — LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1600px) {
+  .adc-hero-fullscreen-copy {
+    width: min(760px, 45vw);
+  }
+
+  .adc-hero-progress {
+    right: 32px;
+  }
+}
+
+/* ========================================
+   15 — DESKTOP / SHORT VIEWPORT
+======================================== */
+
+@media (min-width: 1024px) and (max-height: 750px) {
+  :root {
+    --hero-title-size: clamp(64px, 7.5vw, 124px);
+  }
+
+  .adc-hero-fullscreen-copy {
+    bottom: 48px;
+  }
+
+  .adc-hero-fullscreen-title {
+    font-size: clamp(48px, 5vw, 80px);
+  }
+
+  .adc-hero-fullscreen-eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .adc-hero-fullscreen-text {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+}
+
+/* ========================================
+   16 — TABLET & MOBILE
+======================================== */
+
+@media (max-width: 1023px) {
+  .adc-hero-visual {
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    height: clamp(340px, 80vw, 650px);
+
+    margin-top: 24px;
+  }
+
+  .adc-hero-mask {
+    -webkit-clip-path: ellipse(90% 72% at 75% 72%);
+    clip-path: ellipse(90% 72% at 75% 72%);
+  }
+
+  .adc-hero-video {
+    object-position: center;
+  }
+
+  /*
+    Fullscreen cinematic expansion is currently
+    enabled only on desktop.
+  */
+
+  .adc-hero-fullscreen-copy,
+  .adc-hero-fullscreen-overlay {
+    display: none;
+  }
+
+  /* Horizontal progress indicator */
+
+  .adc-hero-progress {
+    position: relative;
+    inset: auto;
+
+    flex-direction: row;
+    justify-content: center;
+
+    gap: 14px;
+    padding: 20px 24px;
+
+    transform: none;
+  }
+
+  .adc-progress-track {
+    width: 80px;
+    height: 1px;
+  }
+
+  .adc-progress-fill {
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+
+  .adc-progress-scroll {
+    display: none;
+  }
+}
+
+/* ========================================
+   17 — SMALL MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 72px;
+    --page-padding: 24px;
+
+    --hero-title-size: clamp(48px, 11vw, 80px);
+    --section-title-size: clamp(40px, 9vw, 64px);
+  }
+
+  .adc-hero-visual {
+    height: clamp(340px, 100vw, 500px);
+  }
+
+  .adc-hero-progress {
+    padding: 18px 24px;
+  }
+}
+
+/* ========================================
+   18 — ACCESSIBILITY / REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .adc-nav-link::after,
+  .adc-play-icon,
+  .adc-discover-link::after {
+    transition: none;
+  }
+
+  .adc-hero-fullscreen-copy,
+  .adc-hero-fullscreen-overlay {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   19 — ABOUT / AGRICULTURE CONNECTED
+======================================== */
+
+.adc-about {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  overflow: clip;
+
+  background: var(--adc-dark);
+  color: var(--adc-white);
+}
+
+/* Cinematic visual */
+
+.adc-about-visual {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.adc-about-video,
+.adc-about-placeholder {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.adc-about-video {
+  object-fit: cover;
+  object-position: center;
+}
+
+.adc-about-placeholder {
+  background: linear-gradient(
+    135deg,
+    #252c1b 0%,
+    #404f1d 45%,
+    #636f3d 100%
+  );
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Cinematic contrast */
+
+.adc-about-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgb(15 20 10 / 90%) 0%,
+    rgb(15 20 10 / 65%) 35%,
+    rgb(15 20 10 / 20%) 70%,
+    transparent 100%
+  );
+}
+
+/* Layout */
+
+.adc-about-inner {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: flex-end;
+
+  min-height: 100svh;
+
+  padding-top: 120px;
+  padding-bottom: clamp(60px, 10vh, 140px);
+}
+
+.adc-about-content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
+  align-items: end;
+
+  gap: clamp(40px, 8vw, 150px);
+
+  width: 100%;
+}
+
+/* Editorial introduction */
+
+.adc-about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 16px;
+  margin-bottom: 28px;
+
+  color: var(--adc-lime);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.adc-about-eyebrow::after {
+  content: "";
+
+  width: 48px;
+  height: 1px;
+
+  background: var(--adc-lime);
+}
+
+/* XXL typography */
+
+.adc-about-title {
+  margin: 0;
+
+  font-size: clamp(56px, 7.8vw, 150px);
+  font-weight: 500;
+
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+}
+
+.adc-about-title span {
+  display: block;
+
+  color: var(--adc-lime);
+}
+
+.adc-about-description {
+  max-width: 520px;
+
+  margin-top: 32px;
+
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1.6;
+
+  color: rgb(255 255 255 / 90%);
+}
+
+/* ========================================
+   20 — ABOUT ACTIVITIES
+======================================== */
+
+.adc-about-activities {
+  width: 100%;
+}
+
+.adc-about-activities-label {
+  display: block;
+
+  margin-bottom: 24px;
+
+  color: var(--adc-lime);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.adc-about-activity {
+  display: grid;
+
+  grid-template-columns: 28px 1fr auto;
+
+  align-items: center;
+  gap: 16px;
+
+  padding-block: 24px;
+
+  border-top: 1px solid rgb(255 255 255 / 30%);
+}
+
+.adc-about-activity:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 30%);
+}
+
+.adc-about-activity-number {
+  color: var(--adc-lime);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.adc-about-activity h3 {
+  margin: 0;
+
+  font-size: clamp(16px, 1.5vw, 26px);
+  font-weight: 500;
+
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.adc-about-activity svg {
+  color: var(--adc-lime);
+}
+
+/* ========================================
+   21 — ABOUT CHAPTER INDICATOR
+======================================== */
+
+.adc-about-chapter {
+  position: absolute;
+
+  top: 40px;
+  right: var(--page-padding);
+
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--adc-white);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  pointer-events: none;
+}
+
+.adc-about-chapter-line {
+  width: 64px;
+  height: 1px;
+
+  background: rgb(255 255 255 / 40%);
+}
+
+/* ========================================
+   22 — ABOUT RESPONSIVE
+======================================== */
+
+@media (max-width: 1023px) {
+  .adc-about-inner {
+    align-items: flex-end;
+
+    padding-top: 160px;
+    padding-bottom: 60px;
+  }
+
+  .adc-about-content {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .adc-about-title {
+    font-size: clamp(56px, 10vw, 100px);
+  }
+
+  .adc-about-description {
+    max-width: 560px;
+  }
+
+  .adc-about-activity h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .adc-about-inner {
+    padding-top: 120px;
+    padding-bottom: 48px;
+  }
+
+  .adc-about-title {
+    font-size: clamp(44px, 10vw, 72px);
+  }
+
+  .adc-about-content {
+    gap: 40px;
+  }
+
+  .adc-about-eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .adc-about-description {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .adc-about-activity {
+    padding-block: 20px;
+    gap: 12px;
+  }
+
+  .adc-about-activity h3 {
+    font-size: 18px;
+  }
+}
+
+/* ========================================
+   23 — ADC MASTER CINEMATIC STAGE
+======================================== */
+
+.adc-story-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* Desktop seamless scene transition */
+
+@media (min-width: 1024px) {
+  /*
+    The stage is pinned once. Hero and About are stacked over the
+    first viewport, while Farm stays in normal flow and drives the
+    height of the stage. That way the pin can be released and the
+    Farm editorial content keeps scrolling underneath.
+  */
+
+  .adc-story-stage.is-cinematic {
+    isolation: isolate;
+
+    position: relative;
+
+    width: 100%;
+    min-height: 100svh;
+
+    overflow: clip;
+
+    background: var(--adc-dark);
+  }
+
+  .adc-story-stage.is-cinematic > .adc-hero {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1;
+
+    width: 100%;
+    height: 100svh;
+
+    min-height: 100svh;
+  }
+
+  .adc-story-stage.is-cinematic > .adc-about {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    z-index: 2;
+
+    width: 100%;
+    height: 100svh;
+
+    min-height: 100svh;
+
+    margin: 0;
+  }
+
+  .adc-story-stage.is-cinematic
+    .adc-about-inner {
+    height: 100%;
+  }
+
+  .adc-story-stage.is-cinematic
+    .adc-about-video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+  }
+
+  .adc-story-stage.is-cinematic > .adc-farm {
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+    min-height: 100svh;
+
+    margin: 0;
+
+    background: var(--adc-ivory);
+  }
+
+  /*
+    The visual leaves the flow and is driven by GSAP: it starts as a
+    fullscreen cinematic layer and docks into the reserved slot of the
+    ivory editorial layout.
+  */
+
+  .adc-story-stage.is-cinematic
+    .adc-farm-visual-space {
+    display: block;
+
+    width: 100%;
+    height: clamp(420px, 65vh, 800px);
+  }
+
+  .adc-story-stage.is-cinematic
+    .adc-farm-visual {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+
+    will-change: top, left, width, height;
+  }
+
+  .adc-story-stage.is-cinematic
+    .adc-farm-video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+  }
+}
+
+/* Reserved slot for the Farm video window (cinematic mode only) */
+
+.adc-farm-visual-space {
+  display: none;
+}
+
+
+
+
+/* ========================================
+   24 — FARM / GROWING WITH PURPOSE
+======================================== */
+
+.adc-farm {
+  isolation: isolate;
+  background: var(--adc-ivory);
+  width: 100%;
+  min-height: 100svh;
+  color: var(--adc-dark);
+  position: relative;
+  overflow: clip;
+}
+
+.adc-farm-inner {
+  padding-top: clamp(80px, 10vw, 160px);
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+.adc-farm-top {
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+  display: flex;
+}
+
+.adc-farm-eyebrow {
+  color: var(--adc-olive);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+}
+
+.adc-farm-eyebrow:after {
+  content: "";
+  background: var(--adc-olive);
+  width: 48px;
+  height: 1px;
+}
+
+.adc-farm-chapter {
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+}
+
+.adc-farm-chapter-line {
+  background: #252c1b59;
+  width: 64px;
+  height: 1px;
+}
+
+.adc-farm-heading {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, .6fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 100px);
+  margin-bottom: clamp(40px, 5vw, 80px);
+  display: grid;
+}
+
+.adc-farm-title {
+  letter-spacing: -.075em;
+  margin: 0;
+  font-size: clamp(64px, 8.5vw, 160px);
+  font-weight: 600;
+  line-height: .9;
+}
+
+.adc-farm-title span {
+  color: var(--adc-olive);
+  display: block;
+}
+
+.adc-farm-description {
+  max-width: 400px;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: clamp(16px, 1.25vw, 22px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.adc-farm-visual {
+  isolation: isolate;
+  background: var(--adc-dark);
+  width: 100%;
+  height: clamp(420px, 65vh, 800px);
+  position: relative;
+  overflow: hidden;
+}
+
+.adc-farm-video, .adc-farm-placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.adc-farm-video {
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.adc-farm-placeholder {
+  background: linear-gradient(135deg, #252c1b 0%, #404f1d 50%, #7c914c 100%) center / cover no-repeat;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.adc-farm-placeholder span {
+  color: #fff9;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.adc-farm-video-overlay {
+  pointer-events: none;
+  background: linear-gradient(to top, #0f140a8c, #0000 40%);
+  position: absolute;
+  inset: 0;
+}
+
+.adc-farm-video-caption {
+  z-index: 2;
+  color: var(--adc-white);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  display: flex;
+  position: absolute;
+  bottom: 28px;
+  left: 32px;
+  right: 32px;
+}
+
+.adc-farm-stages {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+  display: grid;
+}
+
+.adc-farm-step {
+  border-top: 1px solid #252c1b40;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+  display: flex;
+}
+
+.adc-farm-step-number {
+  color: var(--adc-olive);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adc-farm-step-title {
+  letter-spacing: -.045em;
+  margin: 0;
+  font-size: clamp(22px, 1.9vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.adc-farm-step-description {
+  color: #252c1bcc;
+  max-width: 280px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.adc-farm-footer {
+  color: var(--adc-olive);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  border-top: 1px solid #252c1b33;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: 24px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+}
+
+@media (max-width: 1023px) {
+  .adc-farm-heading {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .adc-farm-title {
+    font-size: clamp(56px, 10vw, 110px);
+  }
+
+  .adc-farm-description {
+    max-width: 560px;
+  }
+
+  .adc-farm-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+
+  .adc-farm-visual {
+    height: clamp(380px, 60vw, 600px);
+  }
+}
+
+@media (max-width: 767px) {
+  .adc-farm-inner {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  .adc-farm-top {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .adc-farm-eyebrow {
+    max-width: 220px;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .adc-farm-eyebrow:after {
+    display: none;
+  }
+
+  .adc-farm-chapter {
+    gap: 6px;
+  }
+
+  .adc-farm-chapter-line {
+    width: 24px;
+  }
+
+  .adc-farm-title {
+    font-size: clamp(42px, 10vw, 72px);
+  }
+
+  .adc-farm-description {
+    font-size: 16px;
+  }
+
+  .adc-farm-visual {
+    height: clamp(320px, 100vw, 440px);
+  }
+
+  .adc-farm-video-caption {
+    font-size: 8px;
+    bottom: 20px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .adc-farm-stages {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .adc-farm-step {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .adc-farm-step-number {
+    flex-shrink: 0;
+    width: 24px;
+    padding-top: 5px;
+  }
+
+  .adc-farm-step-title {
+    font-size: 26px;
+  }
+
+  .adc-farm-step-description {
+    max-width: 100%;
+    margin-top: 10px;
+  }
+
+  .adc-farm-footer {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+}
+
+/* ========================================
+   25 — AGRICULTURAL DRONES
+======================================== */
+
+.adc-drones {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--adc-dark);
+  color: var(--adc-ivory);
+}
+
+.adc-drones-inner {
+  padding-top: clamp(80px, 10vw, 160px);
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+/* DRONES — SECTION IDENTIFICATION */
+
+.adc-drones-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.adc-drones-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--adc-lime);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.adc-drones-eyebrow::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--adc-lime);
+}
+
+.adc-drones-chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.adc-drones-chapter-line {
+  width: 64px;
+  height: 1px;
+  background: rgb(244 240 229 / 35%);
+}
+
+/* DRONES — EDITORIAL HEADING */
+
+.adc-drones-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.6fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 100px);
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+
+.adc-drones-title {
+  margin: 0;
+  font-size: clamp(64px, 9vw, 170px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+}
+
+.adc-drones-title span {
+  display: block;
+  color: var(--adc-lime);
+}
+
+.adc-drones-description {
+  max-width: 400px;
+  margin: 0;
+  padding-bottom: 8px;
+  color: rgb(244 240 229 / 80%);
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.65;
+}
+
+/* DRONES — CINEMATIC VISUAL */
+
+.adc-drones-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(420px, 70vh, 850px);
+  overflow: hidden;
+  background: #171d12;
+}
+
+.adc-drones-video,
+.adc-drones-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.adc-drones-video {
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.adc-drones-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #171d12, #404f1d);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.adc-drones-placeholder span {
+  color: rgb(244 240 229 / 50%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.adc-drones-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(15 20 10 / 65%), transparent 35%);
+  pointer-events: none;
+}
+
+/* DRONES — TECHNICAL CAPTION */
+
+.adc-drones-video-meta {
+  position: absolute;
+  right: 32px;
+  bottom: 28px;
+  left: 32px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--adc-white);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.adc-drones-video-meta span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adc-drones-video-meta i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--adc-lime);
+  border-radius: 50%;
+}
+
+.adc-drones-crosshair {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 22px;
+  height: 22px;
+  z-index: 2;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.adc-drones-crosshair span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--adc-lime);
+  transform: translate(-50%, -50%);
+}
+
+.adc-drones-crosshair span:first-child {
+  width: 22px;
+  height: 1px;
+}
+
+.adc-drones-crosshair span:last-child {
+  width: 1px;
+  height: 22px;
+}
+
+/* DRONES — CAPABILITIES */
+
+.adc-drones-capabilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.adc-drones-capability {
+  padding-top: 24px;
+  border-top: 1px solid rgb(244 240 229 / 25%);
+}
+
+.adc-drones-capability-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  color: var(--adc-lime);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adc-drones-capability h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.adc-drones-capability p {
+  max-width: 340px;
+  margin-top: 16px;
+  color: rgb(244 240 229 / 70%);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* DRONES — FOOTER */
+
+.adc-drones-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: 24px;
+  border-top: 1px solid rgb(244 240 229 / 20%);
+  color: var(--adc-lime);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* DRONES — TABLET */
+
+@media (max-width: 1023px) {
+  .adc-drones-heading {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .adc-drones-title {
+    font-size: clamp(56px, 11vw, 120px);
+  }
+
+  .adc-drones-description {
+    max-width: 560px;
+  }
+
+  .adc-drones-visual {
+    height: clamp(380px, 65vw, 650px);
+  }
+
+  .adc-drones-capabilities {
+    gap: 24px;
+  }
+}
+
+/* DRONES — MOBILE */
+
+@media (max-width: 767px) {
+  .adc-drones-inner {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  .adc-drones-top {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .adc-drones-eyebrow {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .adc-drones-eyebrow::after {
+    display: none;
+  }
+
+  .adc-drones-chapter {
+    gap: 6px;
+  }
+
+  .adc-drones-chapter-line {
+    width: 24px;
+  }
+
+  .adc-drones-title {
+    font-size: clamp(44px, 11vw, 76px);
+  }
+
+  .adc-drones-description {
+    font-size: 16px;
+  }
+
+  .adc-drones-visual {
+    height: clamp(320px, 100vw, 440px);
+  }
+
+  .adc-drones-video-meta {
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+    font-size: 8px;
+  }
+
+  .adc-drones-crosshair {
+    top: 20px;
+    right: 16px;
+  }
+
+  .adc-drones-capabilities {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .adc-drones-capability-top {
+    margin-bottom: 20px;
+  }
+
+  .adc-drones-capability h3 {
+    font-size: 28px;
+  }
+
+  .adc-drones-capability p {
+    max-width: 100%;
+    margin-top: 10px;
+  }
+
+  .adc-drones-footer {
+    align-items: flex-start;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+}
+
+/* ========================================
+   26 — AGRITECH & FILAHI
+======================================== */
+
+.adc-agritech {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  overflow: clip;
+
+  background: var(--adc-ivory);
+  color: var(--adc-dark);
+}
+
+.adc-agritech-inner {
+  padding-top: clamp(80px, 10vw, 160px);
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+/* AGRITECH — CHAPTER IDENTIFICATION */
+
+.adc-agritech-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+
+.adc-agritech-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 16px;
+
+  color: var(--adc-olive);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.adc-agritech-eyebrow::after {
+  content: "";
+
+  width: 48px;
+  height: 1px;
+
+  background: var(--adc-olive);
+}
+
+.adc-agritech-chapter {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.adc-agritech-chapter-line {
+  width: 64px;
+  height: 1px;
+
+  background: rgb(37 44 27 / 35%);
+}
+
+/* AGRITECH — ASYMMETRIC GRID */
+
+.adc-agritech-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.05fr);
+
+  align-items: start;
+
+  gap: clamp(40px, 6vw, 110px);
+}
+
+.adc-agritech-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: clamp(48px, 6vw, 96px);
+
+  min-width: 0;
+}
+
+/* AGRITECH — TYPOGRAPHY */
+
+.adc-agritech-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+
+  font-size: clamp(48px, 6vw, 112px);
+  font-weight: 500;
+
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+
+.adc-agritech-title span {
+  display: block;
+
+  color: var(--adc-olive);
+}
+
+.adc-agritech-description {
+  max-width: 460px;
+
+  margin-top: 32px;
+
+  font-size: clamp(16px, 1.25vw, 21px);
+  line-height: 1.65;
+
+  color: rgb(37 44 27 / 85%);
+}
+
+/* AGRITECH — CAPABILITIES */
+
+.adc-agritech-capabilities {
+  width: 100%;
+}
+
+.adc-agritech-capability {
+  display: grid;
+
+  grid-template-columns:
+    28px minmax(0, 1fr) auto;
+
+  align-items: start;
+
+  gap: 20px;
+  padding: 24px 0;
+
+  border-top: 1px solid rgb(37 44 27 / 25%);
+}
+
+.adc-agritech-capability:last-child {
+  border-bottom: 1px solid rgb(37 44 27 / 25%);
+}
+
+.adc-agritech-number {
+  padding-top: 5px;
+
+  color: var(--adc-olive);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.adc-agritech-capability h3 {
+  margin: 0;
+
+  font-size: clamp(22px, 2vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.adc-agritech-capability p {
+  max-width: 360px;
+
+  margin-top: 12px;
+
+  font-size: 14px;
+  line-height: 1.65;
+
+  color: rgb(37 44 27 / 75%);
+}
+
+.adc-agritech-capability svg {
+  margin-top: 4px;
+
+  color: var(--adc-olive);
+}
+
+/* AGRITECH — CINEMATIC MEDIA */
+
+.adc-agritech-media {
+  min-width: 0;
+  width: 100%;
+}
+
+.adc-agritech-visual {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: clamp(600px, 82svh, 1000px);
+
+  overflow: hidden;
+
+  background: var(--adc-dark);
+}
+
+.adc-agritech-video,
+.adc-agritech-placeholder {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.adc-agritech-video {
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+}
+
+.adc-agritech-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #252c1b,
+    #636f3d
+  );
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.adc-agritech-placeholder span {
+  color: rgb(244 240 229 / 55%);
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.adc-agritech-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgb(15 20 10 / 55%),
+    transparent 35%
+  );
+
+  pointer-events: none;
+}
+
+.adc-agritech-visual-label {
+  position: absolute;
+
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--adc-white);
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.adc-agritech-status {
+  display: block;
+  flex-shrink: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--adc-lime);
+}
+
+.adc-agritech-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding-top: 18px;
+
+  color: var(--adc-olive);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* AGRITECH — FOOTER */
+
+.adc-agritech-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: 24px;
+
+  border-top: 1px solid rgb(37 44 27 / 20%);
+
+  color: var(--adc-olive);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* AGRITECH — TABLET */
+
+@media (max-width: 1023px) {
+  .adc-agritech-grid {
+    grid-template-columns: 1fr;
+
+    gap: 48px;
+  }
+
+  .adc-agritech-title {
+    font-size: clamp(56px, 10vw, 110px);
+  }
+
+  .adc-agritech-copy {
+    gap: 40px;
+  }
+
+  .adc-agritech-description {
+    max-width: 580px;
+  }
+
+  .adc-agritech-visual {
+    height: clamp(480px, 75vw, 800px);
+  }
+}
+
+/* AGRITECH — MOBILE */
+
+@media (max-width: 767px) {
+  .adc-agritech-inner {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  .adc-agritech-top {
+    align-items: flex-start;
+
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .adc-agritech-eyebrow {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .adc-agritech-eyebrow::after {
+    display: none;
+  }
+
+  .adc-agritech-chapter {
+    gap: 6px;
+  }
+
+  .adc-agritech-chapter-line {
+    width: 24px;
+  }
+
+  .adc-agritech-title {
+    font-size: clamp(42px, 10vw, 76px);
+  }
+
+  .adc-agritech-description {
+    margin-top: 24px;
+
+    font-size: 16px;
+  }
+
+  .adc-agritech-grid {
+    gap: 36px;
+  }
+
+  .adc-agritech-capability {
+    grid-template-columns:
+      24px minmax(0, 1fr) auto;
+
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .adc-agritech-capability h3 {
+    font-size: 24px;
+  }
+
+  .adc-agritech-visual {
+    height: clamp(420px, 130vw, 620px);
+  }
+
+  .adc-agritech-visual-label {
+    right: 16px;
+    left: 16px;
+    bottom: 20px;
+
+    font-size: 9px;
+  }
+
+  .adc-agritech-media-caption {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+
+  .adc-agritech-footer {
+    align-items: flex-start;
+
+    font-size: 9px;
+    line-height: 1.6;
+  }
 }

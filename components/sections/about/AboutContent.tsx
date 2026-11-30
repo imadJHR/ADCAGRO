@@ -1,0 +1,60 @@
+
+import { ArrowUpRight } from "lucide-react";
+
+const activities = [
+  "Farm Management & Production",
+  "Agricultural Drones",
+  "Agritech & Filahi",
+  "Export & Supply Chain",
+];
+
+export default function AboutContent() {
+  return (
+    <div className="adc-about-content">
+
+      <div className="adc-about-intro">
+        <span className="adc-about-eyebrow">
+          02 — Who we are
+        </span>
+
+        <h2 className="adc-about-title">
+          Agriculture.
+          <span>Connected.</span>
+        </h2>
+
+        <p className="adc-about-description">
+          We connect agricultural production,
+          precision technology and global markets
+          into one integrated ecosystem.
+        </p>
+      </div>
+
+      <div className="adc-about-activities" id="activities">
+
+        <span className="adc-about-activities-label">
+          Our fields of expertise
+        </span>
+
+        {activities.map((activity, index) => (
+          <div
+            key={activity}
+            className="adc-about-activity"
+          >
+            <span className="adc-about-activity-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <h3>{activity}</h3>
+
+            <ArrowUpRight
+              size={22}
+              strokeWidth={1.4}
+              aria-hidden="true"
+            />
+          </div>
+        ))}
+
+      </div>
+    </div>
+  );
+}
