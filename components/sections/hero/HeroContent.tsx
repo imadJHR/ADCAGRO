@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function HeroContent() {
   return (
@@ -36,22 +36,6 @@ export default function HeroContent() {
 
       {/* Actions */}
       <div className="adc-hero-actions flex flex-wrap items-center">
-
-        <button
-          type="button"
-          disabled
-          className="adc-story-button group flex items-center gap-4"
-        >
-          <span className="adc-play-icon flex shrink-0 items-center justify-center rounded-full border border-adc-dark">
-            <Play size={18} fill="currentColor" />
-          </span>
-
-          <span className="text-left text-sm font-semibold">
-            Watch Our Story
-          </span>
-        </button>
-
-        <span className="adc-hero-action-divider h-10 w-px bg-adc-dark/20" />
 
         <a
           href="#about"
