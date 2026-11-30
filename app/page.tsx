@@ -1,4 +1,3 @@
-
 import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/hero/Hero";
 import Drones from "@/components/sections/drones/Drones";
@@ -14,17 +13,11 @@ export default function Home() {
     <>
       <Header />
       <main className="relative bg-adc-ivory">
-
-      <Hero />
-
-      <Drones />
-
-      <Agritech />
-
-      <Crops />
-
-      <ExportSupply />
-
+        <Hero />
+        <Drones />
+        <Agritech />
+        <Crops />
+        <ExportSupply />
         <Vision />
         <Contact />
       </main>

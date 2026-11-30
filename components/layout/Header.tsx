@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 const leftLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Our Activities", href: "#activities" },
+  { label: "Our Activities", href: "#farm-management" },
 ];
 
 const rightLinks = [

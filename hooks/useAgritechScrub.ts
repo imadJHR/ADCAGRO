@@ -40,14 +40,6 @@ export function useAgritechScrub(
 
         const canPin = Boolean(context.conditions?.desktop) &&
           grid.getBoundingClientRect().height <= window.innerHeight - 32;
-        console.table({
-          desktop: context.conditions?.desktop,
-          viewportHeight: window.innerHeight,
-          gridHeight: grid.getBoundingClientRect().height,
-          canPin,
-          videoDuration: video.duration,
-          videoReadyState: video.readyState,
-        });
 
         local = gsap.context(() => {
           const timeline = gsap.timeline({
