@@ -53,7 +53,7 @@ const arabicFont = Noto_Sans_Arabic({
 export function siteMetadata(locale: Locale): Metadata {
   const ar = locale === "ar";
   const title = ar ? "شركة التنمية الزراعية | ADC" : "ADC — Agricultural Development Company";
-  const description = ar ? "من البذرة إلى العالم. حلول زراعية متكاملة." : "From Seed to World.";
+  const description = ar ? "شركة التنمية الزراعية: إدارة المزارع والإنتاج، والتقنيات الزراعية، والتصدير وسلاسل الإمداد." : "From Seed to World.";
   return {
     ...baseMetadata,
     title,
