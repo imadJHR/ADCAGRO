@@ -37,7 +37,21 @@ try {
         await page.waitForTimeout(1500);
         const initial = await page.evaluate(() => {
           const resources = performance.getEntriesByType("resource");
+          const categories = {};
+          for (const item of resources) {
+            const pathname = new URL(item.name).pathname;
+            const kind = /\.mp4$/.test(pathname) ? "video"
+              : /\.(?:woff2?|ttf)$/.test(pathname) ? "font"
+              : /\.(?:png|jpe?g|webp|avif|svg|ico)$/.test(pathname) || pathname === "/_next/image" ? "image"
+              : /\.js$/.test(pathname) ? "javascript"
+              : /\.css$/.test(pathname) ? "css" : "other";
+            categories[kind] = (categories[kind] ?? 0) + item.transferSize;
+          }
           return {
+            byResourceType: categories,
+            largestTransfers: resources.filter(item => item.transferSize > 0)
+              .sort((a, b) => b.transferSize - a.transferSize).slice(0, 10)
+              .map(item => ({ path: new URL(item.name).pathname, bytes: item.transferSize })),
             lang: document.documentElement.lang, dir: document.documentElement.dir,
             lcpMs: window.__adcLcp === null ? null : Math.round(window.__adcLcp),
             transferredBytes: resources.reduce((sum, item) => sum + item.transferSize, 0),

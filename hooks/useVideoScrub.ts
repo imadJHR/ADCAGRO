@@ -68,7 +68,8 @@ const mapCinematicProgress = (progress: number) => {
 
 export function createVideoScrubber(
   video: HTMLVideoElement,
-  preloadTarget?: Element
+  preloadTarget?: Element,
+  preloadMargin = "150% 0px"
 ) {
   let desiredProgress = 0;
   let rafId = 0;
@@ -235,7 +236,7 @@ export function createVideoScrubber(
         (entries) => {
           if (entries.some((entry) => entry.isIntersecting)) warm();
         },
-        { rootMargin: "150% 0px", threshold: 0 }
+        { rootMargin: preloadMargin, threshold: 0 }
       );
       observer.observe(preloadTarget);
     } else {
@@ -513,7 +514,13 @@ export function useVideoScrub(
             createVideoScrubber(heroVideo);
 
           const aboutScrub =
-            createVideoScrubber(aboutVideo, desktop ? undefined : about);
+            createVideoScrubber(
+              aboutVideo,
+              desktop ? undefined : about,
+              // Mobile: preload near the next chapter, not while the visitor
+              // is still at the beginning. Pixel margin follows viewport height.
+              `0px 0px ${Math.round(window.innerHeight * 0.2)}px 0px`
+            );
 
           const farmScrub =
             createVideoScrubber(farmVideo, desktop ? undefined : farm);
