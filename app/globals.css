@@ -2490,4 +2490,170 @@ video {
   }
 }
 
+/* ========================================
+   HERO — RESPONSIVE LAYOUT
+   Desktop mode matches useVideoScrub exactly.
+   No transforms on the pinned scene.
+======================================== */
 
+.adc-hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + 40px);
+  padding-bottom: 48px;
+}
+
+.adc-hero-intro {
+  width: 48%;
+  min-width: 0;
+}
+
+.adc-hero-title {
+  font-size: clamp(40px, min(9vw, 18svh), 176px);
+  max-width: 100%;
+}
+
+.adc-hero-eyebrow {
+  gap: 12px;
+  margin-bottom: 28px;
+  font-size: clamp(10px, 0.75vw, 12px);
+  letter-spacing: 0.2em;
+}
+
+.adc-hero-description {
+  max-width: 460px;
+  margin: 28px 0 0;
+  font-size: clamp(16px, 1.15vw, 20px);
+  line-height: 1.6;
+}
+
+.adc-hero-actions {
+  gap: clamp(16px, 1.8vw, 28px);
+  margin-top: 36px;
+}
+
+.adc-hero-actions .adc-story-button,
+.adc-hero-actions .adc-discover-link {
+  min-height: 44px;
+}
+
+.adc-hero-actions .adc-play-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.adc-hero-scene {
+  position: static;
+  width: 100%;
+}
+
+.adc-header-mobile-menu {
+  max-height: calc(100svh - var(--header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 1024px) and (min-height: 650px) and (max-height: 800px) {
+  .adc-hero-content {
+    padding-top: calc(var(--header-height) + 20px);
+    padding-bottom: 24px;
+  }
+
+  .adc-hero-title {
+    font-size: clamp(40px, min(8vw, 15.5svh), 124px);
+  }
+
+  .adc-hero-eyebrow { margin-bottom: 16px; }
+  .adc-hero-description { margin-top: 18px; font-size: 16px; line-height: 1.5; }
+  .adc-hero-actions { margin-top: 20px; gap: 16px; }
+  .adc-hero-actions .adc-play-icon { width: 44px; height: 44px; }
+}
+
+/* Stacked layout on narrow devices and short landscape viewports. */
+@media (max-width: 1023px), (max-height: 649px) {
+  .adc-hero {
+    min-height: 100svh;
+  }
+
+  .adc-hero-content {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: calc(var(--header-height) + clamp(20px, 5vw, 40px));
+    padding-bottom: 16px;
+  }
+
+  .adc-hero-intro { width: 100%; }
+  .adc-hero-title { font-size: clamp(44px, 11.5vw, 104px); }
+  .adc-hero-eyebrow { gap: 8px; margin-bottom: 20px; }
+  .adc-hero-description { margin-top: 20px; font-size: 16px; }
+  .adc-hero-actions { margin-top: 24px; gap: 16px 24px; }
+  .adc-hero-actions .adc-play-icon { width: 48px; height: 48px; }
+
+  .adc-hero-scene {
+    position: relative;
+    background: var(--adc-ivory);
+  }
+
+  .adc-hero-visual {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(220px, min(88vw, 60svh), 520px);
+    margin-top: 0;
+  }
+
+  .adc-hero-mask {
+    -webkit-clip-path: ellipse(90% 72% at 75% 72%);
+    clip-path: ellipse(90% 72% at 75% 72%);
+  }
+
+  .adc-hero-video { object-position: 60% center; }
+
+  .adc-hero-fullscreen-copy,
+  .adc-hero-fullscreen-overlay {
+    display: none;
+  }
+
+  .adc-hero-progress {
+    position: relative;
+    inset: auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px 24px;
+    transform: none;
+  }
+
+  .adc-progress-track { width: 80px; height: 1px; }
+  .adc-progress-fill { transform: scaleX(var(--progress, 0)); transform-origin: left; }
+  .adc-progress-scroll { display: none; }
+}
+
+@media (max-width: 479px) {
+  .adc-hero-action-divider { display: none; }
+  .adc-hero-actions { gap: 10px 20px; }
+  .adc-hero-eyebrow { font-size: 10px; letter-spacing: 0.12em; }
+}
+
+@media (max-width: 359px) {
+  .adc-hero-content,
+  .adc-header-inner,
+  .adc-header-mobile-menu { padding-inline: 16px; }
+  .adc-hero-title { font-size: clamp(38px, 13vw, 46px); }
+  .adc-hero-actions { gap: 10px 16px; }
+}
+
+@media (max-height: 599px) and (orientation: landscape) {
+  .adc-hero-content {
+    padding-top: calc(var(--header-height) + 16px);
+  }
+
+  .adc-hero-title { font-size: clamp(40px, min(10vw, 16svh), 84px); }
+  .adc-hero-visual { height: clamp(160px, 62svh, 320px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adc-hero-progress { display: none; }
+}

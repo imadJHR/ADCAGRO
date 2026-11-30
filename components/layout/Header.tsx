@@ -22,12 +22,12 @@ export default function Header() {
 
   return (
     <header
-      className="absolute inset-x-0 top-0 z-50 text-adc-dark"
+      className="adc-header absolute inset-x-0 top-0 z-50 text-adc-dark"
     >
       <div
         className="
-          adc-container
-          grid grid-cols-[1fr_auto_1fr]
+          adc-container adc-header-inner
+          grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
           items-center
           h-(--header-height)
         "
@@ -35,7 +35,7 @@ export default function Header() {
         {/* Left navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:flex xl:gap-12"
+          className="hidden items-center gap-8 min-[1200px]:flex xl:gap-12"
         >
           {leftLinks.map((link) => (
             <a
@@ -54,7 +54,7 @@ export default function Header() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="adc-mobile-menu"
-          className="flex size-11 items-center justify-start lg:hidden"
+          className="flex size-11 items-center justify-start min-[1200px]:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -72,7 +72,7 @@ export default function Header() {
             width={92}
             height={70}
             priority
-            className="h-[52px] w-auto lg:h-[64px]"
+            className="h-[52px] w-auto min-[1200px]:h-[64px]"
           />
         </a>
 
@@ -80,7 +80,7 @@ export default function Header() {
         <div className="flex items-center justify-end gap-8 xl:gap-12">
           <nav
             aria-label="Secondary navigation"
-            className="hidden items-center gap-8 lg:flex xl:gap-12"
+            className="hidden items-center gap-8 min-[1200px]:flex xl:gap-12"
           >
             {rightLinks.map((link) => (
               <a
@@ -98,7 +98,7 @@ export default function Header() {
             className="
               flex items-center gap-3
               text-xs font-medium
-              lg:border-l lg:border-adc-dark/20 lg:pl-6
+              min-[1200px]:border-l min-[1200px]:border-adc-dark/20 min-[1200px]:pl-6
             "
           >
             <span aria-current="true">EN</span>
@@ -121,11 +121,11 @@ export default function Header() {
         aria-label="Mobile navigation"
         hidden={!menuOpen}
         className="
-          adc-container
+          adc-container adc-header-mobile-menu
           bg-adc-ivory
           border-t border-adc-dark/10
           py-10
-          lg:hidden
+          min-[1200px]:hidden
         "
       >
         <div className="flex flex-col gap-6">

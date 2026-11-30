@@ -346,6 +346,9 @@ export function useVideoScrub(
           ".adc-hero-visual"
         );
 
+      const heroScene =
+        hero?.querySelector<HTMLElement>(".adc-hero-scene");
+
       const content =
         stage.querySelector<HTMLElement>(
           ".adc-hero-content"
@@ -487,6 +490,7 @@ export function useVideoScrub(
       media.add(
         {
           desktop: "(min-width: 1024px) and (min-height: 650px)",
+          heroScenePin: "(max-width: 1023px) and (min-height: 600px)",
           all: "all",
           reducedMotion:
             "(prefers-reduced-motion: reduce)",
@@ -1252,34 +1256,32 @@ export function useVideoScrub(
           // Mobile — Independent video scrubbing
           // ========================================
 
-          ScrollTrigger.create({
+          // On smaller displays the copy stays in normal flow. Only the
+          // visual and its progress indicator may pin, never the whole Hero.
+          const scene = heroScene ?? hero;
+          const pinHeroScene = Boolean(context.conditions?.heroScenePin && heroScene);
+
+          const renderMobileHero = (progress: number) => {
+            heroScrub.render(progress);
+            progressFill?.style.setProperty("--progress", String(progress));
+          };
+
+          const mobileHero = ScrollTrigger.create({
             id: "adc-mobile-hero",
-
-            trigger: hero,
-
-            start: "bottom bottom",
-
-            end: () =>
-              `+=${window.innerHeight * MOBILE_DISTANCE}`,
-
-            pin: true,
-            pinSpacing: true,
-
+            trigger: scene,
+            start: pinHeroScene ? "center center" : "top 90%",
+            end: pinHeroScene
+              ? () => `+=${window.innerHeight * MOBILE_DISTANCE}`
+              : "bottom 10%",
+            pin: pinHeroScene ? scene : false,
+            pinSpacing: pinHeroScene,
+            anticipatePin: pinHeroScene ? 1 : 0,
             invalidateOnRefresh: true,
-
-            onUpdate: (self) => {
-              heroScrub.render(self.progress);
-
-              progressFill?.style.setProperty(
-                "--progress",
-                String(self.progress)
-              );
-            },
-
-            onRefresh: (self) => {
-              heroScrub.render(self.progress);
-            },
+            onUpdate: (self) => renderMobileHero(self.progress),
+            onRefresh: (self) => renderMobileHero(self.progress),
           });
+
+          renderMobileHero(mobileHero.progress);
 
           ScrollTrigger.create({
             id: "adc-mobile-about",

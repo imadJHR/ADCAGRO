@@ -2,10 +2,10 @@ import { ArrowRight, Play } from "lucide-react";
 
 export default function HeroContent() {
   return (
-    <div className="relative z-20 flex w-full flex-col items-start lg:w-[48%]">
+    <div className="adc-hero-intro relative z-20 flex flex-col items-start">
       
       {/* Eyebrow */}
-      <div className="mb-7 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-xs">
+      <div className="adc-hero-eyebrow flex flex-wrap items-center font-semibold uppercase">
         <span>Agriculture</span>
 
         <span className="size-1 rounded-full bg-adc-olive" />
@@ -29,20 +29,20 @@ export default function HeroContent() {
       </h1>
 
       {/* Description */}
-      <p className="mt-7 max-w-[460px] text-base font-medium leading-relaxed tracking-tight lg:text-xl">
+      <p className="adc-hero-description font-medium tracking-tight">
         We develop integrated agricultural solutions that grow
         value from the land to global markets.
       </p>
 
       {/* Actions */}
-      <div className="mt-9 flex flex-wrap items-center gap-7">
+      <div className="adc-hero-actions flex flex-wrap items-center">
 
         <button
           type="button"
           disabled
           className="adc-story-button group flex items-center gap-4"
         >
-          <span className="adc-play-icon flex size-14 items-center justify-center rounded-full border border-adc-dark">
+          <span className="adc-play-icon flex shrink-0 items-center justify-center rounded-full border border-adc-dark">
             <Play size={18} fill="currentColor" />
           </span>
 
@@ -51,7 +51,7 @@ export default function HeroContent() {
           </span>
         </button>
 
-        <span className="hidden h-10 w-px bg-adc-dark/20 sm:block" />
+        <span className="adc-hero-action-divider h-10 w-px bg-adc-dark/20" />
 
         <a
           href="#about"

@@ -25,27 +25,20 @@ export default function Hero() {
     >
       <section id="home" className="adc-hero">
         <div
-          className="
-            adc-container
-            adc-hero-content
-            relative z-10
-            flex flex-col
-            pb-6
-            pt-[calc(var(--header-height)+40px)]
-            lg:min-h-svh
-            lg:justify-center
-            lg:pb-12
-          "
+          className="adc-container adc-hero-content"
         >
           <HeroContent />
         </div>
 
-        <HeroMask>
-          <HeroVideo
-            src="/videos/hero/germination-scrub.mp4"
-            poster="/images/hero/first-frame.png"
-          />
-        </HeroMask>
+        <div className="adc-hero-scene">
+          <HeroMask>
+            <HeroVideo
+              src="/videos/hero/germination-scrub.mp4"
+              poster="/images/hero/first-frame.png"
+            />
+          </HeroMask>
+          <HeroProgress />
+        </div>
 
         <div
           className="adc-hero-fullscreen-overlay"
@@ -70,7 +63,6 @@ export default function Hero() {
           </p>
         </div>
 
-        <HeroProgress />
       </section>
 
       <About />
