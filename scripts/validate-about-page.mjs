@@ -386,10 +386,10 @@ for (const profile of PROFILES) {
       await toggle.click();
       await page.waitForTimeout(220);
       const menuOpen = await page.evaluate(() => {
-        const menu = document.getElementById("adc-corp-mobile-menu");
+        const menu = document.getElementById("adc-site-mobile-menu");
         return {
           visible: menu ? !menu.hasAttribute("hidden") && menu.getBoundingClientRect().height > 0 : false,
-          links: menu ? menu.querySelectorAll("a").length : 0,
+          links: menu ? [...menu.querySelectorAll("a")].filter(a => a.getClientRects().length > 0).length : 0,
           expanded: document.querySelector(".adc-header-toggle")?.getAttribute("aria-expanded"),
           hasCurrent: Boolean(menu?.querySelector('[aria-current="page"]')),
         };
@@ -399,7 +399,7 @@ for (const profile of PROFILES) {
       await page.keyboard.press("Escape");
       await page.waitForTimeout(180);
       const menuClosed = await page.evaluate(() => {
-        const menu = document.getElementById("adc-corp-mobile-menu");
+        const menu = document.getElementById("adc-site-mobile-menu");
         return {
           hidden: menu?.hasAttribute("hidden"),
           expanded: document.querySelector(".adc-header-toggle")?.getAttribute("aria-expanded"),

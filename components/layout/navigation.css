@@ -23,7 +23,7 @@
 .adc-site-navigation .adc-header-mobile-menu { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; overscroll-behavior: contain; }
 html[dir="rtl"] .adc-nav-dropdown a svg, html[dir="rtl"] .adc-nav-mobile-children a svg { transform: scaleX(-1); }
 html[dir="rtl"] .adc-nav-mobile-parent > a { letter-spacing: normal; }
-#products, #contact, #vision, .adc-corp-page section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
+#products, #contact, #vision, .adc-corp-page main section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
 .adc-corp-page #adc-corp-main { scroll-margin-top: var(--header-height); }
 
 .adc-about-activity.adc-about-activity-link { grid-template-columns: minmax(0, 1fr) auto; }
