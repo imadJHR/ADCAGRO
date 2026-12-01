@@ -1,0 +1,693 @@
+[
+  {
+    "profile": "1366",
+    "checks": [
+      {
+        "check": "stage stays pinned and cinematic on every step",
+        "ok": true
+      },
+      {
+        "check": "no black frame at any progress step",
+        "ok": true
+      },
+      {
+        "check": "hero video scrubs through the chapter",
+        "ok": true
+      },
+      {
+        "check": "about video is loaded before its crossfade",
+        "ok": true
+      },
+      {
+        "check": "hero copy is fully revealed at the start",
+        "ok": true
+      },
+      {
+        "check": "no page errors during the walk",
+        "ok": true
+      },
+      {
+        "check": "hero-to-about crossfade stays progressive (no hard cut)",
+        "ok": true
+      },
+      {
+        "check": "about poster is retired once its frame is painted",
+        "ok": true
+      },
+      {
+        "check": "hero poster is retired across the scrubbed chapter",
+        "ok": true
+      },
+      {
+        "check": "farm media docks into its editorial window by the end",
+        "ok": true
+      }
+    ],
+    "steps": [
+      {
+        "progress": 0,
+        "scrollY": 0,
+        "luma": 169.43,
+        "stdDev": 87.47,
+        "diffFromPrevious": null,
+        "heroOpacity": 1,
+        "heroTime": 0,
+        "heroPosterHidden": "false",
+        "aboutOpacity": 0,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 1,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.1,
+        "scrollY": 783,
+        "luma": 152.29,
+        "stdDev": 88.27,
+        "diffFromPrevious": 28.92,
+        "heroOpacity": 1,
+        "heroTime": 1.36,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 0,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0.9243,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.2,
+        "scrollY": 1567,
+        "luma": 48.47,
+        "stdDev": 41.27,
+        "diffFromPrevious": 118.67,
+        "heroOpacity": 1,
+        "heroTime": 2.72,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 0,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.3,
+        "scrollY": 2350,
+        "luma": 44.96,
+        "stdDev": 42.94,
+        "diffFromPrevious": 17.4,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 0.0406,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.33,
+        "scrollY": 2585,
+        "luma": 41.48,
+        "stdDev": 32.11,
+        "diffFromPrevious": 9.23,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 0.7234,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.36,
+        "scrollY": 2820,
+        "luma": 38.01,
+        "stdDev": 28.3,
+        "diffFromPrevious": 7.02,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 0.12,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.4,
+        "scrollY": 3134,
+        "luma": 36.05,
+        "stdDev": 23.42,
+        "diffFromPrevious": 19.93,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 0.81,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.5,
+        "scrollY": 3917,
+        "luma": 68.57,
+        "stdDev": 50.04,
+        "diffFromPrevious": 41.31,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 2.54,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.6,
+        "scrollY": 4700,
+        "luma": 92.36,
+        "stdDev": 69.7,
+        "diffFromPrevious": 32.13,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.66,
+        "scrollY": 5170,
+        "luma": 92.36,
+        "stdDev": 69.7,
+        "diffFromPrevious": 0,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.7,
+        "scrollY": 5484,
+        "luma": 92.36,
+        "stdDev": 69.7,
+        "diffFromPrevious": 0,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.75,
+        "scrollY": 5876,
+        "luma": 110.6,
+        "stdDev": 71.56,
+        "diffFromPrevious": 24.63,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0.9941,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.8,
+        "scrollY": 6267,
+        "luma": 113.69,
+        "stdDev": 70.92,
+        "diffFromPrevious": 20.18,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1366,
+          "height": 768
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.85,
+        "scrollY": 6659,
+        "luma": 117,
+        "stdDev": 73.17,
+        "diffFromPrevious": 22.5,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1364,
+          "height": 764
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.9,
+        "scrollY": 7051,
+        "luma": 161.1,
+        "stdDev": 75.83,
+        "diffFromPrevious": 52,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1302,
+          "height": 643
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.95,
+        "scrollY": 7442,
+        "luma": 198.22,
+        "stdDev": 60.35,
+        "diffFromPrevious": 46.12,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1235,
+          "height": 510
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 1,
+        "scrollY": 7834,
+        "luma": 200.69,
+        "stdDev": 58.89,
+        "diffFromPrevious": 11.77,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1229,
+          "height": 499
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      }
+    ],
+    "console": [],
+    "stage": {
+      "start": 0,
+      "end": 7834,
+      "stageHeight": 1413,
+      "pinDistance": 7834
+    },
+    "darkestLuma": 36.05,
+    "crossfade": [
+      {
+        "progress": 0.3,
+        "luma": 44.96,
+        "diff": 17.4
+      },
+      {
+        "progress": 0.33,
+        "luma": 41.48,
+        "diff": 9.23
+      },
+      {
+        "progress": 0.36,
+        "luma": 38.01,
+        "diff": 7.02
+      },
+      {
+        "progress": 0.4,
+        "luma": 36.05,
+        "diff": 19.93
+      }
+    ],
+    "maxStepDiff": 118.67
+  },
+  {
+    "profile": "1920",
+    "checks": [
+      {
+        "check": "stage stays pinned and cinematic on every step",
+        "ok": true
+      },
+      {
+        "check": "no black frame at any progress step",
+        "ok": true
+      },
+      {
+        "check": "hero video scrubs through the chapter",
+        "ok": true
+      },
+      {
+        "check": "about video is loaded before its crossfade",
+        "ok": true
+      },
+      {
+        "check": "hero copy is fully revealed at the start",
+        "ok": true
+      },
+      {
+        "check": "no page errors during the walk",
+        "ok": true
+      },
+      {
+        "check": "hero-to-about crossfade stays progressive (no hard cut)",
+        "ok": true
+      },
+      {
+        "check": "about poster is retired once its frame is painted",
+        "ok": true
+      },
+      {
+        "check": "hero poster is retired across the scrubbed chapter",
+        "ok": true
+      },
+      {
+        "check": "farm media docks into its editorial window by the end",
+        "ok": true
+      }
+    ],
+    "steps": [
+      {
+        "progress": 0,
+        "scrollY": 0,
+        "luma": 168.55,
+        "stdDev": 87.83,
+        "diffFromPrevious": null,
+        "heroOpacity": 1,
+        "heroTime": 0,
+        "heroPosterHidden": "false",
+        "aboutOpacity": 0,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 1,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.3,
+        "scrollY": 3305,
+        "luma": 43.6,
+        "stdDev": 40.61,
+        "diffFromPrevious": 136.34,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 0.041,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.33,
+        "scrollY": 3635,
+        "luma": 41.32,
+        "stdDev": 32.13,
+        "diffFromPrevious": 8.3,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 0.7235,
+        "aboutTime": 0,
+        "aboutPosterHidden": "false",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.4,
+        "scrollY": 4406,
+        "luma": 36.03,
+        "stdDev": 23.55,
+        "diffFromPrevious": 23.52,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 0.81,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.5,
+        "scrollY": 5508,
+        "luma": 67.96,
+        "stdDev": 49.84,
+        "diffFromPrevious": 40.9,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 2.54,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.66,
+        "scrollY": 7270,
+        "luma": 91.72,
+        "stdDev": 69.74,
+        "diffFromPrevious": 32.2,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.72,
+        "scrollY": 7931,
+        "luma": 98.6,
+        "stdDev": 69.05,
+        "diffFromPrevious": 8.96,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 0.2841,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.8,
+        "scrollY": 8812,
+        "luma": 113.79,
+        "stdDev": 71.12,
+        "diffFromPrevious": 26.31,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1920,
+          "height": 1080
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 0.88,
+        "scrollY": 9693,
+        "luma": 134.97,
+        "stdDev": 77.98,
+        "diffFromPrevious": 36.8,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1875,
+          "height": 992
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      },
+      {
+        "progress": 1,
+        "scrollY": 11015,
+        "luma": 189.46,
+        "stdDev": 65.56,
+        "diffFromPrevious": 60.14,
+        "heroOpacity": 1,
+        "heroTime": 3.97,
+        "heroPosterHidden": "true",
+        "aboutOpacity": 1,
+        "aboutTime": 3.97,
+        "aboutPosterHidden": "true",
+        "farmOpacity": 1,
+        "farmWindow": {
+          "width": 1728,
+          "height": 702
+        },
+        "heroCopyOpacity": 0,
+        "isCinematic": true
+      }
+    ],
+    "console": [],
+    "stage": {
+      "start": 0,
+      "end": 11015,
+      "stageHeight": 1741,
+      "pinDistance": 11015
+    },
+    "darkestLuma": 36.03,
+    "crossfade": [
+      {
+        "progress": 0.3,
+        "luma": 43.6,
+        "diff": 136.34
+      },
+      {
+        "progress": 0.33,
+        "luma": 41.32,
+        "diff": 8.3
+      },
+      {
+        "progress": 0.4,
+        "luma": 36.03,
+        "diff": 23.52
+      }
+    ],
+    "maxStepDiff": 136.34
+  }
+]

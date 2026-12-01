@@ -38,7 +38,7 @@ export default function Farm({ locale }: { locale: Locale }) {
 
         <FarmVideo locale={locale}
           src="/videos/farm/farm-scrub.mp4"
-          poster="/images/farm/first-frame.png"
+          poster="/images/farm/first-frame.webp"
         />
 
         {/* Reserved slot for the cinematic video window */}

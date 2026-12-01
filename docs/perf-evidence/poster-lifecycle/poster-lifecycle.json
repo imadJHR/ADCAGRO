@@ -1,0 +1,403 @@
+[
+  {
+    "scenario": "desktop-1366-ar",
+    "checks": [
+      {
+        "check": "hero poster covers the stage at rest before any seek",
+        "ok": true
+      },
+      {
+        "check": "hero has a painted frame behind the poster",
+        "ok": true
+      },
+      {
+        "check": "hero poster steps aside once scrolling drives the first seek",
+        "ok": true
+      },
+      {
+        "check": "about poster hides after the scene seeks a decoded frame",
+        "ok": true
+      },
+      {
+        "check": "hero poster returns on media error",
+        "ok": true
+      },
+      {
+        "check": "hero poster hides again after a valid seeked frame",
+        "ok": true
+      },
+      {
+        "check": "hero poster returns when the source is emptied",
+        "ok": true
+      },
+      {
+        "check": "no page errors ()",
+        "ok": true
+      }
+    ],
+    "observations": [
+      {
+        "phase": "at-rest",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "phase": "at-rest",
+        "heroMeanLuma": 68.34
+      },
+      {
+        "phase": "scrolled",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "true",
+          "opacity": 0,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 3.967,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "true",
+          "opacity": 0,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 3.967,
+          "paused": true
+        }
+      },
+      {
+        "phase": "scrolled",
+        "about": {
+          "present": true,
+          "hiddenAttr": "true",
+          "opacity": 0,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 3.967,
+          "paused": true
+        }
+      },
+      {
+        "phase": "error",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 0.99719,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 3.967,
+          "paused": true
+        }
+      },
+      {
+        "phase": "emptied",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 0.99643,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "breakpoint-1366-to-390-ar",
+    "checks": [
+      {
+        "check": "poster never covered a video that could paint (no black frame window)",
+        "ok": true
+      },
+      {
+        "check": "no page errors across breakpoints ()",
+        "ok": true
+      }
+    ],
+    "observations": [
+      {
+        "width": 1023,
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "width": 1024,
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "width": 390,
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "width": 1024,
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "width": 390,
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "width": 1366,
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      }
+    ],
+    "violations": []
+  },
+  {
+    "scenario": "mobile-390-ar",
+    "checks": [
+      {
+        "check": "mobile hero poster covers the stage until the scrubber attaches a source",
+        "ok": true
+      },
+      {
+        "check": "mobile hero poster hides after the first scrubbed seek",
+        "ok": true
+      },
+      {
+        "check": "mobile hero frame is painted behind the poster",
+        "ok": true
+      },
+      {
+        "check": "mobile about poster hides after warm-up seek",
+        "ok": true
+      },
+      {
+        "check": "mobile about frame is painted behind the poster",
+        "ok": true
+      },
+      {
+        "check": "no page errors ()",
+        "ok": true
+      }
+    ],
+    "observations": [
+      {
+        "phase": "top",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        }
+      },
+      {
+        "phase": "scrolled-hero",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "true",
+          "opacity": 1,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 3.424,
+          "paused": true
+        }
+      },
+      {
+        "phase": "about",
+        "about": {
+          "present": true,
+          "hiddenAttr": "true",
+          "opacity": 0,
+          "hasSrc": true,
+          "readyState": 4,
+          "error": null,
+          "currentTime": 1.818,
+          "paused": true
+        }
+      },
+      {
+        "phase": "about",
+        "aboutMeanLuma": 59.18
+      }
+    ]
+  },
+  {
+    "scenario": "reduced-motion-390-en",
+    "checks": [
+      {
+        "check": "reduced motion keeps the hero poster visible",
+        "ok": true
+      },
+      {
+        "check": "reduced motion never attaches a video source",
+        "ok": true
+      },
+      {
+        "check": "reduced motion requests no video file",
+        "ok": true
+      },
+      {
+        "check": "reduced motion keeps the about poster visible",
+        "ok": true
+      },
+      {
+        "check": "no video requested after scrolling in reduced motion",
+        "ok": true
+      }
+    ],
+    "observations": [
+      {
+        "phase": "top",
+        "hero": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "videoRequests": []
+      },
+      {
+        "phase": "bottom",
+        "about": {
+          "present": true,
+          "hiddenAttr": "false",
+          "opacity": 1,
+          "hasSrc": false,
+          "readyState": 0,
+          "error": null,
+          "currentTime": 0,
+          "paused": true
+        },
+        "videoRequests": []
+      }
+    ]
+  }
+]

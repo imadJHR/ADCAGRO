@@ -1,8 +1,7 @@
-"use client";
 import { tr, type Locale } from "@/lib/i18n";
 
 
-import { useRef } from "react";
+import CinematicStage from "@/components/layout/CinematicStage";
 
 import HeroContent from "./HeroContent";
 import HeroMask from "./HeroMask";
@@ -12,18 +11,9 @@ import HeroProgress from "./HeroProgress";
 import About from "../about/About";
 import Farm from "../farm/Farm";
 
-import { useVideoScrub } from "@/hooks/useVideoScrub";
-
 export default function Hero({ locale }: { locale: Locale }) {
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  useVideoScrub(stageRef);
-
   return (
-    <div
-      ref={stageRef}
-      className="adc-story-stage"
-    >
+    <CinematicStage>
       <section id="home" className="adc-hero">
         <div
           className="adc-container adc-hero-content"
@@ -35,7 +25,6 @@ export default function Hero({ locale }: { locale: Locale }) {
           <HeroMask>
             <HeroVideo
               src="/videos/hero/germination-scrub.mp4"
-              poster="/images/hero/first-frame.png"
             />
           </HeroMask>
           <HeroProgress locale={locale} />
@@ -61,6 +50,6 @@ export default function Hero({ locale }: { locale: Locale }) {
       <About locale={locale} />
 
       <Farm locale={locale} />
-    </div>
+    </CinematicStage>
   );
 }

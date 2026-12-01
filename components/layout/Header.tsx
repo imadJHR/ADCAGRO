@@ -100,10 +100,10 @@ export default function Header({ locale }: { locale: Locale }) {
             ))}
           </nav>
 
-          <div className="adc-header-language" aria-label={tr(locale, "Language")}>
-            <Link prefetch={false} href="/" lang="ar" hrefLang="ar" aria-current={locale === "ar" ? "page" : undefined} aria-label="العربية">AR</Link>
+          <div className="adc-header-language" role="group" aria-label={tr(locale, "Language")}>
+            <Link prefetch={false} href="/" lang="ar" hrefLang="ar" aria-current={locale === "ar" ? "page" : undefined} aria-label="AR — العربية">AR</Link>
             <span className="adc-header-language-divider" aria-hidden="true" />
-            <Link prefetch={false} href="/en" lang="en" hrefLang="en" aria-current={locale === "en" ? "page" : undefined} aria-label="English">EN</Link>
+            <Link prefetch={false} href="/en" lang="en" hrefLang="en" aria-current={locale === "en" ? "page" : undefined} aria-label="EN — English">EN</Link>
           </div>
         </div>
       </div>

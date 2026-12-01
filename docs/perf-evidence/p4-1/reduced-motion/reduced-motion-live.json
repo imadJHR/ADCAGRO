@@ -1,0 +1,514 @@
+[
+  {
+    "profile": "desktop-1366",
+    "checks": [
+      {
+        "check": "the page was actually scrolling when the preference flipped",
+        "ok": true
+      },
+      {
+        "check": "preference is reported as reduce after the switch",
+        "ok": true
+      },
+      {
+        "check": "all video sources are released in reduced mode",
+        "ok": true
+      },
+      {
+        "check": "every poster covers its stage in reduced mode",
+        "ok": true
+      },
+      {
+        "check": "no video file is requested in reduced mode",
+        "ok": true
+      },
+      {
+        "check": "scrolling further in reduced mode fetches no video",
+        "ok": true
+      },
+      {
+        "check": "reduced mode never shows a black stage",
+        "ok": true
+      },
+      {
+        "check": "scrubbers reattach a source when the preference returns",
+        "ok": true
+      },
+      {
+        "check": "poster retires again after the restored seek",
+        "ok": true
+      },
+      {
+        "check": "no page errors across the live switch",
+        "ok": true
+      }
+    ],
+    "phases": [
+      {
+        "phase": "before",
+        "scrollY": 1536,
+        "reduced": false,
+        "isCinematic": true,
+        "hero": {
+          "hasSrc": true,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 2.67,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "about": {
+          "hasSrc": true,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "farm": {
+          "hasSrc": false,
+          "src": null,
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 48.26
+      },
+      {
+        "phase": "reduced",
+        "scrollY": 2110,
+        "reduced": true,
+        "isCinematic": false,
+        "hero": {
+          "hasSrc": false,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "about": {
+          "hasSrc": false,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "farm": {
+          "hasSrc": false,
+          "src": null,
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 166.41
+      },
+      {
+        "phase": "reduced-scrolled",
+        "scrollY": 3531,
+        "reduced": true,
+        "isCinematic": false,
+        "hero": {
+          "hasSrc": false,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "about": {
+          "hasSrc": false,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "farm": {
+          "hasSrc": false,
+          "src": null,
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 68.36
+      },
+      {
+        "phase": "restored",
+        "scrollY": 3531,
+        "reduced": false,
+        "isCinematic": true,
+        "hero": {
+          "hasSrc": true,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 3.97,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "about": {
+          "hasSrc": true,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 1.69,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "farm": {
+          "hasSrc": true,
+          "src": "/videos/farm/farm-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 46.82
+      }
+    ],
+    "requests": [
+      {
+        "url": "http://localhost:3000/videos/hero/germination-scrub.mp4",
+        "at": 1796088999860
+      },
+      {
+        "url": "http://localhost:3000/videos/about/agriculture-scrub.mp4",
+        "at": 1796089000682
+      },
+      {
+        "url": "http://localhost:3000/videos/farm/farm-scrub.mp4",
+        "at": 1796089005703
+      }
+    ],
+    "switch": {
+      "scrollDeltaBeforeSwitch": 126,
+      "scrollDeltaDuringSwitch": 469,
+      "scrollDeltaAfterRestore": 0,
+      "videoRequestsBefore": 2,
+      "videoRequestsDuringReduced": 0,
+      "videoRequestsAfterFurtherScroll": 0,
+      "videoRequestsAfterRestore": 1
+    },
+    "errors": [],
+    "restoredObserved": {
+      "scrollY": 3531,
+      "reduced": false,
+      "isCinematic": true,
+      "hero": {
+        "hasSrc": true,
+        "src": "/videos/hero/germination-scrub.mp4",
+        "networkState": 3,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "posterHidden": "false",
+        "posterOpacity": 1
+      },
+      "about": {
+        "hasSrc": true,
+        "src": "/videos/about/agriculture-scrub.mp4",
+        "networkState": 2,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "posterHidden": "false",
+        "posterOpacity": 1
+      },
+      "farm": {
+        "hasSrc": true,
+        "src": "/videos/farm/farm-scrub.mp4",
+        "networkState": 2,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "posterHidden": null,
+        "posterOpacity": null
+      }
+    }
+  },
+  {
+    "profile": "mobile-390",
+    "checks": [
+      {
+        "check": "the page was actually scrolling when the preference flipped",
+        "ok": true
+      },
+      {
+        "check": "preference is reported as reduce after the switch",
+        "ok": true
+      },
+      {
+        "check": "all video sources are released in reduced mode",
+        "ok": true
+      },
+      {
+        "check": "every poster covers its stage in reduced mode",
+        "ok": true
+      },
+      {
+        "check": "no video file is requested in reduced mode",
+        "ok": true
+      },
+      {
+        "check": "scrolling further in reduced mode fetches no video",
+        "ok": true
+      },
+      {
+        "check": "reduced mode never shows a black stage",
+        "ok": true
+      },
+      {
+        "check": "scrubbers reattach a source when the preference returns",
+        "ok": true
+      },
+      {
+        "check": "poster retires again after the restored seek",
+        "ok": true
+      },
+      {
+        "check": "no page errors across the live switch",
+        "ok": true
+      }
+    ],
+    "phases": [
+      {
+        "phase": "before",
+        "scrollY": 719,
+        "reduced": false,
+        "isCinematic": false,
+        "hero": {
+          "hasSrc": true,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 3.97,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "about": {
+          "hasSrc": true,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 1.76,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "farm": {
+          "hasSrc": false,
+          "src": null,
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 63.28
+      },
+      {
+        "phase": "reduced",
+        "scrollY": 1354,
+        "reduced": true,
+        "isCinematic": false,
+        "hero": {
+          "hasSrc": false,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "about": {
+          "hasSrc": false,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "farm": {
+          "hasSrc": false,
+          "src": null,
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 159.42
+      },
+      {
+        "phase": "reduced-scrolled",
+        "scrollY": 2775,
+        "reduced": true,
+        "isCinematic": false,
+        "hero": {
+          "hasSrc": false,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "about": {
+          "hasSrc": false,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": "false",
+          "posterOpacity": 1
+        },
+        "farm": {
+          "hasSrc": false,
+          "src": null,
+          "networkState": 0,
+          "paused": true,
+          "readyState": 0,
+          "currentTime": 0,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 125.55
+      },
+      {
+        "phase": "restored",
+        "scrollY": 2827,
+        "reduced": false,
+        "isCinematic": false,
+        "hero": {
+          "hasSrc": true,
+          "src": "/videos/hero/germination-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 3.97,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "about": {
+          "hasSrc": true,
+          "src": "/videos/about/agriculture-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 4,
+          "currentTime": 3.97,
+          "posterHidden": "true",
+          "posterOpacity": 0
+        },
+        "farm": {
+          "hasSrc": true,
+          "src": "/videos/farm/farm-scrub.mp4",
+          "networkState": 1,
+          "paused": true,
+          "readyState": 1,
+          "currentTime": 7.97,
+          "posterHidden": null,
+          "posterOpacity": null
+        },
+        "luma": 128.31
+      }
+    ],
+    "requests": [
+      {
+        "url": "http://localhost:3000/videos/hero/germination-scrub.mp4",
+        "at": 1796089008262
+      },
+      {
+        "url": "http://localhost:3000/videos/about/agriculture-scrub.mp4",
+        "at": 1796089008262
+      },
+      {
+        "url": "http://localhost:3000/videos/farm/farm-scrub.mp4",
+        "at": 1796089013038
+      },
+      {
+        "url": "http://localhost:3000/videos/drones/drone-scrub.mp4",
+        "at": 1796089013039
+      }
+    ],
+    "switch": {
+      "scrollDeltaBeforeSwitch": 217,
+      "scrollDeltaDuringSwitch": 439,
+      "scrollDeltaAfterRestore": 52,
+      "videoRequestsBefore": 2,
+      "videoRequestsDuringReduced": 0,
+      "videoRequestsAfterFurtherScroll": 0,
+      "videoRequestsAfterRestore": 2
+    },
+    "errors": [],
+    "restoredObserved": {
+      "scrollY": 2827,
+      "reduced": false,
+      "isCinematic": false,
+      "hero": {
+        "hasSrc": true,
+        "src": "/videos/hero/germination-scrub.mp4",
+        "networkState": 1,
+        "paused": true,
+        "readyState": 1,
+        "currentTime": 3.97,
+        "posterHidden": "false",
+        "posterOpacity": 1
+      },
+      "about": {
+        "hasSrc": true,
+        "src": "/videos/about/agriculture-scrub.mp4",
+        "networkState": 1,
+        "paused": true,
+        "readyState": 1,
+        "currentTime": 3.97,
+        "posterHidden": "false",
+        "posterOpacity": 1
+      },
+      "farm": {
+        "hasSrc": true,
+        "src": "/videos/farm/farm-scrub.mp4",
+        "networkState": 1,
+        "paused": true,
+        "readyState": 1,
+        "currentTime": 7.97,
+        "posterHidden": null,
+        "posterOpacity": null
+      }
+    }
+  }
+]

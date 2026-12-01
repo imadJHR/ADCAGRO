@@ -2,7 +2,7 @@
 "use client";
 
 import type { RefObject } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, requestRefresh } from "@/lib/gsap";
 
 // ========================================
 // ADC — Configuration
@@ -69,7 +69,8 @@ const mapCinematicProgress = (progress: number) => {
 export function createVideoScrubber(
   video: HTMLVideoElement,
   preloadTarget?: Element,
-  preloadMargin = "150% 0px"
+  preloadMargin = "150% 0px",
+  warmAtProgress = 0
 ) {
   let desiredProgress = 0;
   let rafId = 0;
@@ -251,7 +252,7 @@ export function createVideoScrubber(
 
     render(progress: number) {
       desiredProgress = clamp(progress);
-      if (desiredProgress > 0) warm();
+      if (desiredProgress > warmAtProgress) warm();
       scheduleSeek();
     },
 
@@ -491,6 +492,7 @@ export function useVideoScrub(
       media.add(
         {
           desktop: "(min-width: 1024px) and (min-height: 650px)",
+          compactMobile: "(max-width: 1023px)",
           heroScenePin: "(max-width: 1023px) and (min-height: 600px)",
           all: "all",
           reducedMotion:
@@ -516,14 +518,15 @@ export function useVideoScrub(
           const aboutScrub =
             createVideoScrubber(
               aboutVideo,
-              desktop ? undefined : about,
+              desktop || context.conditions?.compactMobile ? undefined : about,
               // Mobile: preload near the next chapter, not while the visitor
               // is still at the beginning. Pixel margin follows viewport height.
-              `0px 0px ${Math.round(window.innerHeight * 0.2)}px 0px`
+              `0px 0px ${Math.round(window.innerHeight * 0.2)}px 0px`,
+              context.conditions?.compactMobile ? 0.2 : 0
             );
 
           const farmScrub =
-            createVideoScrubber(farmVideo, desktop ? undefined : farm);
+            createVideoScrubber(farmVideo, desktop || context.conditions?.compactMobile ? undefined : farm);
 
           let cancelled = false;
 
@@ -1227,7 +1230,7 @@ export function useVideoScrub(
 
             void document.fonts.ready.then(() => {
               if (!cancelled) {
-                ScrollTrigger.refresh();
+                requestRefresh();
               }
             });
 
@@ -1263,10 +1266,12 @@ export function useVideoScrub(
           // Mobile — Independent video scrubbing
           // ========================================
 
-          // On smaller displays the copy stays in normal flow. Only the
-          // visual and its progress indicator may pin, never the whole Hero.
+          // On mobile/tablet, keep the visuals in normal flow. Pin spacers
+          // formerly added up to 1.2 viewports per chapter, leaving large
+          // empty areas around the smaller cinematic windows.
+          const compactMobile = Boolean(context.conditions?.compactMobile);
           const scene = heroScene ?? hero;
-          const pinHeroScene = Boolean(context.conditions?.heroScenePin && heroScene);
+          const pinHeroScene = Boolean(!compactMobile && context.conditions?.heroScenePin && heroScene);
 
           const renderMobileHero = (progress: number) => {
             heroScrub.render(progress);
@@ -1276,7 +1281,7 @@ export function useVideoScrub(
           const mobileHero = ScrollTrigger.create({
             id: "adc-mobile-hero",
             trigger: scene,
-            start: pinHeroScene ? "center center" : "top 90%",
+            start: pinHeroScene ? "center center" : compactMobile ? "clamp(top 60%)" : "top 90%",
             end: pinHeroScene
               ? () => `+=${window.innerHeight * MOBILE_DISTANCE}`
               : "bottom 10%",
@@ -1295,13 +1300,13 @@ export function useVideoScrub(
 
             trigger: about,
 
-            start: "bottom bottom",
+            start: compactMobile ? "clamp(top 85%)" : "bottom bottom",
 
-            end: () =>
+            end: compactMobile ? "bottom 10%" : () =>
               `+=${window.innerHeight * MOBILE_DISTANCE}`,
 
-            pin: true,
-            pinSpacing: true,
+            pin: !compactMobile,
+            pinSpacing: !compactMobile,
 
             invalidateOnRefresh: true,
 
@@ -1314,15 +1319,15 @@ export function useVideoScrub(
             },
           });
 
-          // Farm can be taller than the screen on mobile. Pin only its
-          // cinematic window so the video stays visible throughout the scrub.
+          // Farm scrubs over its existing media window without reserving
+          // an additional blank viewport on mobile.
           const farmScene = farmVisual ?? farm;
-          const pinFarmScene = Boolean(context.conditions?.heroScenePin && farmVisual);
+          const pinFarmScene = Boolean(!compactMobile && context.conditions?.heroScenePin && farmVisual);
 
           const mobileFarm = ScrollTrigger.create({
             id: "adc-mobile-farm",
             trigger: farmScene,
-            start: pinFarmScene ? "center center" : "top 90%",
+            start: pinFarmScene ? "center center" : compactMobile ? "clamp(top 85%)" : "top 90%",
             end: pinFarmScene
               ? () => `+=${window.innerHeight * MOBILE_DISTANCE}`
               : "bottom 10%",
@@ -1338,7 +1343,7 @@ export function useVideoScrub(
 
           void document.fonts.ready.then(() => {
             if (!cancelled) {
-              ScrollTrigger.refresh();
+              requestRefresh();
             }
           });
 

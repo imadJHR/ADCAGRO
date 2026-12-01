@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "perf:posters": "node scripts/optimize-posters.mjs",
+    "perf:posters-lifecycle": "node scripts/validate-poster-lifecycle.mjs",
     "perf:check": "node scripts/check-homepage.mjs"
   },
   "dependencies": {

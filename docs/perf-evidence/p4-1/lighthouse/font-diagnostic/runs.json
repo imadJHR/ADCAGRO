@@ -1,0 +1,71 @@
+{
+  "note": "All .woff2 blocked via --blocked-url-patterns, same mobile profile as the main matrix",
+  "rows": [
+    {
+      "locale": "ar",
+      "index": 1,
+      "performance": 85,
+      "fcp": 1611,
+      "lcp": 2220,
+      "tbt": 516,
+      "lcpLoadDelay": 0,
+      "requests": 35,
+      "transferKb": 391
+    },
+    {
+      "locale": "ar",
+      "index": 2,
+      "performance": 89,
+      "fcp": 1552,
+      "lcp": 3053,
+      "tbt": 234,
+      "lcpLoadDelay": 57,
+      "requests": 35,
+      "transferKb": 391
+    },
+    {
+      "locale": "ar",
+      "index": 3,
+      "performance": 89,
+      "fcp": 1556,
+      "lcp": 3055,
+      "tbt": 244,
+      "lcpLoadDelay": 511,
+      "requests": 35,
+      "transferKb": 391
+    },
+    {
+      "locale": "en",
+      "index": 1,
+      "performance": 88,
+      "fcp": 1552,
+      "lcp": 3442,
+      "tbt": 200,
+      "lcpLoadDelay": 59,
+      "requests": 35,
+      "transferKb": 391
+    },
+    {
+      "locale": "en",
+      "index": 2,
+      "performance": 91,
+      "fcp": 1557,
+      "lcp": 3049,
+      "tbt": 196,
+      "lcpLoadDelay": 421,
+      "requests": 35,
+      "transferKb": 391
+    },
+    {
+      "locale": "en",
+      "index": 3,
+      "performance": 83,
+      "fcp": 1557,
+      "lcp": 3450,
+      "tbt": 325,
+      "lcpLoadDelay": 118,
+      "requests": 35,
+      "transferKb": 391
+    }
+  ]
+}

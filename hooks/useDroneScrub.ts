@@ -3,8 +3,7 @@
 
 import type { RefObject } from "react";
 
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-
+import { gsap, ScrollTrigger, useGSAP, requestRefresh } from "@/lib/gsap";
 import { createVideoScrubber } from "@/hooks/useVideoScrub";
 
 export function useDroneScrub(
@@ -58,7 +57,11 @@ export function useDroneScrub(
 
           if (reducedMotion) return;
 
-          const scrubber = createVideoScrubber(video, section);
+          const scrubber = createVideoScrubber(
+            video,
+            visual,
+            `0px 0px ${Math.round(window.innerHeight * 0.6)}px 0px`
+          );
 
           // ========================================
           // 01 — Chapter identification
@@ -226,11 +229,11 @@ export function useDroneScrub(
           }
 
           ScrollTrigger.sort();
-          ScrollTrigger.refresh();
+          requestRefresh();
 
           let cancelled = false;
           void document.fonts.ready.then(() => {
-            if (!cancelled) ScrollTrigger.refresh();
+            if (!cancelled) requestRefresh();
           });
 
           return () => {
