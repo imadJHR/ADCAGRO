@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { tr, type Locale } from "@/lib/i18n";
 import { anchorHref, homePath } from "@/lib/content/about";
+import { activityPath, corporatePath } from "@/lib/content/corporate-routes";
 import "@/components/layout/footer.css";
 
 /*
@@ -9,7 +10,7 @@ import "@/components/layout/footer.css";
  * links that resolve from a corporate route back to the homepage chapters.
  */
 export default function CorporateFooter({ locale }: { locale: Locale }) {
-  const aboutHref = locale === "ar" ? "/about" : "/en/about";
+  const aboutHref = corporatePath(locale, "/about");
 
   const groups = [
     {
@@ -23,16 +24,17 @@ export default function CorporateFooter({ locale }: { locale: Locale }) {
     {
       title: "Expertise",
       links: [
-        { label: "Farm management", href: anchorHref(locale, "#farm-management") },
-        { label: "Agricultural drones", href: anchorHref(locale, "#agricultural-drones") },
-        { label: "Agritech & Filahi", href: anchorHref(locale, "#agritech") },
+        { label: "Our Activities", href: corporatePath(locale, "/activities") },
+        { label: "Farm management", href: activityPath(locale, "farm-management") },
+        { label: "Agricultural drones", href: activityPath(locale, "agricultural-drones") },
+        { label: "Agritech & Filahi", href: activityPath(locale, "agritech") },
       ],
     },
     {
       title: "Production",
       links: [
         { label: "Our crops", href: anchorHref(locale, "#products") },
-        { label: "Export & supply chain", href: anchorHref(locale, "#export") },
+        { label: "Export & supply chain", href: activityPath(locale, "export-supply") },
       ],
     },
   ];

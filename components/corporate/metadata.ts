@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
 import { aboutContent } from "@/lib/content/about";
+import { corporatePath, type CorporateRoute } from "@/lib/content/corporate-routes";
 
 /*
  * Corporate route metadata. The parent locale layout provides metadataBase and
@@ -8,23 +9,26 @@ import { aboutContent } from "@/lib/content/about";
  * the About page, including the language alternates.
  */
 export function aboutMetadata(locale: Locale): Metadata {
-  const content = aboutContent[locale];
-  const path = locale === "ar" ? "/about" : "/en/about";
+  return corporateMetadata(locale, "/about", aboutContent[locale].meta);
+}
+
+export function corporateMetadata(locale: Locale, route: CorporateRoute, meta: { title: string; description: string }): Metadata {
+  const path = corporatePath(locale, route);
 
   return {
-    title: content.meta.title,
-    description: content.meta.description,
+    title: meta.title,
+    description: meta.description,
     alternates: {
       canonical: path,
       languages: {
-        ar: "/about",
-        en: "/en/about",
-        "x-default": "/about",
+        ar: corporatePath("ar", route),
+        en: corporatePath("en", route),
+        "x-default": corporatePath("ar", route),
       },
     },
     openGraph: {
-      title: content.meta.title,
-      description: content.meta.description,
+      title: meta.title,
+      description: meta.description,
       type: "website",
       siteName: "ADC",
       locale: locale === "ar" ? "ar" : "en",
@@ -40,8 +44,8 @@ export function aboutMetadata(locale: Locale): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: content.meta.title,
-      description: content.meta.description,
+      title: meta.title,
+      description: meta.description,
       images: ["/brand/social-logo.png"],
     },
   };

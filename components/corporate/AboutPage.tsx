@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { aboutContent, anchorHref } from "@/lib/content/about";
+import { activityFromAnchor, corporatePath } from "@/lib/content/corporate-routes";
 import CorporateHeader from "./CorporateHeader";
 import CorporateFooter from "./CorporateFooter";
 import CorporateMotion from "./CorporateMotion";
@@ -137,7 +138,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               <ol className="adc-corp-exp-list">
                 {content.expertise.items.map((item) => (
                   <li key={item.title} className="adc-corp-exp-item" data-corp-reveal>
-                    <a className="adc-corp-exp-link" href={anchorHref(locale, item.href)}>
+                    <a className="adc-corp-exp-link" href={activityFromAnchor(locale, item.href)}>
                       <span className="adc-corp-exp-number">{item.index}</span>
 
                       <div className="adc-corp-exp-body">
@@ -287,7 +288,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                 {content.partnership.primary.label}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a className="adc-corp-button-secondary" href={content.partnership.secondary.href}>
+              <a className="adc-corp-button-secondary" href={corporatePath(locale, "/activities")}>
                 {content.partnership.secondary.label}
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>

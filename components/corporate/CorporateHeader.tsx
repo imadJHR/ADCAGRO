@@ -6,23 +6,24 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { tr, type Locale } from "@/lib/i18n";
 import { anchorHref, homePath } from "@/lib/content/about";
+import { corporatePath, type CorporateRoute } from "@/lib/content/corporate-routes";
 
 /*
  * Corporate header — same geometry, logo and behaviour as the homepage
  * header, but route-aware: the About entry is the current page and the
  * activity links resolve against the locale entry point.
  */
-export default function CorporateHeader({ locale }: { locale: Locale }) {
+export default function CorporateHeader({ locale, route = "/about" }: { locale: Locale; route?: CorporateRoute }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
-  const aboutHref = locale === "ar" ? "/about" : "/en/about";
+  const aboutHref = corporatePath(locale, "/about");
 
   const primaryLinks = [
     { label: tr(locale, "Home"), href: homePath(locale) },
-    { label: tr(locale, "About"), href: aboutHref, current: true },
-    { label: tr(locale, "Our Activities"), href: anchorHref(locale, "#farm-management") },
+    { label: tr(locale, "About"), href: aboutHref, current: route === "/about" },
+    { label: tr(locale, "Our Activities"), href: corporatePath(locale, "/activities"), current: route === "/activities" },
   ];
 
   const secondaryLinks = [
@@ -112,7 +113,7 @@ export default function CorporateHeader({ locale }: { locale: Locale }) {
           <div className="adc-header-language" role="group" aria-label={tr(locale, "Language")}>
             <Link
               prefetch={false}
-              href="/about"
+              href={corporatePath("ar", route)}
               lang="ar"
               hrefLang="ar"
               aria-current={locale === "ar" ? "page" : undefined}
@@ -123,7 +124,7 @@ export default function CorporateHeader({ locale }: { locale: Locale }) {
             <span className="adc-header-language-divider" aria-hidden="true" />
             <Link
               prefetch={false}
-              href="/en/about"
+              href={corporatePath("en", route)}
               lang="en"
               hrefLang="en"
               aria-current={locale === "en" ? "page" : undefined}

@@ -1,0 +1,59 @@
+/* C2: corporate activity layouts, scoped to the new pages. */
+.adc-act-page .adc-corp-hero-title { max-width: 21ch; }
+.adc-act-page .adc-corp-label { color: #556036; }
+.adc-act-overview { display: grid; gap: clamp(36px,5vw,88px); margin-top: clamp(28px,4vw,64px); }
+.adc-act-entry { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); align-items: center; gap: clamp(24px,5vw,84px); border-top: 1px solid var(--corp-rule); padding-top: clamp(20px,3vw,42px); }
+.adc-act-entry:nth-child(even) { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+.adc-act-entry:nth-child(even) .adc-corp-figure { grid-column: 2; grid-row: 1; }
+.adc-act-entry:nth-child(even) .adc-act-entry-copy { grid-column: 1; grid-row: 1; }
+.adc-act-entry .adc-corp-media { aspect-ratio: 5 / 3; }
+.adc-act-entry-copy { display: grid; gap: 16px; align-content: center; }
+.adc-act-page h3 { margin: 0; font-size: clamp(23px,2.7vw,44px); line-height: 1.28; font-weight: 500; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.adc-act-page p { overflow-wrap: break-word; }
+.adc-act-entry-copy p, .adc-act-cap-list p, .adc-act-partnership-inner p { margin: 0; max-width: 58ch; line-height: 1.75; font-size: clamp(15px,1.15vw,18px); }
+.adc-act-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; width: fit-content; border-bottom: 1px solid currentColor; font-size: 14px; font-weight: 600; }
+.adc-act-link:hover { color: #556036; }
+.adc-act-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 18px; font-size: 13px; }
+.adc-act-breadcrumb a { text-decoration: underline; text-underline-offset: 4px; }
+.adc-act-capabilities { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: clamp(24px,4vw,68px); margin-top: clamp(28px,4vw,56px); }
+.adc-act-cap-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.adc-act-cap-list li { min-width: 0; padding: 20px 0; border-top: 1px solid var(--corp-rule-strong); display: grid; gap: 8px; }
+.adc-act-cap-list li:last-child { border-bottom: 1px solid var(--corp-rule-strong); }
+.adc-act-cap-list h3 { font-size: clamp(22px,2vw,32px); }
+.adc-act-farm-management { grid-template-columns: minmax(0,6fr) minmax(0,5fr); }
+.adc-act-agricultural-drones { grid-template-columns: 1fr; }
+.adc-act-agricultural-drones .adc-corp-media { aspect-ratio: 16 / 7; }
+.adc-act-agricultural-drones .adc-act-cap-list { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--corp-gap); }
+.adc-act-agritech { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+.adc-act-agritech .adc-act-detail-image { grid-column: 2; grid-row: 1; }
+.adc-act-agritech .adc-act-cap-list { grid-column: 1; grid-row: 1; }
+.adc-act-export-supply { grid-template-columns: 1fr; }
+.adc-act-export-supply .adc-corp-media { aspect-ratio: 3 / 1; }
+.adc-act-export-supply .adc-act-cap-list { grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--corp-gap); }
+.adc-act-related { background: #e9e4d5; }
+.adc-act-related-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--corp-gap); margin-top: 36px; }
+.adc-act-related-link { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: start; gap: 16px; min-height: 100px; padding-block: 20px; border-top: 1px solid var(--corp-rule-strong); border-bottom: 1px solid var(--corp-rule-strong); }
+.adc-act-related-link > span { grid-column: 1 / -1; }
+.adc-act-related-link h3 { font-size: clamp(19px,1.65vw,29px); }
+.adc-act-related-link:hover { color: #556036; }
+.adc-act-partnership { background: var(--adc-dark); color: var(--adc-ivory); }
+.adc-act-partnership .adc-corp-label { color: var(--adc-lime); }
+.adc-act-partnership .adc-corp-title { margin-block: 12px 18px; }
+.adc-act-partnership-inner { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); align-items: end; gap: var(--corp-gap); }
+.adc-act-actions { display: flex; align-items: start; flex-direction: column; gap: 16px; justify-self: end; }
+.adc-act-partnership .adc-act-link:hover { color: var(--adc-lime); }
+html[lang="ar"] .adc-act-page h3 { line-height: 1.45; letter-spacing: 0; }
+html[lang="ar"] .adc-act-page p { line-height: 1.85; }
+html[lang="ar"] .adc-act-link svg, html[lang="ar"] .adc-act-related-link svg { transform: scaleX(-1); }
+@media (max-width: 1023px) {
+  .adc-act-export-supply .adc-act-cap-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
+  .adc-act-entry, .adc-act-entry:nth-child(even), .adc-act-capabilities, .adc-act-partnership-inner, .adc-act-related-grid, .adc-act-agricultural-drones .adc-act-cap-list, .adc-act-export-supply .adc-act-cap-list { grid-template-columns: minmax(0,1fr); }
+  .adc-act-entry:nth-child(even) .adc-corp-figure, .adc-act-entry:nth-child(even) .adc-act-entry-copy, .adc-act-agritech .adc-act-detail-image, .adc-act-agritech .adc-act-cap-list { grid-column: auto; grid-row: auto; }
+  .adc-act-actions { justify-self: start; }
+  .adc-act-related-grid { gap: 12px; }
+  .adc-act-related-link { min-height: 76px; }
+  .adc-act-agricultural-drones .adc-corp-media, .adc-act-export-supply .adc-corp-media { aspect-ratio: 4 / 3; }
+  .adc-act-page .adc-corp-hero-title { max-width: 100%; }
+}
