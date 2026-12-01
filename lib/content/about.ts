@@ -10,11 +10,17 @@ import type { Locale } from "@/lib/i18n";
  * commitment is invented here.
  */
 
-export interface CorporateFigureData {
+export interface CorporateMediaSlot {
+  /** Slot code from the photography brief, e.g. "A-01". */
+  id: string;
+  /** Target file under /public; the image activates automatically when present. */
   src: string;
   alt: string;
-  width: number;
-  height: number;
+  /** CSS aspect ratio, e.g. "21 / 9". */
+  ratio: string;
+  /** Human label of the target crop, e.g. "21:9". */
+  format: string;
+  tone: "dark" | "olive" | "sand" | "ivory";
   caption: [string, string];
   decorative?: boolean;
 }
@@ -39,7 +45,7 @@ export interface AboutContent {
     titleLines: [string, string];
     standfirst: string;
     meta: [string, string];
-    figure: CorporateFigureData;
+    figure: CorporateMediaSlot;
   };
   contents: {
     label: string;
@@ -51,7 +57,7 @@ export interface AboutContent {
     titleLines: [string, string];
     paragraphs: [string, string];
     triad: { index: string; label: string }[];
-    figure: CorporateFigureData;
+    figure: CorporateMediaSlot;
   };
   mission: {
     chapter: string;
@@ -70,7 +76,7 @@ export interface AboutContent {
     lead: string;
     linkLabel: string;
     items: { index: string; title: string; capabilities: string[]; href: string }[];
-    figure: CorporateFigureData;
+    figure: CorporateMediaSlot;
   };
   technology: {
     chapter: string;
@@ -82,7 +88,7 @@ export interface AboutContent {
       label: string;
       items: { index: string; title: string; description: string }[];
     }[];
-    figure: CorporateFigureData;
+    figure: CorporateMediaSlot;
   };
   values: {
     chapter: string;
@@ -96,7 +102,7 @@ export interface AboutContent {
     title: string;
     statement: string;
     steps: { index: string; title: string; description: string }[];
-    figure: CorporateFigureData;
+    figure: CorporateMediaSlot;
   };
   partnership: {
     chapter: string;
@@ -105,7 +111,7 @@ export interface AboutContent {
     text: string;
     primary: CorporateLinkData;
     secondary: CorporateLinkData;
-    figure: CorporateFigureData;
+    figure: CorporateMediaSlot;
   };
 }
 
@@ -124,11 +130,13 @@ const ar: AboutContent = {
       "من الإنبات إلى الإنتاج، نوظّف خبرتنا والتقنيات الحديثة لتطوير الزراعة وربطها بالأسواق العالمية.",
     meta: ["ADC / الشركة", "من البذرة إلى العالم."],
     figure: {
-      src: "/images/vision/land.jpg",
-      alt: "مشهد توضيحي لأراضٍ زراعية",
-      width: 3136,
-      height: 1344,
-      caption: ["ADC / المشهد الزراعي", "01 — CULTIVATED LAND"],
+      id: "A-01",
+      src: "/images/corporate/about-hero-landscape.webp",
+      alt: "صفوف زراعية عند أول الضوء",
+      ratio: "21 / 9",
+      format: "21:9",
+      tone: "dark",
+      caption: ["ADC / الأراضي المزروعة", "01 — مسح الأرض"],
     },
   },
   contents: {
@@ -157,11 +165,13 @@ const ar: AboutContent = {
       { index: "03", label: "الأسواق العالمية" },
     ],
     figure: {
-      src: "/images/crops/olives.webp",
-      alt: "أشجار الزيتون في أحد البساتين",
-      width: 2048,
-      height: 2048,
-      caption: ["ADC / بساتين الزيتون", "فئات المحاصيل"],
+      id: "B-01",
+      src: "/images/corporate/about-field-detail.webp",
+      alt: "تفصيل في التربة ونمو النبات",
+      ratio: "5 / 4",
+      format: "5:4",
+      tone: "sand",
+      caption: ["ADC / تفاصيل الحقل", "02 — التربة والنمو"],
     },
   },
   mission: {
@@ -210,11 +220,13 @@ const ar: AboutContent = {
       },
     ],
     figure: {
-      src: "/images/crops/dates.webp",
-      alt: "أشجار نخيل التمر في مزرعة",
-      width: 2464,
-      height: 1760,
-      caption: ["ADC / نخيل التمر", "فئات المحاصيل"],
+      id: "B-02",
+      src: "/images/corporate/about-operations.webp",
+      alt: "عمليات تجهيز الأرض والري",
+      ratio: "4 / 5",
+      format: "4:5",
+      tone: "olive",
+      caption: ["ADC / العمليات الميدانية", "04 — تجهيز الأرض"],
     },
   },
   technology: {
@@ -268,11 +280,13 @@ const ar: AboutContent = {
       },
     ],
     figure: {
-      src: "/images/agritech/first-frame.avif",
+      id: "C-01",
+      src: "/images/corporate/about-field-band.webp",
       alt: "",
-      width: 1584,
-      height: 2816,
-      caption: ["ADC / الزراعة الرقمية", "05.01 — DIGITAL AGRICULTURE"],
+      ratio: "3 / 1",
+      format: "3:1",
+      tone: "dark",
+      caption: ["ADC / المراقبة الميدانية", "05 — الزراعة الرقمية"],
       decorative: true,
     },
   },
@@ -328,11 +342,13 @@ const ar: AboutContent = {
       },
     ],
     figure: {
-      src: "/images/export/packing.jpg",
-      alt: "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
-      width: 2320,
-      height: 1856,
-      caption: ["ADC / سلسلة الإمداد", "من الحقل إلى السوق"],
+      id: "D-01",
+      src: "/images/corporate/about-conditioning.webp",
+      alt: "خط لتجهيز المنتجات الزراعية في ضوء طبيعي",
+      ratio: "16 / 9",
+      format: "16:9",
+      tone: "olive",
+      caption: ["ADC / سلسلة الإمداد", "07 — من الحقل إلى السوق"],
     },
   },
   partnership: {
@@ -343,11 +359,13 @@ const ar: AboutContent = {
     primary: { label: "ابدأ الحديث معنا.", href: "#contact" },
     secondary: { label: "تعرّف على مجالات عملنا", href: "#expertise" },
     figure: {
-      src: "/images/crops/wheat.jpg",
-      alt: "سنابل قمح ذهبية في حقل مزروع",
-      width: 1856,
-      height: 2320,
-      caption: ["ADC / القمح", "فئات المحاصيل"],
+      id: "E-01",
+      src: "/images/corporate/about-harvest.webp",
+      alt: "أيدٍ تحمل محصولًا عند الحصاد",
+      ratio: "3 / 4",
+      format: "3:4",
+      tone: "sand",
+      caption: ["ADC / الحصاد", "08 — شراكة"],
     },
   },
 };
@@ -367,11 +385,13 @@ const en: AboutContent = {
       "From the first stage of growth, we cultivate agricultural potential through expertise, technology and a global vision.",
     meta: ["ADC / CORPORATE", "From seed to world."],
     figure: {
-      src: "/images/vision/land.jpg",
-      alt: "Illustrative cultivated agricultural landscape",
-      width: 3136,
-      height: 1344,
-      caption: ["ADC / LAND STUDY", "01 — CULTIVATED LAND"],
+      id: "A-01",
+      src: "/images/corporate/about-hero-landscape.webp",
+      alt: "Cultivated rows at first light",
+      ratio: "21 / 9",
+      format: "21:9",
+      tone: "dark",
+      caption: ["ADC / CULTIVATED LAND", "01 — LAND SURVEY"],
     },
   },
   contents: {
@@ -400,11 +420,13 @@ const en: AboutContent = {
       { index: "03", label: "Global Markets" },
     ],
     figure: {
-      src: "/images/crops/olives.webp",
-      alt: "Olive trees in an orchard",
-      width: 2048,
-      height: 2048,
-      caption: ["ADC / OLIVE GROVES", "CROP FAMILIES"],
+      id: "B-01",
+      src: "/images/corporate/about-field-detail.webp",
+      alt: "Close detail of soil and plant growth",
+      ratio: "5 / 4",
+      format: "5:4",
+      tone: "sand",
+      caption: ["ADC / FIELD DETAIL", "02 — SOIL AND GROWTH"],
     },
   },
   mission: {
@@ -453,11 +475,13 @@ const en: AboutContent = {
       },
     ],
     figure: {
-      src: "/images/crops/dates.webp",
-      alt: "Date palms in a cultivated plantation",
-      width: 2464,
-      height: 1760,
-      caption: ["ADC / DATE PALMS", "CROP FAMILIES"],
+      id: "B-02",
+      src: "/images/corporate/about-operations.webp",
+      alt: "Irrigation and land preparation in progress",
+      ratio: "4 / 5",
+      format: "4:5",
+      tone: "olive",
+      caption: ["ADC / FIELD OPERATIONS", "04 — LAND PREPARATION"],
     },
   },
   technology: {
@@ -511,11 +535,13 @@ const en: AboutContent = {
       },
     ],
     figure: {
-      src: "/images/agritech/first-frame.avif",
+      id: "C-01",
+      src: "/images/corporate/about-field-band.webp",
       alt: "",
-      width: 1584,
-      height: 2816,
-      caption: ["ADC / DIGITAL AGRICULTURE", "05.01 — DIGITAL AGRICULTURE"],
+      ratio: "3 / 1",
+      format: "3:1",
+      tone: "dark",
+      caption: ["ADC / FIELD MONITORING", "05 — DIGITAL AGRICULTURE"],
       decorative: true,
     },
   },
@@ -571,11 +597,13 @@ const en: AboutContent = {
       },
     ],
     figure: {
-      src: "/images/export/packing.jpg",
-      alt: "Illustrative agricultural produce packing facility",
-      width: 2320,
-      height: 1856,
-      caption: ["ADC / SUPPLY CHAIN", "FIELD → MARKET"],
+      id: "D-01",
+      src: "/images/corporate/about-conditioning.webp",
+      alt: "Agricultural produce conditioning line in natural light",
+      ratio: "16 / 9",
+      format: "16:9",
+      tone: "olive",
+      caption: ["ADC / SUPPLY CHAIN", "07 — FIELD TO MARKET"],
     },
   },
   partnership: {
@@ -586,11 +614,13 @@ const en: AboutContent = {
     primary: { label: "Start a conversation.", href: "#contact" },
     secondary: { label: "Explore our expertise", href: "#expertise" },
     figure: {
-      src: "/images/crops/wheat.jpg",
-      alt: "Golden wheat heads and curved rows of a wheat field",
-      width: 1856,
-      height: 2320,
-      caption: ["ADC / WHEAT", "CROP FAMILIES"],
+      id: "E-01",
+      src: "/images/corporate/about-harvest.webp",
+      alt: "Hands holding produce at harvest",
+      ratio: "3 / 4",
+      format: "3:4",
+      tone: "sand",
+      caption: ["ADC / HARVEST", "08 — PARTNERSHIP"],
     },
   },
 };

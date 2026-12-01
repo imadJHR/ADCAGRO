@@ -1,13 +1,15 @@
-import Image from "next/image";
 import type { AboutContent } from "@/lib/content/about";
+import MediaSurface from "./MediaSurface";
+import { corporateAssetExists } from "./media";
 
 interface PageHeroProps {
   content: AboutContent["hero"];
 }
 
 /*
- * Immersive photographic hero: editorial masthead, full-bleed photograph and
- * a single display headline over a controlled scrim. Server component.
+ * Immersive photographic hero: editorial masthead, full-bleed image slot and a
+ * single display headline over a controlled scrim. The slot renders the
+ * commissioned photograph, or its plate until the asset is delivered.
  */
 export default function PageHero({ content }: PageHeroProps) {
   return (
@@ -20,14 +22,12 @@ export default function PageHero({ content }: PageHeroProps) {
         </div>
       </div>
 
-      <div className="adc-corp-hero-media" data-corp-media>
-        <Image
-          src={content.figure.src}
-          alt={content.figure.alt}
-          fill
-          sizes="100vw"
-          preload
-        />
+      <div
+        className="adc-corp-hero-media"
+        data-corp-media
+        data-media={corporateAssetExists(content.figure.src) ? "image" : "plate"}
+      >
+        <MediaSurface slot={content.figure} sizes="100vw" preload />
 
         <div className="adc-corp-hero-copy">
           <p className="adc-corp-hero-kicker">{content.kicker}</p>

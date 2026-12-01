@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { aboutContent, anchorHref } from "@/lib/content/about";
@@ -8,6 +7,7 @@ import CorporateMotion from "./CorporateMotion";
 import PageHero from "./PageHero";
 import SectionHeader from "./SectionHeader";
 import EditorialFigure from "./EditorialFigure";
+import MediaSurface from "./MediaSurface";
 import "./corporate.css";
 
 /*
@@ -49,36 +49,38 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               ))}
             </div>
 
-            <EditorialFigure
-              className="adc-corp-present-figure"
-              figure={content.presentation.figure}
-              sizes="(max-width: 1023px) 100vw, 58vw"
-            />
-
-            <nav className="adc-corp-contents" aria-labelledby="adc-corp-contents-label" data-corp-reveal>
-              <p id="adc-corp-contents-label" className="adc-corp-label">
-                {content.contents.label}
-              </p>
-              <ol>
-                {content.contents.links.map((link) => (
-                  <li key={link.id}>
-                    <a href={`#${link.id}`}>
-                      <span>{link.index}</span>
-                      {link.label}
-                    </a>
+            <div className="adc-corp-present-aside">
+              <ul className="adc-corp-triad" data-corp-reveal>
+                {content.presentation.triad.map((item) => (
+                  <li key={item.index}>
+                    <span>{item.index}</span>
+                    <p>{item.label}</p>
                   </li>
                 ))}
-              </ol>
-            </nav>
+              </ul>
 
-            <ul className="adc-corp-triad" data-corp-reveal>
-              {content.presentation.triad.map((item) => (
-                <li key={item.index}>
-                  <span>{item.index}</span>
-                  <p>{item.label}</p>
-                </li>
-              ))}
-            </ul>
+              <nav className="adc-corp-contents" aria-labelledby="adc-corp-contents-label" data-corp-reveal>
+                <p id="adc-corp-contents-label" className="adc-corp-label">
+                  {content.contents.label}
+                </p>
+                <ol>
+                  {content.contents.links.map((link) => (
+                    <li key={link.id}>
+                      <a href={`#${link.id}`}>
+                        <span>{link.index}</span>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </div>
+
+            <EditorialFigure
+              className="adc-corp-present-figure"
+              slot={content.presentation.figure}
+              sizes="(max-width: 1023px) 100vw, 58vw"
+            />
           </div>
         </section>
 
@@ -128,7 +130,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <div className="adc-corp-exp">
               <EditorialFigure
                 className="adc-corp-exp-figure"
-                figure={content.expertise.figure}
+                slot={content.expertise.figure}
                 sizes="(max-width: 1023px) 100vw, 34vw"
               />
 
@@ -171,41 +173,39 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </div>
 
             <div className="adc-corp-tech">
-              <EditorialFigure
-                className="adc-corp-tech-figure"
-                figure={content.technology.figure}
-                sizes="(max-width: 1023px) 100vw, 30vw"
-              />
+              <p className="adc-corp-tech-lead" data-corp-reveal>
+                {content.technology.lead}
+              </p>
 
-              <div>
-                <p className="adc-corp-tech-lead" data-corp-reveal>
-                  {content.technology.lead}
-                </p>
+              <div className="adc-corp-tech-groups">
+                {content.technology.groups.map((group) => (
+                  <section key={group.index} aria-label={group.label} className="adc-corp-tech-group" data-corp-reveal>
+                    <header>
+                      <h3>{group.label}</h3>
+                      <span>{group.index}</span>
+                    </header>
 
-                <div className="adc-corp-tech-groups">
-                  {content.technology.groups.map((group) => (
-                    <section key={group.index} aria-label={group.label} data-corp-reveal>
-                      <header className="adc-corp-tech-group">
-                        <h3>{group.label}</h3>
-                        <span>{group.index}</span>
-                      </header>
-
-                      <ol>
-                        {group.items.map((item) => (
-                          <li key={item.title} className="adc-corp-tech-item">
-                            <span>{item.index}</span>
-                            <div>
-                              <h4>{item.title}</h4>
-                              <p>{item.description}</p>
-                            </div>
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  ))}
-                </div>
+                    <ol>
+                      {group.items.map((item) => (
+                        <li key={item.title} className="adc-corp-tech-item">
+                          <span>{item.index}</span>
+                          <div>
+                            <h4>{item.title}</h4>
+                            <p>{item.description}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ))}
               </div>
             </div>
+
+            <EditorialFigure
+              className="adc-corp-tech-figure"
+              slot={content.technology.figure}
+              sizes="(max-width: 1023px) 100vw, 92vw"
+            />
           </div>
         </section>
 
@@ -249,7 +249,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <div className="adc-corp-intl">
               <EditorialFigure
                 className="adc-corp-intl-figure"
-                figure={content.international.figure}
+                slot={content.international.figure}
                 sizes="(max-width: 1023px) 100vw, 95vw"
               />
 
@@ -294,13 +294,8 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="adc-corp-partner-figure" data-corp-media>
-            <Image
-              src={content.partnership.figure.src}
-              alt={content.partnership.figure.alt}
-              fill
-              sizes="(max-width: 1023px) 100vw, 45vw"
-            />
+          <div className="adc-corp-partner-figure" data-corp-media aria-hidden={content.partnership.figure.decorative ? "true" : undefined}>
+            <MediaSurface slot={content.partnership.figure} sizes="(max-width: 1023px) 100vw, 45vw" />
           </div>
         </section>
       </main>
