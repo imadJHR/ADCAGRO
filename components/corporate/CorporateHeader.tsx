@@ -143,7 +143,7 @@ export default function CorporateHeader({ locale, route = "/about" }: { locale: 
         hidden={!menuOpen}
         className="adc-container adc-header-mobile-menu"
       >
-        {[...primaryLinks, ...secondaryLinks].map((link, index) => (
+        {[...primaryLinks, ...secondaryLinks].map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -151,7 +151,7 @@ export default function CorporateHeader({ locale, route = "/about" }: { locale: 
             className="adc-header-mobile-link"
             aria-current={"current" in link && link.current ? "page" : undefined}
           >
-            <span className="adc-header-mobile-index">{String(index + 1).padStart(2, "0")}</span>
+
             <span>{link.label}</span>
             <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
           </Link>

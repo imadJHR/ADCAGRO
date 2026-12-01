@@ -1,3 +1,4 @@
+import { editorialLabel } from "@/lib/content/editorial-label";
 import type { AboutContent } from "@/lib/content/about";
 import MediaSurface from "./MediaSurface";
 import { resolveCorporateMedia } from "./media";
@@ -18,7 +19,7 @@ export default function PageHero({ content }: PageHeroProps) {
     <section className="adc-corp-hero" aria-labelledby="adc-corp-hero-title">
       <div className="adc-corp-container">
         <div className="adc-corp-hero-top">
-          <span>{content.chapter}</span>
+          <span>{editorialLabel(content.chapter)}</span>
           <strong>{content.meta[0]}</strong>
           <span>{content.meta[1]}</span>
         </div>
@@ -48,8 +49,8 @@ export default function PageHero({ content }: PageHeroProps) {
 
       <div className="adc-corp-container">
         <div className="adc-corp-hero-caption">
-          <span>{media?.caption[0] ?? content.figure.caption[0]}</span>
-          <span>{media?.caption[1] ?? content.figure.caption[1]}</span>
+          <span>{editorialLabel(media?.caption[0] ?? content.figure.caption[0])}</span>
+          <span>{editorialLabel(media?.caption[1] ?? content.figure.caption[1])}</span>
         </div>
       </div>
     </section>

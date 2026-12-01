@@ -33,7 +33,6 @@
 .adc-act-related { background: #e9e4d5; }
 .adc-act-related-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--corp-gap); margin-top: 36px; }
 .adc-act-related-link { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: start; gap: 16px; min-height: 100px; padding-block: 20px; border-top: 1px solid var(--corp-rule-strong); border-bottom: 1px solid var(--corp-rule-strong); }
-.adc-act-related-link > span { grid-column: 1 / -1; }
 .adc-act-related-link h3 { font-size: clamp(19px,1.65vw,29px); }
 .adc-act-related-link:hover { color: #556036; }
 .adc-act-partnership { background: var(--adc-dark); color: var(--adc-ivory); }
@@ -57,3 +56,5 @@ html[lang="ar"] .adc-act-link svg, html[lang="ar"] .adc-act-related-link svg { t
   .adc-act-agricultural-drones .adc-corp-media, .adc-act-export-supply .adc-corp-media { aspect-ratio: 4 / 3; }
   .adc-act-page .adc-corp-hero-title { max-width: 100%; }
 }
+
+.adc-act-entry > *, .adc-act-capabilities > *, .adc-act-entry-copy { min-width: 0; }

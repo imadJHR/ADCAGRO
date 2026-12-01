@@ -1,3 +1,4 @@
+import { editorialLabel } from "@/lib/content/editorial-label";
 interface SectionHeaderProps {
   id?: string;
   chapter: string;
@@ -17,7 +18,7 @@ export default function SectionHeader({ id, chapter, kicker, title, lead, note }
   return (
     <header className="adc-corp-head">
       <div className="adc-corp-head-aside">
-        <p className="adc-corp-label">{chapter}</p>
+        <p className="adc-corp-label">{editorialLabel(chapter)}</p>
         {kicker ? <p className="adc-corp-kicker">{kicker}</p> : null}
       </div>
 

@@ -521,7 +521,7 @@
 
 .adc-corp-triad li {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: baseline;
   gap: 10px;
 
@@ -656,7 +656,7 @@
 
 .adc-corp-exp-link {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: clamp(12px, 1.5vw, 22px);
 
@@ -806,7 +806,7 @@
 
 .adc-corp-tech-item {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 
   padding-block: 15px;
@@ -1297,7 +1297,7 @@ html[lang="ar"] .adc-corp-exp-link:focus-visible .adc-corp-exp-arrow {
   }
 
   .adc-corp-exp-link {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .adc-corp-exp-title {
@@ -1343,3 +1343,6 @@ html[lang="ar"] .adc-corp-exp-link:focus-visible .adc-corp-exp-arrow {
     transition: none;
   }
 }
+
+/* Corporate navigation without decorative ordinal labels. */
+.adc-corp-header .adc-header-mobile-link { grid-template-columns: minmax(0, 1fr) auto; }

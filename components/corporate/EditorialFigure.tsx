@@ -1,3 +1,4 @@
+import { editorialLabel } from "@/lib/content/editorial-label";
 import type { CSSProperties } from "react";
 import type { CorporateMediaSlot } from "@/lib/content/about";
 import MediaSurface from "./MediaSurface";
@@ -33,8 +34,8 @@ export default function EditorialFigure({
         <MediaSurface slot={slot} sizes={sizes} preload={preload} />
       </div>
       <figcaption className="adc-corp-figure-caption">
-        <span>{media?.caption[0] ?? slot.caption[0]}</span>
-        <span>{media?.caption[1] ?? slot.caption[1]}</span>
+        <span>{editorialLabel(media?.caption[0] ?? slot.caption[0])}</span>
+        <span>{editorialLabel(media?.caption[1] ?? slot.caption[1])}</span>
       </figcaption>
     </figure>
   );

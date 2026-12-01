@@ -45,8 +45,8 @@ function Capabilities({ item, locale }: { item: Activity; locale: Locale }) {
       <div className={"adc-act-capabilities adc-act-" + item.slug}>
         <EditorialFigure className="adc-act-detail-image" slot={item.figure} sizes="(max-width: 767px) 100vw, 48vw" />
         <ol className="adc-act-cap-list">
-          {item.capabilities.map((cap, index) => <li key={cap.title} data-corp-reveal>
-            <span className="adc-corp-label">{String(index + 1).padStart(2, "0")}</span>
+          {item.capabilities.map((cap) => <li key={cap.title} data-corp-reveal>
+
             <h3>{cap.title}</h3><p>{cap.description}</p>
           </li>)}
         </ol>
@@ -74,7 +74,7 @@ export default function ActivitiesPage({ locale, slug }: { locale: Locale; slug?
             <SectionHeader id="act-related" chapter={locale === "ar" ? "03 — اكتشف المزيد" : "03 — Explore more"} title={locale === "ar" ? "مجالات عمل أخرى" : "Other activities"} />
             <div className="adc-act-related-grid">
               {overview.items.filter(other => other.slug !== item.slug).map(other => <Link key={other.slug} href={activityPath(locale, other.slug)} className="adc-act-related-link">
-                <span className="adc-corp-label">{other.index}</span><h3>{other.name}</h3><ArrowUpRight size={20} aria-hidden="true" />
+                <h3>{other.name}</h3><ArrowUpRight size={20} aria-hidden="true" />
               </Link>)}
             </div>
           </div>
@@ -86,7 +86,7 @@ export default function ActivitiesPage({ locale, slug }: { locale: Locale; slug?
             {overview.items.map((entry) => <article className="adc-act-entry" key={entry.slug}>
               <EditorialFigure slot={entry.hero.figure} sizes="(max-width: 767px) 100vw, 52vw" />
               <div className="adc-act-entry-copy" data-corp-reveal>
-                <span className="adc-corp-label">{entry.index}</span>
+
                 <h3>{entry.name}</h3><p>{entry.lead}</p><ActivityLink locale={locale} item={entry} />
               </div>
             </article>)}

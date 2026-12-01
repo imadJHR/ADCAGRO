@@ -1,3 +1,4 @@
+import { editorialLabel } from "@/lib/content/editorial-label";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { aboutContent, anchorHref } from "@/lib/content/about";
@@ -34,7 +35,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         <section id="presentation" className="adc-corp-section" aria-labelledby="adc-corp-presentation-title">
           <div className="adc-corp-container adc-corp-present">
             <div className="adc-corp-present-head" data-corp-reveal>
-              <p className="adc-corp-label">{content.presentation.chapter}</p>
+              <p className="adc-corp-label">{editorialLabel(content.presentation.chapter)}</p>
               <p className="adc-corp-kicker">{content.presentation.kicker}</p>
             </div>
 
@@ -54,7 +55,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               <ul className="adc-corp-triad" data-corp-reveal>
                 {content.presentation.triad.map((item) => (
                   <li key={item.index}>
-                    <span>{item.index}</span>
+
                     <p>{item.label}</p>
                   </li>
                 ))}
@@ -68,7 +69,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                   {content.contents.links.map((link) => (
                     <li key={link.id}>
                       <a href={`#${link.id}`}>
-                        <span>{link.index}</span>
+
                         {link.label}
                       </a>
                     </li>
@@ -139,7 +140,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                 {content.expertise.items.map((item) => (
                   <li key={item.title} className="adc-corp-exp-item" data-corp-reveal>
                     <a className="adc-corp-exp-link" href={activityFromAnchor(locale, item.href)}>
-                      <span className="adc-corp-exp-number">{item.index}</span>
+
 
                       <div className="adc-corp-exp-body">
                         <h3 className="adc-corp-exp-title">{item.title}</h3>
@@ -183,13 +184,13 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                   <section key={group.index} aria-label={group.label} className="adc-corp-tech-group" data-corp-reveal>
                     <header>
                       <h3>{group.label}</h3>
-                      <span>{group.index}</span>
+
                     </header>
 
                     <ol>
                       {group.items.map((item) => (
                         <li key={item.title} className="adc-corp-tech-item">
-                          <span>{item.index}</span>
+
                           <div>
                             <h4>{item.title}</h4>
                             <p>{item.description}</p>
@@ -225,7 +226,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <div className="adc-corp-values-grid">
               {content.values.items.map((value) => (
                 <article key={value.title} className="adc-corp-value" data-corp-reveal>
-                  <span>{value.index}</span>
+
                   <h3>{value.title}</h3>
                   <p>{value.description}</p>
                 </article>
@@ -257,7 +258,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               <ol className="adc-corp-steps">
                 {content.international.steps.map((step) => (
                   <li key={step.title} className="adc-corp-step" data-corp-reveal>
-                    <span>{step.index}</span>
+
                     <h3>{step.title}</h3>
                     <p>{step.description}</p>
                   </li>
@@ -271,7 +272,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         <section id="partnership" className="adc-corp-partner" aria-labelledby="adc-corp-partnership-title">
           <div className="adc-corp-partner-panel">
             <div data-corp-reveal>
-              <p className="adc-corp-label">{content.partnership.chapter}</p>
+              <p className="adc-corp-label">{editorialLabel(content.partnership.chapter)}</p>
               <p className="adc-corp-kicker">{content.partnership.kicker}</p>
             </div>
 
