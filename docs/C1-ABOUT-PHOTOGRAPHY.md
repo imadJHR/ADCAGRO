@@ -1,10 +1,11 @@
 # C1 — Direction photographique exclusive de la page « À propos »
 
-Cette page n'utilise **plus aucune photographie de la homepage**. Les six
-emplacements photo sont aujourd'hui des **plaques éditoriales** (aplats de
-marque, trame de sillons, code d'emplacement et ratio cible). Dès qu'un fichier
-est déposé avec le bon nom dans `public/images/corporate/`, la plaque est
-remplacée automatiquement au build suivant.
+Cette page **n'utilisera plus aucune photographie de la homepage** dans son état
+final. En attendant la livraison de cette série, les six emplacements affichent
+les **anciennes photographies de la page About** (commit `ff0ade8`), branchées
+comme médias temporaires (`temp`) derrière `MediaSurface`. Dès qu'un fichier de
+la série ci-dessous est déposé avec le bon nom dans `public/images/corporate/`,
+il prend automatiquement la place de l'ancien, sans modification de code.
 
 ## 1. Intention
 

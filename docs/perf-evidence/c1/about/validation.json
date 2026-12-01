@@ -79,17 +79,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"320x420\",\"272x218\",\"272x340\",\"272x91\",\"272x153\",\"320x240\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -236,51 +226,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 320,
-          "height": 420,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 320
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 272,
-          "height": 218,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 320
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 272,
-          "height": 340,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 320
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 272,
-          "height": 91,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 272,
-          "height": 153,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 320,
-          "height": 240,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -764,17 +754,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"320x420\",\"272x218\",\"272x340\",\"272x91\",\"272x153\",\"320x240\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -921,51 +901,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 320,
-          "height": 420,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 320
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 272,
-          "height": 218,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 320
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 272,
-          "height": 340,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 320
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 272,
-          "height": 91,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 272,
-          "height": 153,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 320,
-          "height": 240,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -986,7 +966,7 @@
         },
         {
           "id": "technology",
-          "height": 1289
+          "height": 1302
         },
         {
           "id": "values",
@@ -1367,7 +1347,7 @@
         "height": 52
       }
     ],
-    "height": 8976
+    "height": 8989
   },
   {
     "profile": "ar-360",
@@ -1449,17 +1429,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"360x484\",\"312x250\",\"312x390\",\"312x104\",\"312x176\",\"360x270\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -1606,51 +1576,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 360,
-          "height": 484,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 360
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 312,
-          "height": 250,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 360
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 312,
-          "height": 390,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 360
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 312,
-          "height": 104,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 312,
-          "height": 176,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 360,
-          "height": 270,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 30,
       "sectionHeights": [
         {
@@ -2134,17 +2104,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"360x484\",\"312x250\",\"312x390\",\"312x104\",\"312x176\",\"360x270\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -2291,51 +2251,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 360,
-          "height": 484,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 360
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 312,
-          "height": 250,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 360
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 312,
-          "height": 390,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 360
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 312,
-          "height": 104,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 312,
-          "height": 176,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 360,
-          "height": 270,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -2819,17 +2779,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"390x523\",\"342x274\",\"342x428\",\"342x114\",\"342x192\",\"390x293\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -2976,51 +2926,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 390,
-          "height": 523,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 342,
-          "height": 274,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 342,
-          "height": 428,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 342,
-          "height": 114,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 342,
-          "height": 192,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 390,
-          "height": 293,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 30,
       "sectionHeights": [
         {
@@ -3504,17 +3454,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"390x523\",\"342x274\",\"342x428\",\"342x114\",\"342x192\",\"390x293\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -3661,51 +3601,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 390,
-          "height": 523,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 342,
-          "height": 274,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 342,
-          "height": 428,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 342,
-          "height": 114,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 342,
-          "height": 192,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 390,
-          "height": 293,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 30,
       "sectionHeights": [
         {
@@ -4189,17 +4129,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"430x560\",\"382x306\",\"382x478\",\"382x127\",\"382x215\",\"430x323\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -4346,51 +4276,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 430,
-          "height": 560,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 430
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 382,
-          "height": 306,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 430
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 382,
-          "height": 478,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 430
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 382,
-          "height": 127,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 382,
-          "height": 215,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 430,
-          "height": 323,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 30,
       "sectionHeights": [
         {
@@ -4874,17 +4804,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"430x560\",\"382x306\",\"382x478\",\"382x127\",\"382x215\",\"430x323\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -5031,51 +4951,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 430,
-          "height": 560,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 430
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 382,
-          "height": 306,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 430
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 382,
-          "height": 478,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 430
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 382,
-          "height": 127,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 382,
-          "height": 215,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 430,
-          "height": 323,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 30,
       "sectionHeights": [
         {
@@ -5559,17 +5479,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"768x560\",\"691x553\",\"691x864\",\"691x230\",\"691x389\",\"768x576\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -5716,51 +5626,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 768,
-          "height": 560,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 768
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 691,
-          "height": 553,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 768
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 691,
-          "height": 864,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 768
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 691,
-          "height": 230,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 691,
-          "height": 389,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 768,
-          "height": 576,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 29,
       "sectionHeights": [
         {
@@ -6244,17 +6154,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"768x560\",\"691x553\",\"691x864\",\"691x230\",\"691x389\",\"768x576\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -6401,51 +6301,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 768,
-          "height": 560,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 768
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 691,
-          "height": 553,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 768
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 691,
-          "height": 864,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 768
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 691,
-          "height": 230,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 691,
-          "height": 389,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 768,
-          "height": 576,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 29,
       "sectionHeights": [
         {
@@ -6929,17 +6829,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1024x507\",\"529x423\",\"300x375\",\"922x307\",\"922x518\",\"486x512\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -7067,51 +6957,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1024,
-          "height": 507,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 1024
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 529,
-          "height": 423,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 593
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 300,
-          "height": 375,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 348
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 922,
-          "height": 307,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "",
+          "hidden": "true",
+          "loaded": true,
+          "width": 942
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 922,
-          "height": 518,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 486,
-          "height": 512,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -7578,17 +7468,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1024x507\",\"529x423\",\"300x375\",\"922x307\",\"922x518\",\"486x568\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -7716,51 +7596,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1024,
-          "height": 507,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 1024
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 529,
-          "height": 423,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 593
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 300,
-          "height": 375,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 348
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 922,
-          "height": 307,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "",
+          "hidden": "true",
+          "loaded": true,
+          "width": 942
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 922,
-          "height": 518,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 486,
-          "height": 568,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -8227,17 +8107,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1366x507\",\"706x565\",\"400x500\",\"1229x410\",\"1229x692\",\"649x563\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -8365,51 +8235,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1366,
-          "height": 507,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 1366
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 706,
-          "height": 565,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 792
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 400,
-          "height": 500,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 464
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 1229,
-          "height": 410,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 1229,
-          "height": 692,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 649,
-          "height": 563,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -8876,17 +8746,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1366x507\",\"706x565\",\"400x500\",\"1229x410\",\"1229x692\",\"649x622\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -9014,51 +8874,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1366,
-          "height": 507,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 1366
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 706,
-          "height": 565,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 792
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 400,
-          "height": 500,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 464
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 1229,
-          "height": 410,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 1229,
-          "height": 692,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 649,
-          "height": 622,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -9525,17 +9385,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1920x713\",\"901x721\",\"508x635\",\"1568x523\",\"1568x882\",\"912x628\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -9663,51 +9513,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1920,
-          "height": 713,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 1920
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 901,
-          "height": 721,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 1113
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 508,
-          "height": 635,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 652
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 1568,
-          "height": 523,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 1568,
-          "height": 882,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 912,
-          "height": 628,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -10174,17 +10024,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1920x713\",\"901x721\",\"508x635\",\"1568x523\",\"1568x882\",\"912x592\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -10312,51 +10152,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1920,
-          "height": 713,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 1920
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 901,
-          "height": 721,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 1113
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 508,
-          "height": 635,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 652
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 1568,
-          "height": 523,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 1568,
-          "height": 882,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 912,
-          "height": 592,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 31,
       "sectionHeights": [
         {
@@ -10823,17 +10663,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"390x523\",\"342x274\",\"342x428\",\"342x114\",\"342x192\",\"390x293\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -10990,51 +10820,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 390,
-          "height": 523,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 342,
-          "height": 274,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 342,
-          "height": 428,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 342,
-          "height": 114,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 342,
-          "height": 192,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 390,
-          "height": 293,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 0,
       "sectionHeights": [
         {
@@ -11518,17 +11348,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"390x523\",\"342x274\",\"342x428\",\"342x114\",\"342x192\",\"390x293\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -11685,51 +11505,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 390,
-          "height": 523,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 342,
-          "height": 274,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 342,
-          "height": 428,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 342,
-          "height": 114,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 342,
-          "height": 192,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 390,
-          "height": 293,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 0,
       "sectionHeights": [
         {
@@ -12213,17 +12033,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1920x713\",\"901x721\",\"508x635\",\"1568x523\",\"1568x882\",\"912x628\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -12361,51 +12171,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1920,
-          "height": 713,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 1920
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 901,
-          "height": 721,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 1113
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 508,
-          "height": 635,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 652
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 1568,
-          "height": 523,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 1568,
-          "height": 882,
-          "tone": "olive"
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 912,
-          "height": 628,
-          "tone": "sand"
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 0,
       "sectionHeights": [
         {
@@ -12872,17 +12682,7 @@
       {
         "check": "six media slots are present",
         "ok": true,
-        "detail": "plates=6 images=0"
-      },
-      {
-        "check": "each plate carries a slot code and target ratio",
-        "ok": true,
-        "detail": "[\"A-01 21:9\",\"B-01 5:4\",\"B-02 4:5\",\"C-01 3:1\",\"D-01 16:9\",\"E-01 3:4\"]"
-      },
-      {
-        "check": "plate boxes have a real size",
-        "ok": true,
-        "detail": "[\"1920x713\",\"901x721\",\"508x635\",\"1568x523\",\"1568x882\",\"912x592\"]"
+        "detail": "plates=0 images=6"
       },
       {
         "check": "every informative photograph exposes an alt",
@@ -13020,51 +12820,51 @@
           "target": true
         }
       ],
-      "plates": [
+      "plates": [],
+      "images": [
         {
-          "code": "A-01",
-          "format": "21:9",
-          "width": 1920,
-          "height": 713,
-          "tone": "dark"
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 1920
         },
         {
-          "code": "B-01",
-          "format": "5:4",
-          "width": 901,
-          "height": 721,
-          "tone": "sand"
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 1113
         },
         {
-          "code": "B-02",
-          "format": "4:5",
-          "width": 508,
-          "height": 635,
-          "tone": "olive"
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 652
         },
         {
-          "code": "C-01",
-          "format": "3:1",
-          "width": 1568,
-          "height": 523,
-          "tone": "dark"
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "D-01",
-          "format": "16:9",
-          "width": 1568,
-          "height": 882,
-          "tone": "olive"
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         },
         {
-          "code": "E-01",
-          "format": "3:4",
-          "width": 912,
-          "height": 592,
-          "tone": "sand"
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
         }
       ],
-      "images": [],
       "hiddenReveals": 0,
       "sectionHeights": [
         {

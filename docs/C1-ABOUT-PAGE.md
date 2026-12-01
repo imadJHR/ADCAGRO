@@ -1,10 +1,19 @@
-# C1 — Page corporate « À propos » (`/about`, `/en/about`) — révision C1.1
+# C1 — Page corporate « À propos » (`/about`, `/en/about`) — révisions C1.1 et C1.2
 
 Branche : `feature/corporate-pages`. Aucune modification de la homepage, aucune
 autre page corporate, aucun merge dans `main`, aucun déploiement.
 
 Cette révision répond aux trois demandes de la revue graphique : typographie
 arabe, direction photographique exclusive, compositions et rythme.
+
+> **État C1.2 (réintégration temporaire).** Toutes les corrections
+> typographiques, responsive et graphiques de C1.1 sont conservées. Les six
+> plaques sont remplacées par les **anciennes photographies de la page About
+> telles qu'elles existaient au commit `ff0ade8`**, branchées comme médias
+> temporaires (`temp`) derrière `MediaSurface`. Aucun rollback : seuls le
+> contenu des emplacements et le résolveur de média ont changé. Dès qu'un
+> fichier de la nouvelle série est déposé dans `public/images/corporate/`, il
+> prend automatiquement la place de l'ancien, sans modification de code.
 
 ## 1. Typographie arabe — diagnostic et corrections
 
@@ -58,29 +67,40 @@ inférieure à la boîte de ligne, donc le masque ne coupe plus rien. L'animatio
 Les 26 titres sont mesurés à chaque profil (8 largeurs × 2 langues + 4 profils
 reduced motion), pas seulement au niveau de la page.
 
-## 2. Direction photographique exclusive
+## 2. Photographies — réintégration temporaire et série définitive
 
-La page **n'utilise plus aucune photographie de la homepage**. Les six
-emplacements sont devenus des **plaques éditoriales** : aplat de marque, trame
-de sillons à angle droit, code d'emplacement (`A-01`…`E-01`) et ratio cible.
-Elles maintiennent les compositions en attendant les prises définitives.
+**État C1.2** : les six emplacements affichent de nouveau les photographies de
+la page About telles qu'elles existaient au commit `ff0ade8`, jusqu'à la
+livraison de la série exclusive. Elles passent par le même système de slots :
+chaque emplacement a un `src` définitif et un média `temp`.
 
-| Slot | Chapitre | Ratio cible | Fichier attendu |
-|---|---|---|---|
-| A-01 | Hero | 21:9 (4 800 × 2 057) | `about-hero-landscape.webp` |
-| B-01 | Présentation | 5:4 (3 200 × 2 560) | `about-field-detail.webp` |
-| B-02 | Expertises | 4:5 (2 400 × 3 000) | `about-operations.webp` |
-| C-01 | Technologie | 3:1 (3 600 × 1 200) | `about-field-band.webp` |
-| D-01 | International | 16:9 (3 600 × 2 025) | `about-conditioning.webp` |
-| E-01 | Partenariat | 3:4 (2 400 × 3 200) | `about-harvest.webp` |
+Ordre de résolution dans `MediaSurface` :
+
+1. le fichier définitif existe dans `public/images/corporate/` → il est servi ;
+2. sinon, le média temporaire existe → il est servi (avec son `alt` et sa
+   légende propres) ;
+3. sinon, la plaque éditoriale est affichée.
+
+Aucun fichier de la homepage n'est modifié ou dupliqué : les anciennes photos
+sont lues à leur chemin d'origine.
+
+| Slot | Chapitre | Ratio cible | Média temporaire (`ff0ade8`) | Fichier définitif |
+|---|---|---|---|---|
+| A-01 | Hero | 21:9 (4 800 × 2 057) | `images/vision/land.jpg` | `about-hero-landscape.webp` |
+| B-01 | Présentation | 5:4 (3 200 × 2 560) | `images/crops/olives.webp` | `about-field-detail.webp` |
+| B-02 | Expertises | 4:5 (2 400 × 3 000) | `images/crops/dates.webp` | `about-operations.webp` |
+| C-01 | Technologie | 3:1 (3 600 × 1 200) | `images/agritech/first-frame.avif` | `about-field-band.webp` |
+| D-01 | International | 16:9 (3 600 × 2 025) | `images/export/packing.jpg` | `about-conditioning.webp` |
+| E-01 | Partenariat | 3:4 (2 400 × 3 200) | `images/crops/wheat.jpg` | `about-harvest.webp` |
+
+Compromis assumé : C-01 est un montage 3:1 alors que son média temporaire est
+un portrait 1584 × 2816 ; le recadrage garde une bande horizontale. Le fichier
+définitif est prévu pour ce format.
 
 Direction, prompts complets, négatifs, livraison et intégration :
-**[`C1-ABOUT-PHOTOGRAPHY.md`](C1-ABOUT-PHOTOGRAPHY.md)**.
-
-Le composant serveur vérifie l'existence du fichier au build : dès qu'une image
-est déposée dans `public/images/corporate/`, la plaque est remplacée sans
-modification de code. Le test Playwright est déjà compatible (6 slots médias,
-`alt` obligatoire, aucune image cassée).
+**[`C1-ABOUT-PHOTOGRAPHY.md`](C1-ABOUT-PHOTOGRAPHY.md)**. Le brief reste la
+référence : les nouveaux assets remplaceront les `temp` sans aucune modification
+de code, et les légendes définitives sont déjà en place.
 
 ## 3. Compositions, alignements et rythme
 
@@ -110,7 +130,7 @@ Toutes les légendes sont désormais intégralement arabes. Contrôle automatiqu
 la page AR ne contient plus aucune des chaînes latines de légende
 (`CULTIVATED LAND`, `CROP FAMILIES`, `DIGITAL AGRICULTURE`, `FIELD → MARKET`,
 `DATE PALMS`, `WHEAT`…). Seuls restent les éléments de marque (`ADC`,
-`05.01`) et les codes d'emplacement des plaques, volontairement latins.
+`05.01`) volontairement latins.
 
 ## 5. Architecture (inchangée dans ses principes)
 
@@ -139,8 +159,8 @@ Server Components par défaut ; aucune vidéo ; aucune image de la homepage.
 Inchangée et re-vérifiée sur les 20 profils : lien d'évitement, `h1` unique,
 ordre des titres, `aria-current`, menu mobile (Échap + retour du focus),
 cibles ≥ 44 px, contrastes mesurés (label 4,76:1 ; texte 12,68:1 ; valeurs
-4,76:1 ; panneau final 12,68:1), `alt` sur chaque photo informative, plaque
-décorative `aria-hidden`.
+4,76:1 ; panneau final 12,68:1), `alt` sur chaque photo informative, média
+décoratif C-01 en `aria-hidden`.
 
 ## 7. Validation — 20 profils, 696 contrôles, 0 échec
 
@@ -154,8 +174,9 @@ reduced motion 390 et 1920 dans les deux langues.
 | Débordement horizontal | 0 px partout |
 | Chevauchements titre/chapô, nav/logo | 0 |
 | Ancres internes | toutes résolues |
-| 6 emplacements médias (plaques ou photos) | 20/20 |
-| Codes et ratios des plaques | valides |
+| 6 emplacements médias | 20/20 (6 photos, 0 plaque) |
+| `alt` informatif, média décoratif C-01 | complets |
+| Images cassées après scroll | 0 |
 | Typographie : encre vs boîte de ligne | 0 titre en défaut |
 | Masques du hero | 0 rognage |
 | Révélations après scroll | 100 % |
@@ -163,27 +184,27 @@ reduced motion 390 et 1920 dans les deux langues.
 | Erreurs JS / console / réseau | 0 |
 | Vidéo lourde | 0 requête |
 
-Hauteurs rendues (AR / EN) : 8 732 / 8 976 (320) · 8 790 / 8 978 (390) ·
+Hauteurs rendues (AR / EN) : 8 732 / 8 989 (320) · 8 790 / 8 978 (390) ·
 9 004 / 8 909 (768) · 6 607 / 6 622 (1024) · 7 552 / 7 515 (1366) ·
 9 074 / 8 788 (1920).
 
-## 8. Lighthouse — état sans photographie
+## 8. Lighthouse — avec les photographies temporaires
 
 Build final, Lighthouse 13.6.0 (mobile 412×823 DPR 1,75 ; desktop 1 350×940,
-`simulate`), 3 runs par profil, hôte 13–21 % CPU (médiane 17 %).
+`simulate`), 3 runs par profil, hôte 4–17 % CPU (médiane 16 %).
 
 | Profil | Score | FCP | LCP | TBT | CLS | Transfert |
 |---|---:|---:|---:|---:|---:|---:|
-| AR mobile | 98 | 912 ms | 912 ms | 157 ms | 0,0001 | 536 Ko |
-| EN mobile | 97 | 910 ms | 915 ms | 201 ms | 0 | 341 Ko |
-| AR desktop | 100 | 253 ms | 253 ms | 6 ms | 0,0001 | 520 Ko |
-| EN desktop | 100 | 252 ms | 252 ms | 9 ms | 0 | 326 Ko |
+| AR mobile | 81 (80–82) | 1 062 ms | 4 471 ms | 218 ms | 0,0001 | 777 Ko |
+| EN mobile | 92 | 913 ms | 2 951 ms | 174 ms | 0 | 583 Ko |
+| AR desktop | 99 | 291 ms | 916 ms | 7 ms | 0,0001 | 1 014 Ko |
+| EN desktop | 100 | 251 ms | 609 ms | 13 ms | 0 | 820 Ko |
 
-**Ces chiffres décrivent la page avec ses plaques, pas la version finale.** Le
-LCP est ici le titre (texte), et le transfert ne contient que HTML/CSS/JS et
-les polices (194 Ko d'arabe en plus pour l'AR). Une fois les six photographies
-intégrées, attendre +600 à +900 Ko et un LCP porté par le hero : il faudra
-refaire la mesure, sans extrapoler ces scores à la version photographiée.
+Lecture : le hero est de nouveau une photographie, donc le LCP mobile revient
+autour de 2,9 s (EN) et 4,47 s (AR, artefact de simulation déjà documenté sur
+la homepage : 194 Ko de polices arabes en plus). Ces chiffres décrivent l'état
+**temporaire** ; la série définitive, plus légère et optimisée, devra être
+re-mesurée après intégration.
 
 ## 9. Preuves
 
@@ -195,14 +216,16 @@ refaire la mesure, sans extrapoler ces scores à la version photographiée.
 
 ## 10. Points ouverts
 
-1. **Photographies non fournies** : la page affiche les plaques A-01 → E-01.
-   Les compositions sont validables en l'état ; le rendu final dépend des six
-   prises.
+1. **Nouvelle série photographique non produite** : les anciennes photos de
+   `ff0ade8` sont en place à titre temporaire et seront remplacées
+   automatiquement par les six assets du brief.
 2. **Revue visuelle humaine** : l'agent ne peut pas lire les images. La
    vérification est métrologique (encre, masques, boîtes, contrastes,
    débordements, vides) et les 40 captures sont fournies.
-3. **Lighthouse à refaire** après intégration des photos.
-4. Aucun test sur appareil physique ni mesure terrain.
+3. **Lighthouse à refaire** après intégration de la série définitive.
+4. **C-01** : le média temporaire (portrait) est recadré en bande 3:1 ; le
+   fichier définitif est prévu pour ce format.
+5. Aucun test sur appareil physique ni mesure terrain.
 
 ## 11. Commandes
 

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { CorporateMediaSlot } from "@/lib/content/about";
 import MediaSurface from "./MediaSurface";
-import { corporateAssetExists } from "./media";
+import { resolveCorporateMedia } from "./media";
 
 interface EditorialFigureProps {
   slot: CorporateMediaSlot;
@@ -20,19 +20,21 @@ export default function EditorialFigure({
   sizes = "(max-width: 1023px) 100vw, 60vw",
   preload = false,
 }: EditorialFigureProps) {
+  const media = resolveCorporateMedia(slot);
+
   return (
     <figure className={`adc-corp-figure ${className}`.trim()}>
       <div
         className="adc-corp-media"
         data-corp-media
-        data-media={corporateAssetExists(slot.src) ? "image" : "plate"}
+        data-media={media ? "image" : "plate"}
         style={{ "--media-ratio": slot.ratio } as CSSProperties}
       >
         <MediaSurface slot={slot} sizes={sizes} preload={preload} />
       </div>
       <figcaption className="adc-corp-figure-caption">
-        <span>{slot.caption[0]}</span>
-        <span>{slot.caption[1]}</span>
+        <span>{media?.caption[0] ?? slot.caption[0]}</span>
+        <span>{media?.caption[1] ?? slot.caption[1]}</span>
       </figcaption>
     </figure>
   );

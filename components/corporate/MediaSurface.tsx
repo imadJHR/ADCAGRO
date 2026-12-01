@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CorporateMediaSlot } from "@/lib/content/about";
-import { corporateAssetExists } from "./media";
+import { resolveCorporateMedia } from "./media";
 import MediaPlate from "./MediaPlate";
 
 interface MediaSurfaceProps {
@@ -15,14 +15,16 @@ interface MediaSurfaceProps {
  * plate for that slot. Server component: the check runs at build time.
  */
 export default function MediaSurface({ slot, sizes, preload = false, className }: MediaSurfaceProps) {
-  if (!corporateAssetExists(slot.src)) {
+  const media = resolveCorporateMedia(slot);
+
+  if (!media) {
     return <MediaPlate slot={slot} />;
   }
 
   return (
     <Image
-      src={slot.src}
-      alt={slot.alt}
+      src={media.src}
+      alt={media.alt}
       fill
       sizes={sizes}
       preload={preload}

@@ -1,6 +1,6 @@
 import type { AboutContent } from "@/lib/content/about";
 import MediaSurface from "./MediaSurface";
-import { corporateAssetExists } from "./media";
+import { resolveCorporateMedia } from "./media";
 
 interface PageHeroProps {
   content: AboutContent["hero"];
@@ -12,6 +12,8 @@ interface PageHeroProps {
  * commissioned photograph, or its plate until the asset is delivered.
  */
 export default function PageHero({ content }: PageHeroProps) {
+  const media = resolveCorporateMedia(content.figure);
+
   return (
     <section className="adc-corp-hero" aria-labelledby="adc-corp-hero-title">
       <div className="adc-corp-container">
@@ -25,7 +27,7 @@ export default function PageHero({ content }: PageHeroProps) {
       <div
         className="adc-corp-hero-media"
         data-corp-media
-        data-media={corporateAssetExists(content.figure.src) ? "image" : "plate"}
+        data-media={media ? "image" : "plate"}
       >
         <MediaSurface slot={content.figure} sizes="100vw" preload />
 
@@ -46,8 +48,8 @@ export default function PageHero({ content }: PageHeroProps) {
 
       <div className="adc-corp-container">
         <div className="adc-corp-hero-caption">
-          <span>{content.figure.caption[0]}</span>
-          <span>{content.figure.caption[1]}</span>
+          <span>{media?.caption[0] ?? content.figure.caption[0]}</span>
+          <span>{media?.caption[1] ?? content.figure.caption[1]}</span>
         </div>
       </div>
     </section>
