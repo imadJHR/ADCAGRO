@@ -1,0 +1,340 @@
+{
+  "generatedAt": "2026-12-01T01:26:52.021Z",
+  "protocol": "Lighthouse 13.6.0 defaults, simulate throttling, only performance category",
+  "hostLoad": {
+    "p41MedianCpuPercent": 9,
+    "p41Runs": 20
+  },
+  "p41": {
+    "ar-mobile": {
+      "runs": 5,
+      "performance": 83,
+      "fcp": 1061,
+      "lcp": 4223,
+      "tbt": 189,
+      "cls": 0.0007,
+      "si": 1607,
+      "tti": 4253,
+      "transferKb": 614,
+      "totalByteWeightKb": 614,
+      "mainThread": 2068,
+      "bootup": 722,
+      "cpu": 5,
+      "performanceRange": [
+        82,
+        85
+      ],
+      "lcpRange": [
+        4217,
+        4225
+      ]
+    },
+    "ar-desktop": {
+      "runs": 5,
+      "performance": 99,
+      "fcp": 293,
+      "lcp": 880,
+      "tbt": 14,
+      "cls": 0.0004,
+      "si": 646,
+      "tti": 917,
+      "transferKb": 1915,
+      "totalByteWeightKb": 1915,
+      "mainThread": 945,
+      "bootup": 318,
+      "cpu": 3,
+      "performanceRange": [
+        99,
+        99
+      ],
+      "lcpRange": [
+        876,
+        881
+      ]
+    },
+    "en-mobile": {
+      "runs": 5,
+      "performance": 87,
+      "fcp": 1067,
+      "lcp": 2987,
+      "tbt": 337,
+      "cls": 0,
+      "si": 1757,
+      "tti": 3618,
+      "transferKb": 420,
+      "totalByteWeightKb": 420,
+      "mainThread": 3127,
+      "bootup": 1347,
+      "cpu": 12,
+      "performanceRange": [
+        84,
+        92
+      ],
+      "lcpRange": [
+        2964,
+        3002
+      ]
+    },
+    "en-desktop": {
+      "runs": 5,
+      "performance": 100,
+      "fcp": 298,
+      "lcp": 711,
+      "tbt": 38,
+      "cls": 0,
+      "si": 633,
+      "tti": 918,
+      "transferKb": 1721,
+      "totalByteWeightKb": 1721,
+      "mainThread": 1113,
+      "bootup": 470,
+      "cpu": 13,
+      "performanceRange": [
+        90,
+        100
+      ],
+      "lcpRange": [
+        657,
+        842
+      ]
+    }
+  },
+  "p4": {
+    "ar": {
+      "performance": 82,
+      "fcp": 1075,
+      "lcp": 4221,
+      "tbt": 224,
+      "cls": 0.0007,
+      "si": 1717,
+      "tti": 4251,
+      "bytes": 614,
+      "mainThread": 2620,
+      "bootup": 831
+    },
+    "en": {
+      "performance": 94,
+      "fcp": 1064,
+      "lcp": 2963,
+      "tbt": 81,
+      "cls": 0,
+      "si": 1388,
+      "tti": 3268,
+      "bytes": 419,
+      "mainThread": 1758,
+      "bootup": 721
+    },
+    "runs": {
+      "ar": 6,
+      "en": 3
+    },
+    "hostLoadPercent": 59
+  },
+  "p3": {
+    "ar-mobile": {
+      "runs": 3,
+      "performance": 61,
+      "fcp": 1100,
+      "lcp": 5165,
+      "tbt": 838,
+      "si": 2201,
+      "tti": 5197,
+      "transferKb": 719,
+      "mainThread": 4120,
+      "bootup": 1296,
+      "lcpLoadDelay": 388,
+      "observedLcp": 739,
+      "cls": 0.0007,
+      "range": {
+        "performance": [
+          56,
+          63
+        ],
+        "lcp": [
+          5055,
+          5189
+        ],
+        "tbt": [
+          722,
+          1354
+        ]
+      }
+    },
+    "en-mobile": {
+      "runs": 3,
+      "performance": 69,
+      "fcp": 1094,
+      "lcp": 4072,
+      "tbt": 729,
+      "si": 1894,
+      "tti": 4081,
+      "transferKb": 524,
+      "mainThread": 3674,
+      "bootup": 1452,
+      "lcpLoadDelay": 149,
+      "observedLcp": 435,
+      "cls": 0,
+      "range": {
+        "performance": [
+          62,
+          71
+        ],
+        "lcp": [
+          3855,
+          4081
+        ],
+        "tbt": [
+          717,
+          1260
+        ]
+      }
+    },
+    "ar-desktop": {
+      "runs": 1,
+      "performance": 99,
+      "fcp": 299,
+      "lcp": 979,
+      "tbt": 13,
+      "si": 572,
+      "tti": 1059,
+      "transferKb": 2358,
+      "mainThread": 1005,
+      "bootup": 358,
+      "lcpLoadDelay": 0,
+      "observedLcp": 376,
+      "cls": 0.0116,
+      "range": {
+        "performance": [
+          99,
+          99
+        ],
+        "lcp": [
+          979,
+          979
+        ],
+        "tbt": [
+          13,
+          13
+        ]
+      }
+    },
+    "en-desktop": {
+      "runs": 1,
+      "performance": 96,
+      "fcp": 538,
+      "lcp": 1080,
+      "tbt": 114,
+      "si": 1130,
+      "tti": 1249,
+      "transferKb": 2164,
+      "mainThread": 1530,
+      "bootup": 479,
+      "lcpLoadDelay": 75,
+      "observedLcp": 1012,
+      "cls": 0,
+      "range": {
+        "performance": [
+          96,
+          96
+        ],
+        "lcp": [
+          1080,
+          1080
+        ],
+        "tbt": [
+          114,
+          114
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "ar-mobile": {
+      "runs": 1,
+      "performance": 47,
+      "fcp": 1077,
+      "lcp": 22677,
+      "tbt": 2034,
+      "si": 2749,
+      "tti": 22827,
+      "transferKb": 6047,
+      "mainThread": 6412,
+      "bootup": 2362,
+      "lcpLoadDelay": 2102,
+      "observedLcp": 451,
+      "cls": 0,
+      "range": {
+        "performance": [
+          47,
+          47
+        ],
+        "lcp": [
+          22677,
+          22677
+        ],
+        "tbt": [
+          2034,
+          2034
+        ]
+      }
+    },
+    "en-mobile": {
+      "runs": 1,
+      "performance": 56,
+      "fcp": 1076,
+      "lcp": 21476,
+      "tbt": 734,
+      "si": 2802,
+      "tti": 21641,
+      "transferKb": 5852,
+      "mainThread": 3467,
+      "bootup": 1463,
+      "lcpLoadDelay": 3190,
+      "observedLcp": 343,
+      "cls": 0,
+      "range": {
+        "performance": [
+          56,
+          56
+        ],
+        "lcp": [
+          21476,
+          21476
+        ],
+        "tbt": [
+          734,
+          734
+        ]
+      }
+    },
+    "ar-desktop": {
+      "runs": 1,
+      "performance": 74,
+      "fcp": 301,
+      "lcp": 3881,
+      "tbt": 180,
+      "si": 1005,
+      "tti": 3907,
+      "transferKb": 6030,
+      "mainThread": 1283,
+      "bootup": 432,
+      "lcpLoadDelay": 43,
+      "observedLcp": 1069,
+      "cls": 0.0004,
+      "range": {
+        "performance": [
+          74,
+          74
+        ],
+        "lcp": [
+          3881,
+          3881
+        ],
+        "tbt": [
+          180,
+          180
+        ]
+      }
+    }
+  }
+}
