@@ -3,13 +3,17 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { tr, type Locale } from "@/lib/i18n";
 import { anchorHref, homePath } from "@/lib/content/about";
 import { activityPath, corporatePath } from "@/lib/content/corporate-routes";
+import type { SiteRoute } from "@/lib/content/navigation";
 import "@/components/layout/footer.css";
 
 /*
  * Corporate footer — reuses the homepage footer geometry and palette with
  * links that resolve from a corporate route back to the homepage chapters.
  */
-export default function CorporateFooter({ locale }: { locale: Locale }) {
+export default function CorporateFooter({ locale, route = "/about" }: { locale: Locale; route?: SiteRoute }) {
+  const home = route === "/";
+  const top = home ? "#home" : "#adc-corp-top";
+  const anchor = (hash: string) => home ? hash : anchorHref(locale, hash);
   const aboutHref = corporatePath(locale, "/about");
 
   const groups = [
@@ -17,8 +21,8 @@ export default function CorporateFooter({ locale }: { locale: Locale }) {
       title: "Company",
       links: [
         { label: "About ADC", href: aboutHref },
-        { label: "Our vision", href: anchorHref(locale, "#vision") },
-        { label: "Contact", href: anchorHref(locale, "#contact") },
+        { label: "Our vision", href: anchor("#vision") },
+        { label: "Contact", href: anchor("#contact") },
       ],
     },
     {
@@ -33,7 +37,7 @@ export default function CorporateFooter({ locale }: { locale: Locale }) {
     {
       title: "Production",
       links: [
-        { label: "Our crops", href: anchorHref(locale, "#products") },
+        { label: "Our crops", href: anchor("#products") },
         { label: "Export & supply chain", href: activityPath(locale, "export-supply") },
       ],
     },
@@ -44,7 +48,7 @@ export default function CorporateFooter({ locale }: { locale: Locale }) {
       <div className="adc-container adc-footer-inner">
         <div className="adc-footer-top">
           <div className="adc-footer-brand-block">
-            <a href={homePath(locale)} className="adc-footer-brand" aria-label={tr(locale, "ADC — Home")}>
+            <a href={home ? "#home" : homePath(locale)} className="adc-footer-brand" aria-label={tr(locale, "ADC — Home")}>
               <Image
                 src="/brand/logo-footer.png"
                 alt={tr(locale, "Agricultural Development Company")}
@@ -83,7 +87,7 @@ export default function CorporateFooter({ locale }: { locale: Locale }) {
               {tr(locale, "From seed")} <span>{tr(locale, "to world.")}</span>
             </p>
           </div>
-          <a href="#adc-corp-top" className="adc-footer-back" aria-label={tr(locale, "Back to top")}>
+          <a href={top} className="adc-footer-back" aria-label={tr(locale, "Back to top")}>
             <ArrowUp size={27} strokeWidth={1.5} aria-hidden="true" />
             <span>{tr(locale, "Back to top")}</span>
           </a>

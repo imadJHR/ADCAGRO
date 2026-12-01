@@ -1,5 +1,7 @@
 import { tr, type Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { activityPath, activitySlugs } from "@/lib/content/corporate-routes";
 
 const activities = [
   "Farm Management & Production",
@@ -26,14 +28,12 @@ export default function AboutContent({ locale }: { locale: Locale }) {
         <span className="adc-about-activities-label">{tr(locale, "Our fields of expertise")}</span>
 
         {activities.map((activity, index) => (
-          <div
+          <Link
             key={activity}
-            className="adc-about-activity"
+            href={activityPath(locale, activitySlugs[index])}
+            prefetch={false}
+            className="adc-about-activity adc-about-activity-link"
           >
-            <span className="adc-about-activity-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-
             <h3>{tr(locale, activity)}</h3>
 
             <ArrowUpRight
@@ -41,7 +41,7 @@ export default function AboutContent({ locale }: { locale: Locale }) {
               strokeWidth={1.4}
               aria-hidden="true"
             />
-          </div>
+          </Link>
         ))}
 
       </div>
