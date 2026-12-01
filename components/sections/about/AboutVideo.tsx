@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useVideoPoster } from "@/hooks/useVideoPoster";
 import ResponsiveVideoPoster from "@/components/media/ResponsiveVideoPoster";
 
 interface AboutVideoProps {
@@ -8,11 +10,14 @@ interface AboutVideoProps {
 }
 
 export default function AboutVideo({ src }: AboutVideoProps) {
-  const [posterVisible, setPosterVisible] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
+  const posterVisible = useVideoPoster(videoRef, reducedMotion);
 
   return (
     <div className="adc-about-visual" aria-hidden="true">
       <video
+        ref={videoRef}
         className="adc-about-video"
         data-src={src}
         muted
@@ -21,10 +26,6 @@ export default function AboutVideo({ src }: AboutVideoProps) {
         autoPlay={false}
         controls={false}
         disablePictureInPicture
-        onSeeked={(event) => {
-          if (!posterVisible || event.currentTarget.readyState < 2) return;
-          requestAnimationFrame(() => setPosterVisible(false));
-        }}
       />
       <ResponsiveVideoPoster
         scene="about"

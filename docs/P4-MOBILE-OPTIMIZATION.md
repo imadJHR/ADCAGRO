@@ -60,6 +60,26 @@ Constats axe-core corrigés :
 
 Axe-core après correction : **0 violation** à 390 AR, 390 EN et 1 366 AR/EN (top). À 390, le scan Contact avec formulaire rempli donne aussi **0 violation**. À 1 366, le scan Contact ne remonte que `page-has-heading-one` (best practice lié au H1 Hero masqué dans la vue Contact) ; ce n’est pas une violation WCAG AA, mais ce point reste à vérifier lors de la revue finale.
 
+## P4-D — Cycle de vie du poster
+
+Le masquage du poster était dupliqué dans `HeroVideo` et `AboutVideo` et ne réagissait qu’à `seeked` : une erreur média, une source vidée ou un démontage de breakpoint laissaient la vidéo exposée sur une surface noire. La logique est désormais centralisée dans `hooks/useVideoPoster.ts`.
+
+Invariant : le poster n’est masqué que si `currentSrc` existe, `video.error` est nul et `readyState >= 2` ; toute transition qui invalide ces conditions (`error`, `emptied`, `loadstart`, redimensionnement ou changement d’orientation) le réaffiche. Le découpage Hero/About, le `srcset` responsive et les styles sont inchangés.
+
+- Au repos, aucun seek n’a lieu : le poster reste donc affiché au-dessus de la première frame. C’est le comportement P4 d’origine (la frame 0 est visuellement identique) ; il s’efface au premier seek réel, c’est-à-dire au premier défilement.
+- `scripts/validate-poster-lifecycle.mjs` (nouveau, `npm run perf:posters-lifecycle`) couvre 4 scénarios et 22 assertions.
+
+| Scénario | Assertions | Résultat |
+|---|---:|---|
+| Desktop 1 366 AR (repos, premier seek, erreur, seeked, source vidée) | 8 | OK |
+| Breakpoint 1 366 ↔ 1 023 ↔ 390 (invariant « aucune surface noire », échantillonné toutes les 25 ms) | 2 | OK |
+| Mobile 390 AR (Hero scrubbé puis About au warm-up) | 6 | OK |
+| Reduced motion 390 EN (posters visibles, 0 requête `.mp4`) | 6 | OK |
+
+Les frames sont contrôlées par luminance moyenne (`drawImage` + `getImageData`) : **68,34** pour la première frame Hero desktop, **> 12** pour les frames mobile. L’erreur média est simulée par un événement `error` synthétique ; aucune panne de décodage réelle n’a été reproduite.
+
+Preuves : `docs/perf-evidence/poster-lifecycle/poster-lifecycle.json`, `desktop-1366-at-rest.png`, `desktop-1366-emptied.png`, `mobile-390-about.png`.
+
 ## Validation Playwright
 
 14 profils : AR/EN × 320, 360, 390, 430, 768, 1 366, 1 920 ; plus reduced motion 390 AR/EN.

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useVideoPoster } from "@/hooks/useVideoPoster";
 import ResponsiveVideoPoster from "@/components/media/ResponsiveVideoPoster";
 
 interface HeroVideoProps {
@@ -9,12 +10,15 @@ interface HeroVideoProps {
 }
 
 export default function HeroVideo({ src }: HeroVideoProps) {
-  const allowSrc = !useReducedMotion();
-  const [posterVisible, setPosterVisible] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
+  const allowSrc = !reducedMotion;
+  const posterVisible = useVideoPoster(videoRef, reducedMotion);
 
   return (
     <div className="adc-hero-media">
       <video
+        ref={videoRef}
         className="adc-hero-video"
         data-src={allowSrc ? src : undefined}
         muted
@@ -22,10 +26,6 @@ export default function HeroVideo({ src }: HeroVideoProps) {
         preload="none"
         disablePictureInPicture
         controls={false}
-        onSeeked={(event) => {
-          if (!posterVisible || event.currentTarget.readyState < 2) return;
-          requestAnimationFrame(() => setPosterVisible(false));
-        }}
       />
       <ResponsiveVideoPoster
         scene="hero"
