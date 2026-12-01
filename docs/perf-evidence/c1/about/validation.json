@@ -1,0 +1,1809 @@
+[
+  {
+    "profile": "ar-mobile",
+    "locale": "ar",
+    "checks": [
+      {
+        "check": "route responds with 200",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "check": "lang and dir match the locale",
+        "ok": true,
+        "detail": "ar/rtl"
+      },
+      {
+        "check": "exactly one h1",
+        "ok": true,
+        "detail": 1
+      },
+      {
+        "check": "hero headline is rendered",
+        "ok": true,
+        "detail": "نعمل مع الطبيعة.ونستند إلى الخبرة."
+      },
+      {
+        "check": "all seven chapters are present",
+        "ok": true,
+        "detail": "presentation,mission,expertise,technology,values,international,partnership"
+      },
+      {
+        "check": "no heavy video is requested",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no console errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no failed responses",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no horizontal overflow",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "hero title does not overlap the standfirst",
+        "ok": true
+      },
+      {
+        "check": "header navigation does not overlap the logo",
+        "ok": true
+      },
+      {
+        "check": "hero title stays inside the hero media",
+        "ok": true
+      },
+      {
+        "check": "no heading level jumps",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "every in-page anchor resolves",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "every informative image has an alt",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "contrast label >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 11px)"
+      },
+      {
+        "check": "contrast body >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 18px)"
+      },
+      {
+        "check": "contrast title >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 39px)"
+      },
+      {
+        "check": "contrast value >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 14px)"
+      },
+      {
+        "check": "contrast valueTitle >= 3:1",
+        "ok": true,
+        "detail": "4.76:1 (font 22px)"
+      },
+      {
+        "check": "contrast partnerText >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 15px)"
+      },
+      {
+        "check": "contrast button >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 12px)"
+      },
+      {
+        "check": "all reveals become visible after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "all images load after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "no overflow introduced while scrolling",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "mobile menu opens with all links",
+        "ok": true,
+        "detail": "{\"visible\":true,\"links\":5,\"expanded\":\"true\",\"hasCurrent\":true,\"activeTag\":\"BUTTON\"}"
+      },
+      {
+        "check": "mobile menu marks the current page",
+        "ok": true
+      },
+      {
+        "check": "mobile toggle reports aria-expanded",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "check": "Escape closes the menu and returns focus",
+        "ok": true,
+        "detail": "{\"hidden\":true,\"expanded\":\"false\",\"focusOnToggle\":true}"
+      },
+      {
+        "check": "primary tap targets are at least 44x44",
+        "ok": true,
+        "detail": "[{\"selector\":\".adc-header-toggle\",\"width\":44,\"height\":44},{\"selector\":\".adc-header-language a\",\"width\":44,\"height\":44},{\"selector\":\".adc-corp-button\",\"width\":342,\"height\":52}]"
+      }
+    ],
+    "layout": {
+      "overflow": 0,
+      "overlaps": {
+        "titleStandfirst": false,
+        "navLogo": false
+      },
+      "titleInsideHero": true,
+      "titleWidth": 358,
+      "headingJumps": 0,
+      "images": [
+        {
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        }
+      ],
+      "anchors": [
+        {
+          "href": "#adc-corp-main",
+          "target": true
+        },
+        {
+          "href": "#presentation",
+          "target": true
+        },
+        {
+          "href": "#mission",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#technology",
+          "target": true
+        },
+        {
+          "href": "#values",
+          "target": true
+        },
+        {
+          "href": "#international",
+          "target": true
+        },
+        {
+          "href": "#partnership",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#adc-corp-top",
+          "target": true
+        }
+      ],
+      "hiddenReveals": 31,
+      "heroTitleTransform": "matrix(1, 0, 0, 1, 0, 0.730856)",
+      "sectionHeights": [
+        {
+          "id": "(hero)",
+          "height": 630
+        },
+        {
+          "id": "presentation",
+          "height": 1547
+        },
+        {
+          "id": "mission",
+          "height": 818
+        },
+        {
+          "id": "expertise",
+          "height": 1139
+        },
+        {
+          "id": "technology",
+          "height": 1451
+        },
+        {
+          "id": "(hero)",
+          "height": 306
+        },
+        {
+          "id": "(hero)",
+          "height": 380
+        },
+        {
+          "id": "values",
+          "height": 806
+        },
+        {
+          "id": "international",
+          "height": 1267
+        },
+        {
+          "id": "partnership",
+          "height": 754
+        }
+      ]
+    },
+    "console": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedResponses": []
+    },
+    "tapTargets": [
+      {
+        "selector": ".adc-header-toggle",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "selector": ".adc-header-language a",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "selector": ".adc-corp-button",
+        "width": 342,
+        "height": 52
+      }
+    ],
+    "height": 9249
+  },
+  {
+    "profile": "en-mobile",
+    "locale": "en",
+    "checks": [
+      {
+        "check": "route responds with 200",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "check": "lang and dir match the locale",
+        "ok": true,
+        "detail": "en/ltr"
+      },
+      {
+        "check": "exactly one h1",
+        "ok": true,
+        "detail": 1
+      },
+      {
+        "check": "hero headline is rendered",
+        "ok": true,
+        "detail": "Rooted in nature.Driven by expertise."
+      },
+      {
+        "check": "all seven chapters are present",
+        "ok": true,
+        "detail": "presentation,mission,expertise,technology,values,international,partnership"
+      },
+      {
+        "check": "no heavy video is requested",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no console errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no failed responses",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no horizontal overflow",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "hero title does not overlap the standfirst",
+        "ok": true
+      },
+      {
+        "check": "header navigation does not overlap the logo",
+        "ok": true
+      },
+      {
+        "check": "hero title stays inside the hero media",
+        "ok": true
+      },
+      {
+        "check": "no heading level jumps",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "every in-page anchor resolves",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "every informative image has an alt",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "contrast label >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 11px)"
+      },
+      {
+        "check": "contrast body >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 18px)"
+      },
+      {
+        "check": "contrast title >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 39px)"
+      },
+      {
+        "check": "contrast value >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 14px)"
+      },
+      {
+        "check": "contrast valueTitle >= 3:1",
+        "ok": true,
+        "detail": "4.76:1 (font 22px)"
+      },
+      {
+        "check": "contrast partnerText >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 15px)"
+      },
+      {
+        "check": "contrast button >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 12px)"
+      },
+      {
+        "check": "all reveals become visible after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "all images load after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "no overflow introduced while scrolling",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "mobile menu opens with all links",
+        "ok": true,
+        "detail": "{\"visible\":true,\"links\":5,\"expanded\":\"true\",\"hasCurrent\":true,\"activeTag\":\"BUTTON\"}"
+      },
+      {
+        "check": "mobile menu marks the current page",
+        "ok": true
+      },
+      {
+        "check": "mobile toggle reports aria-expanded",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "check": "Escape closes the menu and returns focus",
+        "ok": true,
+        "detail": "{\"hidden\":true,\"expanded\":\"false\",\"focusOnToggle\":true}"
+      },
+      {
+        "check": "primary tap targets are at least 44x44",
+        "ok": true,
+        "detail": "[{\"selector\":\".adc-header-toggle\",\"width\":44,\"height\":44},{\"selector\":\".adc-header-language a\",\"width\":44,\"height\":44},{\"selector\":\".adc-corp-button\",\"width\":342,\"height\":52}]"
+      }
+    ],
+    "layout": {
+      "overflow": 0,
+      "overlaps": {
+        "titleStandfirst": false,
+        "navLogo": false
+      },
+      "titleInsideHero": true,
+      "titleWidth": 358,
+      "headingJumps": 0,
+      "images": [
+        {
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        }
+      ],
+      "anchors": [
+        {
+          "href": "#adc-corp-main",
+          "target": true
+        },
+        {
+          "href": "#presentation",
+          "target": true
+        },
+        {
+          "href": "#mission",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#technology",
+          "target": true
+        },
+        {
+          "href": "#values",
+          "target": true
+        },
+        {
+          "href": "#international",
+          "target": true
+        },
+        {
+          "href": "#partnership",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#adc-corp-top",
+          "target": true
+        }
+      ],
+      "hiddenReveals": 31,
+      "heroTitleTransform": "matrix(1, 0, 0, 1, 0, 0.639871)",
+      "sectionHeights": [
+        {
+          "id": "(hero)",
+          "height": 630
+        },
+        {
+          "id": "presentation",
+          "height": 1492
+        },
+        {
+          "id": "mission",
+          "height": 809
+        },
+        {
+          "id": "expertise",
+          "height": 1306
+        },
+        {
+          "id": "technology",
+          "height": 1544
+        },
+        {
+          "id": "(hero)",
+          "height": 357
+        },
+        {
+          "id": "(hero)",
+          "height": 357
+        },
+        {
+          "id": "values",
+          "height": 809
+        },
+        {
+          "id": "international",
+          "height": 1313
+        },
+        {
+          "id": "partnership",
+          "height": 775
+        }
+      ]
+    },
+    "console": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedResponses": []
+    },
+    "tapTargets": [
+      {
+        "selector": ".adc-header-toggle",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "selector": ".adc-header-language a",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "selector": ".adc-corp-button",
+        "width": 342,
+        "height": 52
+      }
+    ],
+    "height": 9586
+  },
+  {
+    "profile": "ar-desktop",
+    "locale": "ar",
+    "checks": [
+      {
+        "check": "route responds with 200",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "check": "lang and dir match the locale",
+        "ok": true,
+        "detail": "ar/rtl"
+      },
+      {
+        "check": "exactly one h1",
+        "ok": true,
+        "detail": 1
+      },
+      {
+        "check": "hero headline is rendered",
+        "ok": true,
+        "detail": "نعمل مع الطبيعة.ونستند إلى الخبرة."
+      },
+      {
+        "check": "all seven chapters are present",
+        "ok": true,
+        "detail": "presentation,mission,expertise,technology,values,international,partnership"
+      },
+      {
+        "check": "no heavy video is requested",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no console errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no failed responses",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no horizontal overflow",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "hero title does not overlap the standfirst",
+        "ok": true
+      },
+      {
+        "check": "header navigation does not overlap the logo",
+        "ok": true
+      },
+      {
+        "check": "hero title stays inside the hero media",
+        "ok": true
+      },
+      {
+        "check": "no heading level jumps",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "every in-page anchor resolves",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "every informative image has an alt",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "contrast label >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 11px)"
+      },
+      {
+        "check": "contrast body >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 21px)"
+      },
+      {
+        "check": "contrast title >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 71px)"
+      },
+      {
+        "check": "contrast value >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 14px)"
+      },
+      {
+        "check": "contrast valueTitle >= 3:1",
+        "ok": true,
+        "detail": "4.76:1 (font 27px)"
+      },
+      {
+        "check": "contrast partnerText >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 16px)"
+      },
+      {
+        "check": "contrast button >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 12px)"
+      },
+      {
+        "check": "all reveals become visible after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "all images load after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "no overflow introduced while scrolling",
+        "ok": true,
+        "detail": "0px"
+      }
+    ],
+    "layout": {
+      "overflow": 0,
+      "overlaps": {
+        "titleStandfirst": false,
+        "navLogo": false
+      },
+      "titleInsideHero": true,
+      "titleWidth": 816,
+      "headingJumps": 0,
+      "images": [
+        {
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 1366
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 792
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 464
+        },
+        {
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        }
+      ],
+      "anchors": [
+        {
+          "href": "#adc-corp-main",
+          "target": true
+        },
+        {
+          "href": "#presentation",
+          "target": true
+        },
+        {
+          "href": "#mission",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#technology",
+          "target": true
+        },
+        {
+          "href": "#values",
+          "target": true
+        },
+        {
+          "href": "#international",
+          "target": true
+        },
+        {
+          "href": "#partnership",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#adc-corp-top",
+          "target": true
+        }
+      ],
+      "hiddenReveals": 31,
+      "heroTitleTransform": "matrix(1, 0, 0, 1, 0, 1.93313)",
+      "sectionHeights": [
+        {
+          "id": "(hero)",
+          "height": 627
+        },
+        {
+          "id": "presentation",
+          "height": 1421
+        },
+        {
+          "id": "mission",
+          "height": 822
+        },
+        {
+          "id": "expertise",
+          "height": 971
+        },
+        {
+          "id": "technology",
+          "height": 976
+        },
+        {
+          "id": "(hero)",
+          "height": 334
+        },
+        {
+          "id": "(hero)",
+          "height": 334
+        },
+        {
+          "id": "values",
+          "height": 572
+        },
+        {
+          "id": "international",
+          "height": 1446
+        },
+        {
+          "id": "partnership",
+          "height": 601
+        }
+      ]
+    },
+    "console": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedResponses": []
+    },
+    "height": 8160
+  },
+  {
+    "profile": "en-desktop",
+    "locale": "en",
+    "checks": [
+      {
+        "check": "route responds with 200",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "check": "lang and dir match the locale",
+        "ok": true,
+        "detail": "en/ltr"
+      },
+      {
+        "check": "exactly one h1",
+        "ok": true,
+        "detail": 1
+      },
+      {
+        "check": "hero headline is rendered",
+        "ok": true,
+        "detail": "Rooted in nature.Driven by expertise."
+      },
+      {
+        "check": "all seven chapters are present",
+        "ok": true,
+        "detail": "presentation,mission,expertise,technology,values,international,partnership"
+      },
+      {
+        "check": "no heavy video is requested",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no console errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no failed responses",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no horizontal overflow",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "hero title does not overlap the standfirst",
+        "ok": true
+      },
+      {
+        "check": "header navigation does not overlap the logo",
+        "ok": true
+      },
+      {
+        "check": "hero title stays inside the hero media",
+        "ok": true
+      },
+      {
+        "check": "no heading level jumps",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "every in-page anchor resolves",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "every informative image has an alt",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "contrast label >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 11px)"
+      },
+      {
+        "check": "contrast body >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 21px)"
+      },
+      {
+        "check": "contrast title >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 71px)"
+      },
+      {
+        "check": "contrast value >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 14px)"
+      },
+      {
+        "check": "contrast valueTitle >= 3:1",
+        "ok": true,
+        "detail": "4.76:1 (font 27px)"
+      },
+      {
+        "check": "contrast partnerText >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 16px)"
+      },
+      {
+        "check": "contrast button >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 12px)"
+      },
+      {
+        "check": "all reveals become visible after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "all images load after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "no overflow introduced while scrolling",
+        "ok": true,
+        "detail": "0px"
+      }
+    ],
+    "layout": {
+      "overflow": 0,
+      "overlaps": {
+        "titleStandfirst": false,
+        "navLogo": false
+      },
+      "titleInsideHero": true,
+      "titleWidth": 1158,
+      "headingJumps": 0,
+      "images": [
+        {
+          "src": "/_next/image",
+          "alt": "Illustrative cultivated agricultural landscape",
+          "hidden": null,
+          "loaded": true,
+          "width": 1366
+        },
+        {
+          "src": "/_next/image",
+          "alt": "Olive trees in an orchard",
+          "hidden": null,
+          "loaded": true,
+          "width": 792
+        },
+        {
+          "src": "/_next/image",
+          "alt": "Date palms in a cultivated plantation",
+          "hidden": null,
+          "loaded": true,
+          "width": 464
+        },
+        {
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "Illustrative agricultural produce packing facility",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "Golden wheat heads and curved rows of a wheat field",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        }
+      ],
+      "anchors": [
+        {
+          "href": "#adc-corp-main",
+          "target": true
+        },
+        {
+          "href": "#presentation",
+          "target": true
+        },
+        {
+          "href": "#mission",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#technology",
+          "target": true
+        },
+        {
+          "href": "#values",
+          "target": true
+        },
+        {
+          "href": "#international",
+          "target": true
+        },
+        {
+          "href": "#partnership",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#adc-corp-top",
+          "target": true
+        }
+      ],
+      "hiddenReveals": 31,
+      "heroTitleTransform": "matrix(1, 0, 0, 1, 0, 1.58872)",
+      "sectionHeights": [
+        {
+          "id": "(hero)",
+          "height": 627
+        },
+        {
+          "id": "presentation",
+          "height": 1386
+        },
+        {
+          "id": "mission",
+          "height": 786
+        },
+        {
+          "id": "expertise",
+          "height": 969
+        },
+        {
+          "id": "technology",
+          "height": 1024
+        },
+        {
+          "id": "(hero)",
+          "height": 360
+        },
+        {
+          "id": "(hero)",
+          "height": 360
+        },
+        {
+          "id": "values",
+          "height": 548
+        },
+        {
+          "id": "international",
+          "height": 1423
+        },
+        {
+          "id": "partnership",
+          "height": 650
+        }
+      ]
+    },
+    "console": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedResponses": []
+    },
+    "height": 8134
+  },
+  {
+    "profile": "ar-wide",
+    "locale": "ar",
+    "checks": [
+      {
+        "check": "route responds with 200",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "check": "lang and dir match the locale",
+        "ok": true,
+        "detail": "ar/rtl"
+      },
+      {
+        "check": "exactly one h1",
+        "ok": true,
+        "detail": 1
+      },
+      {
+        "check": "hero headline is rendered",
+        "ok": true,
+        "detail": "نعمل مع الطبيعة.ونستند إلى الخبرة."
+      },
+      {
+        "check": "all seven chapters are present",
+        "ok": true,
+        "detail": "presentation,mission,expertise,technology,values,international,partnership"
+      },
+      {
+        "check": "no heavy video is requested",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no console errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no failed responses",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no horizontal overflow",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "hero title does not overlap the standfirst",
+        "ok": true
+      },
+      {
+        "check": "header navigation does not overlap the logo",
+        "ok": true
+      },
+      {
+        "check": "hero title stays inside the hero media",
+        "ok": true
+      },
+      {
+        "check": "no heading level jumps",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "every in-page anchor resolves",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "every informative image has an alt",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "contrast label >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 11px)"
+      },
+      {
+        "check": "contrast body >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 24px)"
+      },
+      {
+        "check": "contrast title >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 92px)"
+      },
+      {
+        "check": "contrast value >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 16px)"
+      },
+      {
+        "check": "contrast valueTitle >= 3:1",
+        "ok": true,
+        "detail": "4.76:1 (font 32px)"
+      },
+      {
+        "check": "contrast partnerText >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 18px)"
+      },
+      {
+        "check": "contrast button >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 12px)"
+      },
+      {
+        "check": "all reveals become visible after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "all images load after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "no overflow introduced while scrolling",
+        "ok": true,
+        "detail": "0px"
+      }
+    ],
+    "layout": {
+      "overflow": 0,
+      "overlaps": {
+        "titleStandfirst": false,
+        "navLogo": false
+      },
+      "titleInsideHero": true,
+      "titleWidth": 988,
+      "headingJumps": 0,
+      "images": [
+        {
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 1920
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 1113
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 652
+        },
+        {
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        }
+      ],
+      "anchors": [
+        {
+          "href": "#adc-corp-main",
+          "target": true
+        },
+        {
+          "href": "#presentation",
+          "target": true
+        },
+        {
+          "href": "#mission",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#technology",
+          "target": true
+        },
+        {
+          "href": "#values",
+          "target": true
+        },
+        {
+          "href": "#international",
+          "target": true
+        },
+        {
+          "href": "#partnership",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#adc-corp-top",
+          "target": true
+        }
+      ],
+      "hiddenReveals": 31,
+      "heroTitleTransform": "matrix(1, 0, 0, 1, 0, 2.12261)",
+      "sectionHeights": [
+        {
+          "id": "(hero)",
+          "height": 852
+        },
+        {
+          "id": "presentation",
+          "height": 1749
+        },
+        {
+          "id": "mission",
+          "height": 983
+        },
+        {
+          "id": "expertise",
+          "height": 1213
+        },
+        {
+          "id": "technology",
+          "height": 1220
+        },
+        {
+          "id": "(hero)",
+          "height": 321
+        },
+        {
+          "id": "(hero)",
+          "height": 321
+        },
+        {
+          "id": "values",
+          "height": 686
+        },
+        {
+          "id": "international",
+          "height": 1787
+        },
+        {
+          "id": "partnership",
+          "height": 682
+        }
+      ]
+    },
+    "console": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedResponses": []
+    },
+    "height": 9970
+  },
+  {
+    "profile": "ar-reduced",
+    "locale": "ar",
+    "checks": [
+      {
+        "check": "route responds with 200",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "check": "lang and dir match the locale",
+        "ok": true,
+        "detail": "ar/rtl"
+      },
+      {
+        "check": "exactly one h1",
+        "ok": true,
+        "detail": 1
+      },
+      {
+        "check": "hero headline is rendered",
+        "ok": true,
+        "detail": "نعمل مع الطبيعة.ونستند إلى الخبرة."
+      },
+      {
+        "check": "all seven chapters are present",
+        "ok": true,
+        "detail": "presentation,mission,expertise,technology,values,international,partnership"
+      },
+      {
+        "check": "no heavy video is requested",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no console errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no failed responses",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "no horizontal overflow",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "hero title does not overlap the standfirst",
+        "ok": true
+      },
+      {
+        "check": "header navigation does not overlap the logo",
+        "ok": true
+      },
+      {
+        "check": "hero title stays inside the hero media",
+        "ok": true
+      },
+      {
+        "check": "no heading level jumps",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "every in-page anchor resolves",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "every informative image has an alt",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "contrast label >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 11px)"
+      },
+      {
+        "check": "contrast body >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 18px)"
+      },
+      {
+        "check": "contrast title >= 3:1",
+        "ok": true,
+        "detail": "12.68:1 (font 39px)"
+      },
+      {
+        "check": "contrast value >= 4.5:1",
+        "ok": true,
+        "detail": "4.76:1 (font 14px)"
+      },
+      {
+        "check": "contrast valueTitle >= 3:1",
+        "ok": true,
+        "detail": "4.76:1 (font 22px)"
+      },
+      {
+        "check": "contrast partnerText >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 15px)"
+      },
+      {
+        "check": "contrast button >= 4.5:1",
+        "ok": true,
+        "detail": "12.68:1 (font 12px)"
+      },
+      {
+        "check": "all reveals become visible after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "all images load after scrolling",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "no overflow introduced while scrolling",
+        "ok": true,
+        "detail": "0px"
+      },
+      {
+        "check": "mobile menu opens with all links",
+        "ok": true,
+        "detail": "{\"visible\":true,\"links\":5,\"expanded\":\"true\",\"hasCurrent\":true,\"activeTag\":\"BUTTON\"}"
+      },
+      {
+        "check": "mobile menu marks the current page",
+        "ok": true
+      },
+      {
+        "check": "mobile toggle reports aria-expanded",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "check": "Escape closes the menu and returns focus",
+        "ok": true,
+        "detail": "{\"hidden\":true,\"expanded\":\"false\",\"focusOnToggle\":true}"
+      },
+      {
+        "check": "primary tap targets are at least 44x44",
+        "ok": true,
+        "detail": "[{\"selector\":\".adc-header-toggle\",\"width\":44,\"height\":44},{\"selector\":\".adc-header-language a\",\"width\":44,\"height\":44},{\"selector\":\".adc-corp-button\",\"width\":342,\"height\":52}]"
+      },
+      {
+        "check": "reduced motion leaves content visible",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "check": "reduced motion disables the hero line transform",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "layout": {
+      "overflow": 0,
+      "overlaps": {
+        "titleStandfirst": false,
+        "navLogo": false
+      },
+      "titleInsideHero": true,
+      "titleWidth": 358,
+      "headingJumps": 0,
+      "images": [
+        {
+          "src": "/_next/image",
+          "alt": "مشهد توضيحي لأراضٍ زراعية",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار الزيتون في أحد البساتين",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": "/_next/image",
+          "alt": "أشجار نخيل التمر في مزرعة",
+          "hidden": null,
+          "loaded": true,
+          "width": 390
+        },
+        {
+          "src": null,
+          "alt": "",
+          "hidden": "true",
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        },
+        {
+          "src": null,
+          "alt": "سنابل قمح ذهبية في حقل مزروع",
+          "hidden": null,
+          "loaded": false,
+          "width": 0
+        }
+      ],
+      "anchors": [
+        {
+          "href": "#adc-corp-main",
+          "target": true
+        },
+        {
+          "href": "#presentation",
+          "target": true
+        },
+        {
+          "href": "#mission",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#technology",
+          "target": true
+        },
+        {
+          "href": "#values",
+          "target": true
+        },
+        {
+          "href": "#international",
+          "target": true
+        },
+        {
+          "href": "#partnership",
+          "target": true
+        },
+        {
+          "href": "#expertise",
+          "target": true
+        },
+        {
+          "href": "#adc-corp-top",
+          "target": true
+        }
+      ],
+      "hiddenReveals": 0,
+      "heroTitleTransform": "none",
+      "sectionHeights": [
+        {
+          "id": "(hero)",
+          "height": 630
+        },
+        {
+          "id": "presentation",
+          "height": 1547
+        },
+        {
+          "id": "mission",
+          "height": 818
+        },
+        {
+          "id": "expertise",
+          "height": 1139
+        },
+        {
+          "id": "technology",
+          "height": 1451
+        },
+        {
+          "id": "(hero)",
+          "height": 306
+        },
+        {
+          "id": "(hero)",
+          "height": 380
+        },
+        {
+          "id": "values",
+          "height": 806
+        },
+        {
+          "id": "international",
+          "height": 1267
+        },
+        {
+          "id": "partnership",
+          "height": 754
+        }
+      ]
+    },
+    "console": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedResponses": []
+    },
+    "tapTargets": [
+      {
+        "selector": ".adc-header-toggle",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "selector": ".adc-header-language a",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "selector": ".adc-corp-button",
+        "width": 342,
+        "height": 52
+      }
+    ],
+    "height": 9249
+  }
+]

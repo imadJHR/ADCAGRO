@@ -1,0 +1,393 @@
+{
+  "protocol": "Lighthouse 13.6.0 defaults, simulate, performance only",
+  "startedAt": "2026-12-01T03:21:47.407Z",
+  "finishedAt": "2026-12-01T03:24:49.736Z",
+  "runs": [
+    {
+      "id": "ar-mobile-1",
+      "locale": "ar",
+      "form": "mobile",
+      "index": 1,
+      "cpuBefore": 19,
+      "freeGb": 1.5,
+      "durationMs": 13454,
+      "metrics": {
+        "performance": 83,
+        "fcp": 1064,
+        "lcp": 4453,
+        "tbt": 149,
+        "cls": 0.0003,
+        "si": 1561,
+        "tti": 4535,
+        "transferKb": 777,
+        "requests": 27,
+        "mainThread": 2529,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "ar-mobile-2",
+      "locale": "ar",
+      "form": "mobile",
+      "index": 2,
+      "cpuBefore": 17,
+      "freeGb": 1.7,
+      "durationMs": 13248,
+      "metrics": {
+        "performance": 83,
+        "fcp": 1059,
+        "lcp": 4444,
+        "tbt": 126,
+        "cls": 0.0003,
+        "si": 1437,
+        "tti": 4526,
+        "transferKb": 777,
+        "requests": 27,
+        "mainThread": 2420,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "ar-mobile-3",
+      "locale": "ar",
+      "form": "mobile",
+      "index": 3,
+      "cpuBefore": 9,
+      "freeGb": 1.7,
+      "durationMs": 13403,
+      "metrics": {
+        "performance": 83,
+        "fcp": 1063,
+        "lcp": 4472,
+        "tbt": 125,
+        "cls": 0.0003,
+        "si": 1505,
+        "tti": 4553,
+        "transferKb": 777,
+        "requests": 27,
+        "mainThread": 2514,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "ar-desktop-1",
+      "locale": "ar",
+      "form": "desktop",
+      "index": 1,
+      "cpuBefore": 11,
+      "freeGb": 1.6,
+      "durationMs": 13481,
+      "metrics": {
+        "performance": 99,
+        "fcp": 298,
+        "lcp": 927,
+        "tbt": 2,
+        "cls": 0.0001,
+        "si": 513,
+        "tti": 956,
+        "transferKb": 1014,
+        "requests": 28,
+        "mainThread": 684,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "ar-desktop-2",
+      "locale": "ar",
+      "form": "desktop",
+      "index": 2,
+      "cpuBefore": 13,
+      "freeGb": 1.7,
+      "durationMs": 13479,
+      "metrics": {
+        "performance": 99,
+        "fcp": 292,
+        "lcp": 918,
+        "tbt": 0,
+        "cls": 0.0001,
+        "si": 461,
+        "tti": 940,
+        "transferKb": 1014,
+        "requests": 28,
+        "mainThread": 644,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "ar-desktop-3",
+      "locale": "ar",
+      "form": "desktop",
+      "index": 3,
+      "cpuBefore": 17,
+      "freeGb": 1.7,
+      "durationMs": 13423,
+      "metrics": {
+        "performance": 99,
+        "fcp": 293,
+        "lcp": 920,
+        "tbt": 1,
+        "cls": 0.0114,
+        "si": 444,
+        "tti": 942,
+        "transferKb": 1014,
+        "requests": 28,
+        "mainThread": 641,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "en-mobile-1",
+      "locale": "en",
+      "form": "mobile",
+      "index": 1,
+      "cpuBefore": 16,
+      "freeGb": 1.7,
+      "durationMs": 13541,
+      "metrics": {
+        "performance": 94,
+        "fcp": 910,
+        "lcp": 2940,
+        "tbt": 123,
+        "cls": 0,
+        "si": 1453,
+        "tti": 3420,
+        "transferKb": 582,
+        "requests": 25,
+        "mainThread": 2006,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "en-mobile-2",
+      "locale": "en",
+      "form": "mobile",
+      "index": 2,
+      "cpuBefore": 7,
+      "freeGb": 1.6,
+      "durationMs": 13691,
+      "metrics": {
+        "performance": 94,
+        "fcp": 911,
+        "lcp": 2954,
+        "tbt": 123,
+        "cls": 0,
+        "si": 1506,
+        "tti": 3420,
+        "transferKb": 582,
+        "requests": 25,
+        "mainThread": 2103,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "en-mobile-3",
+      "locale": "en",
+      "form": "mobile",
+      "index": 3,
+      "cpuBefore": 18,
+      "freeGb": 1.6,
+      "durationMs": 13637,
+      "metrics": {
+        "performance": 94,
+        "fcp": 912,
+        "lcp": 2956,
+        "tbt": 119,
+        "cls": 0,
+        "si": 1468,
+        "tti": 3412,
+        "transferKb": 582,
+        "requests": 25,
+        "mainThread": 2047,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "en-desktop-1",
+      "locale": "en",
+      "form": "desktop",
+      "index": 1,
+      "cpuBefore": 9,
+      "freeGb": 1.5,
+      "durationMs": 13572,
+      "metrics": {
+        "performance": 100,
+        "fcp": 251,
+        "lcp": 604,
+        "tbt": 3,
+        "cls": 0,
+        "si": 461,
+        "tti": 741,
+        "transferKb": 820,
+        "requests": 26,
+        "mainThread": 515,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "en-desktop-2",
+      "locale": "en",
+      "form": "desktop",
+      "index": 2,
+      "cpuBefore": 10,
+      "freeGb": 1.5,
+      "durationMs": 13783,
+      "metrics": {
+        "performance": 100,
+        "fcp": 255,
+        "lcp": 614,
+        "tbt": 7,
+        "cls": 0,
+        "si": 507,
+        "tti": 771,
+        "transferKb": 820,
+        "requests": 26,
+        "mainThread": 608,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    },
+    {
+      "id": "en-desktop-3",
+      "locale": "en",
+      "form": "desktop",
+      "index": 3,
+      "cpuBefore": 17,
+      "freeGb": 1.5,
+      "durationMs": 13727,
+      "metrics": {
+        "performance": 100,
+        "fcp": 250,
+        "lcp": 602,
+        "tbt": 4,
+        "cls": 0,
+        "si": 460,
+        "tti": 741,
+        "transferKb": 820,
+        "requests": 26,
+        "mainThread": 527,
+        "runWarnings": [],
+        "lcpElement": null
+      }
+    }
+  ],
+  "medians": {
+    "ar-mobile": {
+      "runs": 3,
+      "performance": 83,
+      "fcp": 1063,
+      "lcp": 4453,
+      "tbt": 126,
+      "si": 1505,
+      "tti": 4535,
+      "transferKb": 777,
+      "mainThread": 2514,
+      "cls": 0.0003,
+      "range": {
+        "performance": [
+          83,
+          83
+        ],
+        "lcp": [
+          4444,
+          4472
+        ],
+        "tbt": [
+          125,
+          149
+        ]
+      },
+      "lcpElement": null
+    },
+    "ar-desktop": {
+      "runs": 3,
+      "performance": 99,
+      "fcp": 293,
+      "lcp": 920,
+      "tbt": 1,
+      "si": 461,
+      "tti": 942,
+      "transferKb": 1014,
+      "mainThread": 644,
+      "cls": 0.0001,
+      "range": {
+        "performance": [
+          99,
+          99
+        ],
+        "lcp": [
+          918,
+          927
+        ],
+        "tbt": [
+          0,
+          2
+        ]
+      },
+      "lcpElement": null
+    },
+    "en-mobile": {
+      "runs": 3,
+      "performance": 94,
+      "fcp": 911,
+      "lcp": 2954,
+      "tbt": 123,
+      "si": 1468,
+      "tti": 3420,
+      "transferKb": 582,
+      "mainThread": 2047,
+      "cls": 0,
+      "range": {
+        "performance": [
+          94,
+          94
+        ],
+        "lcp": [
+          2940,
+          2956
+        ],
+        "tbt": [
+          119,
+          123
+        ]
+      },
+      "lcpElement": null
+    },
+    "en-desktop": {
+      "runs": 3,
+      "performance": 100,
+      "fcp": 251,
+      "lcp": 604,
+      "tbt": 4,
+      "si": 461,
+      "tti": 741,
+      "transferKb": 820,
+      "mainThread": 527,
+      "cls": 0,
+      "range": {
+        "performance": [
+          100,
+          100
+        ],
+        "lcp": [
+          602,
+          614
+        ],
+        "tbt": [
+          3,
+          7
+        ]
+      },
+      "lcpElement": null
+    }
+  }
+}
