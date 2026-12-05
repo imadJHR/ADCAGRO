@@ -217,135 +217,94 @@
 
 /* ---------- HERO ---------- */
 
-.adc-corp-hero-top {
-  display: flex;
+.adc-corp-hero {
+  padding-block: clamp(24px, 5vw, 74px) clamp(26px, 4vw, 58px);
+}
+
+.adc-corp-hero-grid {
+  display: grid;
+  gap: clamp(20px, 4vw, 68px);
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  padding-block: 15px 13px;
-
-  border-bottom: 1px solid var(--corp-rule);
-
-  color: var(--adc-olive);
-
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
 }
 
-.adc-corp-hero-top strong {
-  color: var(--adc-dark);
-  font-weight: 600;
-}
+.adc-corp-hero-copy { min-inline-size: 0; }
+.adc-corp-hero-figure { min-inline-size: 0; margin: 0; }
 
 .adc-corp-hero-media {
   position: relative;
-  isolation: isolate;
-
-  height: clamp(460px, 66svh, 720px);
-
   overflow: clip;
-
+  aspect-ratio: 4 / 3;
   background: var(--adc-dark);
 }
 
-.adc-corp-hero-media img {
-  object-fit: cover;
-  object-position: center 58%;
-}
-
-.adc-corp-hero-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(to top, rgb(15 23 12 / 92%) 0%, rgb(15 23 12 / 86%) 44%, rgb(15 23 12 / 40%) 62%, rgb(15 23 12 / 0%) 78%),
-    linear-gradient(to bottom, rgb(15 23 12 / 24%) 0%, rgb(15 23 12 / 0%) 20%);
-
-  pointer-events: none;
-}
-
-.adc-corp-hero-media[data-media="plate"]::after {
-  opacity: 0.62;
-}
-
-.adc-corp-hero-copy {
-  position: absolute;
-  z-index: 1;
-  inset-inline: 0;
-  inset-block-end: 0;
-
-  padding: clamp(22px, 3vw, 44px) var(--page-padding) clamp(30px, 3.6vw, 56px);
-
-  color: var(--adc-ivory);
-}
+.adc-corp-hero-media img { object-fit: cover; object-position: center 53%; }
 
 .adc-corp-hero-kicker {
-  display: block;
-  margin: 0;
-
-  color: var(--adc-lime);
-
-  font-size: 11px;
+  margin: 0 0 clamp(10px, 2vw, 26px);
+  color: var(--adc-olive);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .adc-corp-hero-title {
-  max-width: 19ch;
-  margin: 16px 0 0;
-
-  font-size: clamp(44px, 6.4vw, 108px);
+  margin: 0;
+  font-size: clamp(36px, 7.8vw, 82px);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.08;
   letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
-.adc-corp-hero-line {
-  display: block;
-  overflow: hidden;
-}
-
-.adc-corp-hero-line > span {
-  display: block;
-}
-
-.adc-corp-hero-title > span + span {
-  color: var(--adc-lime);
-}
+.adc-corp-hero-title > span { display: block; }
+.adc-corp-hero-title > span + span { color: var(--adc-olive); }
 
 .adc-corp-hero-standfirst {
-  max-width: 46ch;
-  margin: clamp(18px, 2vw, 26px) 0 0;
-
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.6;
-  color: rgb(244 240 229 / 88%);
+  max-inline-size: 47ch;
+  margin: clamp(14px, 2vw, 25px) 0 0;
+  color: #435035;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.65;
 }
 
 .adc-corp-hero-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-
-  padding-top: 11px;
-
-  border-top: 1px solid var(--corp-rule);
-
-  color: var(--adc-olive);
-
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding-block-start: 8px;
+  color: #53603b;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.adc-corp-hero-caption span:last-child {
-  color: var(--adc-dark);
+@media (min-width: 900px) {
+  .adc-corp-hero[data-layout="feature"] .adc-corp-hero-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .adc-corp-hero-title { font-size: clamp(44px, 5.4vw, 88px); }
+
+  .adc-corp-hero[data-layout="panorama"] .adc-corp-hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: end;
+    column-gap: clamp(24px, 6vw, 90px);
+  }
+
+  .adc-corp-hero[data-layout="panorama"] .adc-corp-hero-kicker { grid-column: 1 / -1; }
+  .adc-corp-hero[data-layout="panorama"] .adc-corp-hero-standfirst { margin-block-end: 5px; }
+  .adc-corp-hero[data-layout="panorama"] .adc-corp-hero-media { aspect-ratio: 2.55; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .adc-corp-figure [data-corp-media] img {
+      animation: adc-editorial-frame linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+@keyframes adc-editorial-frame {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
 }
 
 /* ---------- SECTION HEADS ---------- */
@@ -1096,7 +1055,6 @@
 
 html[lang="ar"] .adc-corp-label,
 html[lang="ar"] .adc-corp-hero-kicker,
-html[lang="ar"] .adc-corp-hero-top,
 html[lang="ar"] .adc-corp-hero-caption,
 html[lang="ar"] .adc-corp-head-meta,
 html[lang="ar"] .adc-corp-figure-caption,
@@ -1108,11 +1066,9 @@ html[lang="ar"] .adc-corp-button-secondary {
   text-transform: none;
 }
 
-/* Noto Sans Arabic needs room for hamza, madda and descenders. The hero lines
-   are clipped by their mask, so its line box must stay larger than the glyph
-   ink (measured ascent + descent ≈ 1.17 em). */
+/* Leave room for Arabic glyphs above and below the baseline. */
 html[lang="ar"] .adc-corp-hero-title {
-  font-size: clamp(34px, 5.2vw, 86px);
+  font-size: clamp(32px, 5vw, 82px);
   line-height: 1.45;
   letter-spacing: 0;
 }
@@ -1191,15 +1147,6 @@ html[lang="ar"] .adc-corp-exp-link:focus-visible .adc-corp-exp-arrow {
 }
 
 @media (max-width: 1023px) {
-  .adc-corp-hero-media {
-    height: clamp(420px, 62svh, 560px);
-  }
-
-  .adc-corp-hero-title {
-    font-size: clamp(38px, 7.4vw, 72px);
-    line-height: 1.16;
-  }
-
   .adc-corp-present-title,
   .adc-corp-present-figure,
   .adc-corp-present-copy,
@@ -1268,24 +1215,6 @@ html[lang="ar"] .adc-corp-exp-link:focus-visible .adc-corp-exp-arrow {
 }
 
 @media (max-width: 600px) {
-  .adc-corp-hero-top {
-    font-size: 9px;
-    letter-spacing: 0.06em;
-  }
-
-  .adc-corp-hero-copy {
-    padding-inline: 16px;
-  }
-
-  .adc-corp-hero-title {
-    font-size: clamp(33px, 9.4vw, 52px);
-    max-width: 100%;
-  }
-
-  .adc-corp-hero-standfirst {
-    font-size: 14px;
-  }
-
   .adc-corp-head {
     grid-template-columns: 1fr;
     row-gap: 12px;
@@ -1324,11 +1253,6 @@ html[lang="ar"] .adc-corp-exp-link:focus-visible .adc-corp-exp-arrow {
   }
 
   .adc-corp-figure-caption,
-  .adc-corp-hero-caption {
-    font-size: 8.5px;
-    letter-spacing: 0.06em;
-  }
-
   .adc-corp-plate-code,
   .adc-corp-plate-format {
     font-size: 9px;

@@ -1,6 +1,15 @@
+@font-face {
+  font-family: "ADC Noto Arabic";
+  src: url("/fonts/noto-sans-arabic-site.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 /* Preserve the physical geometry used by the cinematic mask and GSAP. */
 html[lang="ar"] body {
-  font-family: var(--font-adc-arabic), Tahoma, Arial, sans-serif;
+  font-family: "ADC Noto Arabic", var(--font-geist-sans), Tahoma, Arial, sans-serif;
 }
 html[lang="ar"] :is(h1,h2,h3,h4,p,span,a,label,button,input,textarea,select,figcaption) {
   letter-spacing: normal;

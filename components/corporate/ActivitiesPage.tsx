@@ -6,7 +6,6 @@ import { getActivities, getActivity } from "@/lib/content/activities";
 import { activityPath, corporatePath, type ActivitySlug, type CorporateRoute } from "@/lib/content/corporate-routes";
 import CorporateHeader from "./CorporateHeader";
 import CorporateFooter from "./CorporateFooter";
-import CorporateMotion from "./CorporateMotion";
 import PageHero from "./PageHero";
 import SectionHeader from "./SectionHeader";
 import EditorialFigure from "./EditorialFigure";
@@ -25,12 +24,12 @@ function Partnership({ locale }: { locale: Locale }) {
   const content = aboutContent[locale].partnership;
   return <section className="adc-corp-section adc-act-partnership" aria-labelledby="act-partnership">
     <div className="adc-corp-container adc-act-partnership-inner">
-      <div data-corp-reveal>
+      <div>
         <p className="adc-corp-label">{content.kicker}</p>
         <h2 id="act-partnership" className="adc-corp-title">{content.title}</h2>
         <p>{content.text}</p>
       </div>
-      <div className="adc-act-actions" data-corp-reveal>
+      <div className="adc-act-actions">
         <Link href={anchorHref(locale, "#contact")} className="adc-corp-button">{content.primary.label}<ArrowUpRight size={18} aria-hidden="true" /></Link>
         <Link href={corporatePath(locale, "/about")} className="adc-act-link">{tr(locale, "About ADC")}<ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
@@ -41,11 +40,11 @@ function Partnership({ locale }: { locale: Locale }) {
 function Capabilities({ item, locale }: { item: Activity; locale: Locale }) {
   return <section className="adc-corp-section" aria-labelledby="act-capabilities">
     <div className="adc-corp-container">
-      <div data-corp-reveal><SectionHeader id="act-capabilities" chapter={locale === "ar" ? "02 — مجالات العمل" : "02 — Expertise"} title={locale === "ar" ? "مجالات العمل" : "Fields of expertise"} /></div>
+      <div><SectionHeader id="act-capabilities" chapter={locale === "ar" ? "02 — مجالات العمل" : "02 — Expertise"} title={locale === "ar" ? "مجالات العمل" : "Fields of expertise"} /></div>
       <div className={"adc-act-capabilities adc-act-" + item.slug}>
         <EditorialFigure className="adc-act-detail-image" slot={item.figure} sizes="(max-width: 767px) 100vw, 48vw" />
         <ol className="adc-act-cap-list">
-          {item.capabilities.map((cap) => <li key={cap.title} data-corp-reveal>
+          {item.capabilities.map((cap) => <li key={cap.title}>
 
             <h3>{cap.title}</h3><p>{cap.description}</p>
           </li>)}
@@ -63,7 +62,7 @@ export default function ActivitiesPage({ locale, slug }: { locale: Locale; slug?
     <a className="adc-corp-skip" href="#adc-corp-main">{aboutContent[locale].skip}</a>
     <CorporateHeader locale={locale} route={route} />
     <main id="adc-corp-main">
-      <PageHero content={item?.hero ?? overview.hero} />
+      <PageHero content={item?.hero ?? overview.hero} locale={locale} layout={!item || item.slug === "agricultural-drones" ? "panorama" : "feature"} />
       {item ? <>
         <nav className="adc-corp-container adc-act-breadcrumb" aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"}>
           <Link href={corporatePath(locale, "/activities")}>{overview.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{item.name}</span>
@@ -84,8 +83,8 @@ export default function ActivitiesPage({ locale, slug }: { locale: Locale; slug?
           <SectionHeader id="act-overview" chapter={locale === "ar" ? "02 — مجالات العمل" : "02 — Expertise"} title={locale === "ar" ? "مجالات العمل" : "Fields of expertise"} />
           <div className="adc-act-overview">
             {overview.items.map((entry) => <article className="adc-act-entry" key={entry.slug}>
-              <EditorialFigure slot={entry.hero.figure} sizes="(max-width: 767px) 100vw, 52vw" />
-              <div className="adc-act-entry-copy" data-corp-reveal>
+              <EditorialFigure slot={entry.preview} sizes="(max-width: 767px) 90vw, 52vw" />
+              <div className="adc-act-entry-copy">
 
                 <h3>{entry.name}</h3><p>{entry.lead}</p><ActivityLink locale={locale} item={entry} />
               </div>
@@ -96,6 +95,5 @@ export default function ActivitiesPage({ locale, slug }: { locale: Locale; slug?
       <Partnership locale={locale} />
     </main>
     <CorporateFooter locale={locale} />
-    <CorporateMotion />
   </div>;
 }

@@ -207,12 +207,6 @@ video {
   background: var(--adc-ivory);
 }
 
-/*
-  Important:
-  No transform on the pinned section.
-  ScrollTrigger controls the pinning.
-*/
-
 .adc-hero-content {
   position: relative;
   z-index: 10;
@@ -285,11 +279,6 @@ video {
   overflow: hidden;
   pointer-events: none;
 }
-
-/*
-  The width is controlled exclusively by GSAP.
-  No CSS transitions on width.
-*/
 
 .adc-hero-mask {
   position: relative;
@@ -1049,132 +1038,6 @@ video {
   position: relative;
   width: 100%;
 }
-
-/* Desktop seamless scene transition */
-
-@media (min-width: 1024px) {
-  /*
-    The stage is pinned once. Hero and About are stacked over the
-    first viewport, while Farm stays in normal flow and drives the
-    height of the stage. That way the pin can be released and the
-    Farm editorial content keeps scrolling underneath.
-  */
-
-  .adc-story-stage.is-cinematic {
-    isolation: isolate;
-
-    position: relative;
-
-    width: 100%;
-    min-height: 100svh;
-
-    overflow: clip;
-
-    background: var(--adc-dark);
-  }
-
-  .adc-story-stage.is-cinematic > .adc-hero {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    z-index: 1;
-
-    width: 100%;
-    height: 100svh;
-
-    min-height: 100svh;
-  }
-
-  .adc-story-stage.is-cinematic > .adc-about {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    z-index: 2;
-
-    width: 100%;
-    height: 100svh;
-
-    min-height: 100svh;
-
-    margin: 0;
-  }
-
-  .adc-story-stage.is-cinematic
-    .adc-about-inner {
-    height: 100%;
-  }
-
-  .adc-story-stage.is-cinematic
-    .adc-about-video {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-  }
-
-  .adc-story-stage.is-cinematic > .adc-farm {
-    position: relative;
-
-    z-index: 3;
-
-    width: 100%;
-    min-height: 100svh;
-
-    margin: 0;
-
-    background: var(--adc-ivory);
-  }
-
-  /*
-    The visual leaves the flow and is driven by GSAP: it starts as a
-    fullscreen cinematic layer and docks into the reserved slot of the
-    ivory editorial layout.
-  */
-
-  .adc-story-stage.is-cinematic
-    .adc-farm-visual-space {
-    display: block;
-
-    width: 100%;
-    height: clamp(420px, 65vh, 800px);
-  }
-
-  .adc-story-stage.is-cinematic
-    .adc-farm-visual {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    z-index: 5;
-
-    will-change: top, left, width, height;
-  }
-
-  .adc-story-stage.is-cinematic
-    .adc-farm-video {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-  }
-}
-
-/* Reserved slot for the Farm video window (cinematic mode only) */
-
-.adc-farm-visual-space {
-  display: none;
-}
-
-
-
 
 /* ========================================
    24 — FARM / GROWING WITH PURPOSE

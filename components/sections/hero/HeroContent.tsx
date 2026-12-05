@@ -1,5 +1,7 @@
 import { tr, type Locale } from "@/lib/i18n";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { corporatePath } from "@/lib/content/corporate-routes";
 
 export default function HeroContent({ locale }: { locale: Locale }) {
   return (
@@ -40,13 +42,11 @@ export default function HeroContent({ locale }: { locale: Locale }) {
       {/* Actions */}
       <div className="adc-hero-actions flex flex-wrap items-center">
 
-        <a
-          href="#about"
-          className="adc-discover-link group flex items-center gap-3 text-sm font-semibold"
-        >{tr(locale, "Discover ADC")}<ArrowRight
-            size={19}
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          />
+        <Link href={corporatePath(locale, "/activities")} prefetch={false} className="adc-entry-action">
+          {tr(locale, "Our Activities")}<ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <a href="#about" className="adc-discover-link flex items-center gap-3 text-sm font-semibold">
+          {tr(locale, "Discover ADC")}
         </a>
 
       </div>

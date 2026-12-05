@@ -1,6 +1,7 @@
 import { tr, type Locale } from "@/lib/i18n";
 import AgritechContent from "./AgritechContent";
-import AgritechVideo from "./AgritechVideo";
+import SceneVideo from "@/components/media/SceneVideo";
+import { editorialLabel } from "@/lib/content/editorial-label";
 
 export default function Agritech({ locale }: { locale: Locale }) {
   return (
@@ -13,16 +14,7 @@ export default function Agritech({ locale }: { locale: Locale }) {
         {/* Chapter identification */}
 
         <div className="adc-agritech-top">
-          <span className="adc-agritech-eyebrow">{tr(locale, "05 — Agritech & Filahi")}</span>
-
-          <div
-            className="adc-agritech-chapter"
-            aria-hidden="true"
-          >
-            <span>05</span>
-            <span className="adc-agritech-chapter-line" />
-            <span>09</span>
-          </div>
+          <span className="adc-agritech-eyebrow">{editorialLabel(tr(locale, "05 — Agritech & Filahi"))}</span>
         </div>
 
         {/* Asymmetric editorial composition */}
@@ -42,18 +34,14 @@ export default function Agritech({ locale }: { locale: Locale }) {
 
           </div>
 
-          <AgritechVideo locale={locale}
-            src="/videos/agritech/agritech-scrub.mp4"
-            poster="/images/agritech/first-frame.avif"
-          />
+          <div className="adc-agritech-media">
+            <SceneVideo
+              scene="agritech"
+              src="/videos/agritech/agritech-scrub.mp4"
+              poster="/images/agritech/first-frame.avif"
+            />
+          </div>
 
-        </div>
-
-        {/* Editorial footer */}
-
-        <div className="adc-agritech-footer">
-          <span>{tr(locale, "Nature. Technology. Intelligence.")}</span>
-          <span>{tr(locale, "ADC / Digital Agriculture")}</span>
         </div>
 
       </div>

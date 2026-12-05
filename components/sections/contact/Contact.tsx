@@ -1,8 +1,11 @@
 "use client";
+
+import { editorialLabel } from "@/lib/content/editorial-label";
 import { tr, type Locale } from "@/lib/i18n";
 
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import "./contact.css";
 
@@ -48,48 +51,17 @@ export default function Contact({ locale }: { locale: Locale }) {
     <section id="contact" className="adc-contact" aria-labelledby="adc-contact-title">
       <div className="adc-container adc-contact-inner">
         <div className="adc-contact-meta">
-          <span>{tr(locale, "09 — Contact")}</span>
-          <span className="adc-contact-chapter">09 <i /> 09</span>
+          <span>{editorialLabel(tr(locale, "09 — Contact"))}</span>
+
         </div>
         <div className="adc-contact-grid">
           <div className="adc-contact-intro">
             <span className="adc-contact-kicker">{tr(locale, "The next step starts here")}</span>
             <h2 id="adc-contact-title">{tr(locale, "Let’s grow")}{" "}<span>{tr(locale, "together.")}</span></h2>
             <p>{tr(locale, "Tell us about your project, your ambitions or the opportunities you would like to explore.")}</p>
-            <figure className="adc-contact-landscape" aria-hidden="true">
-              <svg viewBox="0 0 640 350" className="adc-contact-art" fill="none" focusable="false">
-                <defs>
-                  <pattern id="adc-contact-rows-a" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-                    <path d="M2 0V15 M7 0V15" stroke="#f4f0e5" strokeOpacity=".65" strokeWidth="1.6"/>
-                  </pattern>
-                  <pattern id="adc-contact-rows-b" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
-                    <path d="M3 0V16" stroke="#252c1b" strokeOpacity=".55" strokeWidth="2.2"/>
-                  </pattern>
-                  <pattern id="adc-contact-orchard" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-                    <circle cx="10" cy="10" r="3.7" fill="#dce4b8"/>
-                    <circle cx="10" cy="10" r="6.3" stroke="#dce4b8" strokeOpacity=".35" strokeWidth=".7"/>
-                  </pattern>
-                </defs>
-                <path d="M0 0H640V350H0Z" fill="#c9c8a7"/>
-                <path d="M0 0H270L218 133 0 110Z" fill="#636f3d"/>
-                <path d="M0 0H270L218 133 0 110Z" fill="url(#adc-contact-rows-a)"/>
-                <path d="M286 0H640V102L422 161 236 132Z" fill="#a9b47a"/>
-                <path d="M286 0H640V102L422 161 236 132Z" fill="url(#adc-contact-rows-b)"/>
-                <path d="M0 127L218 150 198 350H0Z" fill="#9d875e"/>
-                <path d="M0 127L218 150 198 350H0Z" fill="url(#adc-contact-rows-b)"/>
-                <path d="M235 150L415 178 486 350H215Z" fill="#404f1d"/>
-                <path d="M235 150L415 178 486 350H215Z" fill="url(#adc-contact-orchard)"/>
-                <path d="M437 173L640 118V350H505Z" fill="#7c914c"/>
-                <g stroke="#f4f0e5" strokeOpacity=".62" strokeWidth="1.6">
-                  {Array.from({length: 12}, (_, i) => (
-                    <path key={i} d={`M${445+i*15} ${173-i*4} Q${465+i*15} 267 ${515+i*15} 350`} />
-                  ))}
-                </g>
-                <path d="M-8 117C180 139 325 155 430 166L650 109" stroke="#f4f0e5" strokeWidth="5" strokeOpacity=".85"/>
-                <path d="M278 -8L226 143 205 358M426 166L495 358" stroke="#f4f0e5" strokeWidth="4" strokeOpacity=".85"/>
-              </svg>
-              <figcaption><span>{tr(locale, "ADC / LAND STUDY")}</span><span>{tr(locale, "01 — CULTIVATED LAND")}</span></figcaption>
-            </figure>
+            <div className="adc-contact-landscape" aria-hidden="true">
+              <Image className="adc-contact-art" src="/brand/field-atlas.svg" alt="" width={2000} height={1300} unoptimized />
+            </div>
             {hasRecipient && <a className="adc-contact-email" href={`mailto:${recipient}`}>{recipient} <ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
           <div className="adc-contact-panel">

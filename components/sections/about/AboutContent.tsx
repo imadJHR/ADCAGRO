@@ -2,6 +2,7 @@ import { tr, type Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { activityPath, activitySlugs } from "@/lib/content/corporate-routes";
+import { editorialLabel } from "@/lib/content/editorial-label";
 
 const activities = [
   "Farm Management & Production",
@@ -15,7 +16,7 @@ export default function AboutContent({ locale }: { locale: Locale }) {
     <div className="adc-about-content">
 
       <div className="adc-about-intro">
-        <span className="adc-about-eyebrow">{tr(locale, "02 — Who we are")}</span>
+        <span className="adc-about-eyebrow">{editorialLabel(tr(locale, "02 — Who we are"))}</span>
 
         <h2 className="adc-about-title">{tr(locale, "Agriculture.")}<span>{tr(locale, "Connected.")}</span>
         </h2>

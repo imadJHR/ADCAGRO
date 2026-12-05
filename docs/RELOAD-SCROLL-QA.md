@@ -1,10 +1,5 @@
-# Homepage reload behavior
+# Homepage scroll restoration
 
-On a document reload of /, disable browser restoration temporarily and clear the old fragment (preserving the query and history state). Reset scroll to the top early and once page loading settles, unless the visitor has interacted. Ordinary direct anchor links, navigation, back/forward and other routes are not reset by this script.
+The homepage uses native browser scroll restoration. Reloading preserves the current fragment and lets the browser restore its position. The hero uses CSS sticky positioning on large fine-pointer screens. Its scroll range is present at the first render, before the video scrubbers attach.
 
-Manual checks:
-- Scroll to Farm, Crops and Contact; Ctrl+R and Ctrl+F5 should return to the Hero.
-- Click Contact or About, reload the fragment URL: return to top, fragment removed.
-- Open /#contact in a fresh tab: normal anchor navigation remains.
-- Verify desktop, mobile, reduced motion, back/forward and no changes to video scrub.
-- Run lint, TypeScript and production build. Runtime checks remain pending.
+`scripts/validate-refinement.mjs` verifies Home and About navigation, direct entry and reload at Products, Back navigation, wheel and touch input, keyboard scrolling and live reduced-motion switching.

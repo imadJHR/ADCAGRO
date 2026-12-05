@@ -9,6 +9,7 @@ import Contact from "@/components/sections/contact/Contact";
 import Footer from "@/components/layout/Footer";
 
 import type { Locale } from "@/lib/i18n";
+import "./home.css";
 
 export default function Home({ locale }: { locale: Locale }) {
   return (

@@ -1,6 +1,7 @@
 import { tr, type Locale } from "@/lib/i18n";
 import FarmContent from "./FarmContent";
-import FarmVideo from "./FarmVideo";
+import SceneVideo from "@/components/media/SceneVideo";
+import { editorialLabel } from "@/lib/content/editorial-label";
 
 export default function Farm({ locale }: { locale: Locale }) {
   return (
@@ -13,16 +14,7 @@ export default function Farm({ locale }: { locale: Locale }) {
         {/* Section identification */}
 
         <div className="adc-farm-top">
-          <span className="adc-farm-eyebrow">{tr(locale, "03 — Farm Management & Production")}</span>
-
-          <div
-            className="adc-farm-chapter"
-            aria-hidden="true"
-          >
-            <span>03</span>
-            <span className="adc-farm-chapter-line" />
-            <span>09</span>
-          </div>
+          <span className="adc-farm-eyebrow">{editorialLabel(tr(locale, "03 — Farm Management & Production"))}</span>
         </div>
 
         {/* Editorial heading */}
@@ -36,29 +28,14 @@ export default function Farm({ locale }: { locale: Locale }) {
 
         {/* Cinematic experience */}
 
-        <FarmVideo locale={locale}
+        <SceneVideo scene="farm"
           src="/videos/farm/farm-scrub.mp4"
           poster="/images/farm/first-frame.webp"
-        />
-
-        {/* Reserved slot for the cinematic video window */}
-
-        <div
-          className="adc-farm-visual-space"
-          aria-hidden="true"
         />
 
         {/* Agricultural operations */}
 
         <FarmContent locale={locale} />
-
-        {/* Editorial footer */}
-
-        <div className="adc-farm-footer">
-          <span>{tr(locale, "Rooted in nature.")}</span>
-
-          <span>{tr(locale, "Driven by expertise.")}</span>
-        </div>
 
       </div>
     </section>

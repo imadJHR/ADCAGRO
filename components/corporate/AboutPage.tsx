@@ -5,7 +5,6 @@ import { aboutContent, anchorHref } from "@/lib/content/about";
 import { activityFromAnchor, corporatePath } from "@/lib/content/corporate-routes";
 import CorporateHeader from "./CorporateHeader";
 import CorporateFooter from "./CorporateFooter";
-import CorporateMotion from "./CorporateMotion";
 import PageHero from "./PageHero";
 import SectionHeader from "./SectionHeader";
 import EditorialFigure from "./EditorialFigure";
@@ -29,30 +28,30 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       <CorporateHeader locale={locale} />
 
       <main id="adc-corp-main">
-        <PageHero content={content.hero} />
+        <PageHero content={content.hero} locale={locale} />
 
         {/* 02 — Presentation */}
         <section id="presentation" className="adc-corp-section" aria-labelledby="adc-corp-presentation-title">
           <div className="adc-corp-container adc-corp-present">
-            <div className="adc-corp-present-head" data-corp-reveal>
+            <div className="adc-corp-present-head">
               <p className="adc-corp-label">{editorialLabel(content.presentation.chapter)}</p>
               <p className="adc-corp-kicker">{content.presentation.kicker}</p>
             </div>
 
-            <h2 id="adc-corp-presentation-title" className="adc-corp-title adc-corp-present-title" data-corp-reveal>
+            <h2 id="adc-corp-presentation-title" className="adc-corp-title adc-corp-present-title">
               {content.presentation.titleLines.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </h2>
 
-            <div className="adc-corp-present-copy" data-corp-reveal>
+            <div className="adc-corp-present-copy">
               {content.presentation.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
 
             <div className="adc-corp-present-aside">
-              <ul className="adc-corp-triad" data-corp-reveal>
+              <ul className="adc-corp-triad">
                 {content.presentation.triad.map((item) => (
                   <li key={item.index}>
 
@@ -61,7 +60,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                 ))}
               </ul>
 
-              <nav className="adc-corp-contents" aria-labelledby="adc-corp-contents-label" data-corp-reveal>
+              <nav className="adc-corp-contents" aria-labelledby="adc-corp-contents-label">
                 <p id="adc-corp-contents-label" className="adc-corp-label">
                   {content.contents.label}
                 </p>
@@ -89,7 +88,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         {/* 03 — Mission & vision */}
         <section id="mission" className="adc-corp-section adc-corp-mission" aria-labelledby="adc-corp-mission-title">
           <div className="adc-corp-container">
-            <div data-corp-reveal>
+            <div>
               <SectionHeader
                 id="adc-corp-mission-title"
                 chapter={content.mission.chapter}
@@ -99,18 +98,18 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </div>
 
             <div className="adc-corp-mission-grid">
-              <div className="adc-corp-mission-block" data-corp-reveal>
+              <div className="adc-corp-mission-block">
                 <p className="adc-corp-label">{content.mission.missionLabel}</p>
                 <p className="adc-corp-mission-statement">{content.mission.mission}</p>
               </div>
 
-              <div className="adc-corp-mission-block" data-corp-reveal>
+              <div className="adc-corp-mission-block">
                 <p className="adc-corp-label">{content.mission.visionLabel}</p>
                 <p className="adc-corp-vision-statement">{content.mission.vision}</p>
               </div>
             </div>
 
-            <p className="adc-corp-quote" data-corp-reveal>
+            <p className="adc-corp-quote">
               {content.mission.quote}
             </p>
           </div>
@@ -119,7 +118,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         {/* 04 — Expertise */}
         <section id="expertise" className="adc-corp-section" aria-labelledby="adc-corp-expertise-title">
           <div className="adc-corp-container">
-            <div data-corp-reveal>
+            <div>
               <SectionHeader
                 id="adc-corp-expertise-title"
                 chapter={content.expertise.chapter}
@@ -138,7 +137,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
               <ol className="adc-corp-exp-list">
                 {content.expertise.items.map((item) => (
-                  <li key={item.title} className="adc-corp-exp-item" data-corp-reveal>
+                  <li key={item.title} className="adc-corp-exp-item">
                     <a className="adc-corp-exp-link" href={activityFromAnchor(locale, item.href)}>
 
 
@@ -165,7 +164,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         {/* 05 — Technology & innovation */}
         <section id="technology" className="adc-corp-section" aria-labelledby="adc-corp-technology-title">
           <div className="adc-corp-container">
-            <div data-corp-reveal>
+            <div>
               <SectionHeader
                 id="adc-corp-technology-title"
                 chapter={content.technology.chapter}
@@ -175,13 +174,13 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </div>
 
             <div className="adc-corp-tech">
-              <p className="adc-corp-tech-lead" data-corp-reveal>
+              <p className="adc-corp-tech-lead">
                 {content.technology.lead}
               </p>
 
               <div className="adc-corp-tech-groups">
                 {content.technology.groups.map((group) => (
-                  <section key={group.index} aria-label={group.label} className="adc-corp-tech-group" data-corp-reveal>
+                  <section key={group.index} aria-label={group.label} className="adc-corp-tech-group">
                     <header>
                       <h3>{group.label}</h3>
 
@@ -214,7 +213,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         {/* 06 — Values & commitments */}
         <section id="values" className="adc-corp-section adc-corp-values" aria-labelledby="adc-corp-values-title">
           <div className="adc-corp-container">
-            <div data-corp-reveal>
+            <div>
               <SectionHeader
                 id="adc-corp-values-title"
                 chapter={content.values.chapter}
@@ -225,7 +224,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
             <div className="adc-corp-values-grid">
               {content.values.items.map((value) => (
-                <article key={value.title} className="adc-corp-value" data-corp-reveal>
+                <article key={value.title} className="adc-corp-value">
 
                   <h3>{value.title}</h3>
                   <p>{value.description}</p>
@@ -238,7 +237,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         {/* 07 — International ambition */}
         <section id="international" className="adc-corp-section" aria-labelledby="adc-corp-international-title">
           <div className="adc-corp-container">
-            <div data-corp-reveal>
+            <div>
               <SectionHeader
                 id="adc-corp-international-title"
                 chapter={content.international.chapter}
@@ -257,7 +256,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
               <ol className="adc-corp-steps">
                 {content.international.steps.map((step) => (
-                  <li key={step.title} className="adc-corp-step" data-corp-reveal>
+                  <li key={step.title} className="adc-corp-step">
 
                     <h3>{step.title}</h3>
                     <p>{step.description}</p>
@@ -271,20 +270,20 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         {/* 08 — Partnership */}
         <section id="partnership" className="adc-corp-partner" aria-labelledby="adc-corp-partnership-title">
           <div className="adc-corp-partner-panel">
-            <div data-corp-reveal>
+            <div>
               <p className="adc-corp-label">{editorialLabel(content.partnership.chapter)}</p>
               <p className="adc-corp-kicker">{content.partnership.kicker}</p>
             </div>
 
-            <h2 id="adc-corp-partnership-title" className="adc-corp-partner-title" data-corp-reveal>
+            <h2 id="adc-corp-partnership-title" className="adc-corp-partner-title">
               {content.partnership.title}
             </h2>
 
-            <p className="adc-corp-partner-text" data-corp-reveal>
+            <p className="adc-corp-partner-text">
               {content.partnership.text}
             </p>
 
-            <div className="adc-corp-actions" data-corp-reveal>
+            <div className="adc-corp-actions">
               <a className="adc-corp-button" href={contactHref}>
                 {content.partnership.primary.label}
                 <ArrowUpRight size={16} aria-hidden="true" />
@@ -303,7 +302,6 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       </main>
 
       <CorporateFooter locale={locale} />
-      <CorporateMotion />
     </div>
   );
 }

@@ -1,11 +1,9 @@
-"use client";
+import { editorialLabel } from "@/lib/content/editorial-label";
 import { tr, type Locale } from "@/lib/i18n";
 
 
-import { useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { gsap, useGSAP } from "@/lib/gsap";
 import "./vision.css";
 
 const principles = [
@@ -32,35 +30,12 @@ function GrowthArtwork() {
 }
 
 export default function Vision({ locale }: { locale: Locale }) {
-  const ref = useRef<HTMLElement>(null);
-  useGSAP(() => {
-    const section = ref.current;
-    if (!section) return;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const artwork = section.querySelector(".adc-vision-art");
-      const leaves = section.querySelectorAll(".adc-vision-leaf");
-      if (artwork && leaves.length) {
-        gsap.fromTo(leaves, { strokeDasharray: "1 1", strokeDashoffset: 1 }, {
-          strokeDashoffset: 0, stagger: .055, ease: "none",
-          scrollTrigger: { trigger: artwork, start: "top 95%", end: "bottom 45%", scrub: true },
-        });
-      }
-      section.querySelectorAll<HTMLElement>(".adc-vision-principle").forEach((row) => {
-        gsap.fromTo(row, { y: 12 }, { y: 0, duration: .6, ease: "power2.out",
-          scrollTrigger: { trigger: row, start: "top 92%", once: true },
-        });
-      });
-    });
-    return () => media.revert();
-  }, { scope: ref });
-
   return (
-    <section ref={ref} id="vision" className="adc-vision" aria-labelledby="adc-vision-title">
+    <section id="vision" className="adc-vision" aria-labelledby="adc-vision-title">
       <div className="adc-container adc-vision-inner">
         <div className="adc-vision-meta">
-          <span>{tr(locale, "08 — Our Vision")}</span>
-          <span className="adc-vision-chapter">08 <i /> 09</span>
+          <span>{editorialLabel(tr(locale, "08 — Our Vision"))}</span>
+
         </div>
         <div className="adc-vision-heading">
           <div>
@@ -69,13 +44,11 @@ export default function Vision({ locale }: { locale: Locale }) {
           </div>
           <div className="adc-vision-emblem">
             <GrowthArtwork />
-            <span>{tr(locale, "ADC / GROWTH IN BALANCE")}</span>
           </div>
         </div>
         <figure className="adc-vision-figure">
           <div className="adc-vision-photo">
             <Image src="/images/vision/land.jpg" alt={tr(locale, "Illustrative cultivated agricultural landscape")} fill loading="lazy" sizes="(max-width: 767px) 90vw, 90vw" />
-            <div className="adc-vision-photo-caption"><span>{tr(locale, "THE LAND")}</span><span>{tr(locale, "THE NEXT GENERATION")}</span></div>
           </div>
           <figcaption>{tr(locale, "Looking ahead, grounded in agriculture.")}</figcaption>
         </figure>
@@ -93,7 +66,6 @@ export default function Vision({ locale }: { locale: Locale }) {
             ))}
           </ol>
         </div>
-        <div className="adc-vision-meta adc-vision-footer"><span>{tr(locale, "Rooted in nature.")}</span><span>{tr(locale, "Focused on tomorrow.")}</span></div>
       </div>
     </section>
   );

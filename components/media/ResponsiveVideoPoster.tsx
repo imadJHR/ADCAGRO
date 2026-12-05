@@ -34,6 +34,7 @@ export default function ResponsiveVideoPoster({
       aria-hidden="true"
       draggable={false}
       decoding="async"
+      loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "low"}
     />
   );

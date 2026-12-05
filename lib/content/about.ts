@@ -10,13 +10,6 @@ import type { Locale } from "@/lib/i18n";
  * commitment is invented here.
  */
 
-export interface CorporateTemporaryMedia {
-  /** Legacy photograph kept temporarily until the commissioned asset lands. */
-  src: string;
-  alt: string;
-  caption?: [string, string];
-}
-
 export interface CorporateMediaSlot {
   /** Slot code from the photography brief, e.g. "A-01". */
   id: string;
@@ -29,8 +22,7 @@ export interface CorporateMediaSlot {
   format: string;
   tone: "dark" | "olive" | "sand" | "ivory";
   caption: [string, string];
-  /** Temporary legacy photograph, replaced automatically by `src` later. */
-  temp?: CorporateTemporaryMedia;
+  generated?: boolean;
   decorative?: boolean;
 }
 
@@ -141,12 +133,8 @@ const ar: AboutContent = {
     figure: {
       id: "A-01",
       src: "/images/corporate/about-hero-landscape.webp",
+      generated: true,
       alt: "صفوف زراعية عند أول الضوء",
-      temp: {
-        src: "/images/vision/land.jpg",
-        alt: "مشهد توضيحي لأراضٍ زراعية",
-        caption: ["ADC / المشهد الزراعي", "01 — الأراضي المزروعة"],
-      },
       ratio: "21 / 9",
       format: "21:9",
       tone: "dark",
@@ -181,12 +169,8 @@ const ar: AboutContent = {
     figure: {
       id: "B-01",
       src: "/images/corporate/about-field-detail.webp",
+      generated: true,
       alt: "تفصيل في التربة ونمو النبات",
-      temp: {
-        src: "/images/crops/olives.webp",
-        alt: "أشجار الزيتون في أحد البساتين",
-        caption: ["ADC / بساتين الزيتون", "02 — فئات المحاصيل"],
-      },
       ratio: "5 / 4",
       format: "5:4",
       tone: "sand",
@@ -241,12 +225,8 @@ const ar: AboutContent = {
     figure: {
       id: "B-02",
       src: "/images/corporate/about-operations.webp",
+      generated: true,
       alt: "عمليات تجهيز الأرض والري",
-      temp: {
-        src: "/images/crops/dates.webp",
-        alt: "أشجار نخيل التمر في مزرعة",
-        caption: ["ADC / نخيل التمر", "04 — فئات المحاصيل"],
-      },
       ratio: "4 / 5",
       format: "4:5",
       tone: "olive",
@@ -306,15 +286,11 @@ const ar: AboutContent = {
     figure: {
       id: "C-01",
       src: "/images/corporate/about-field-band.webp",
+      generated: true,
       alt: "",
       ratio: "3 / 1",
       format: "3:1",
       tone: "dark",
-      temp: {
-        src: "/images/agritech/first-frame.avif",
-        alt: "",
-        caption: ["ADC / الزراعة الرقمية", "05.01 — الزراعة الرقمية"],
-      },
       caption: ["ADC / المراقبة الميدانية", "05 — الزراعة الرقمية"],
       decorative: true,
     },
@@ -373,11 +349,8 @@ const ar: AboutContent = {
     figure: {
       id: "D-01",
       src: "/images/corporate/about-conditioning.webp",
-      alt: "خط لتجهيز المنتجات الزراعية في ضوء طبيعي",
-      temp: {
-        src: "/images/export/packing.jpg",
-        alt: "صورة توضيحية لمنشأة تعبئة المنتجات الزراعية",
-      },
+      generated: true,
+      alt: "عامل يفرز التمور في صناديق المحصول",
       ratio: "16 / 9",
       format: "16:9",
       tone: "olive",
@@ -394,12 +367,8 @@ const ar: AboutContent = {
     figure: {
       id: "E-01",
       src: "/images/corporate/about-harvest.webp",
+      generated: true,
       alt: "أيدٍ تحمل محصولًا عند الحصاد",
-      temp: {
-        src: "/images/crops/wheat.jpg",
-        alt: "سنابل قمح ذهبية في حقل مزروع",
-        caption: ["ADC / القمح", "08 — فئات المحاصيل"],
-      },
       ratio: "3 / 4",
       format: "3:4",
       tone: "sand",
@@ -425,12 +394,8 @@ const en: AboutContent = {
     figure: {
       id: "A-01",
       src: "/images/corporate/about-hero-landscape.webp",
+      generated: true,
       alt: "Cultivated rows at first light",
-      temp: {
-        src: "/images/vision/land.jpg",
-        alt: "Illustrative cultivated agricultural landscape",
-        caption: ["ADC / LAND STUDY", "01 — CULTIVATED LAND"],
-      },
       ratio: "21 / 9",
       format: "21:9",
       tone: "dark",
@@ -465,12 +430,8 @@ const en: AboutContent = {
     figure: {
       id: "B-01",
       src: "/images/corporate/about-field-detail.webp",
+      generated: true,
       alt: "Close detail of soil and plant growth",
-      temp: {
-        src: "/images/crops/olives.webp",
-        alt: "Olive trees in an orchard",
-        caption: ["ADC / OLIVE GROVES", "02 — CROP FAMILIES"],
-      },
       ratio: "5 / 4",
       format: "5:4",
       tone: "sand",
@@ -525,12 +486,8 @@ const en: AboutContent = {
     figure: {
       id: "B-02",
       src: "/images/corporate/about-operations.webp",
+      generated: true,
       alt: "Irrigation and land preparation in progress",
-      temp: {
-        src: "/images/crops/dates.webp",
-        alt: "Date palms in a cultivated plantation",
-        caption: ["ADC / DATE PALMS", "04 — CROP FAMILIES"],
-      },
       ratio: "4 / 5",
       format: "4:5",
       tone: "olive",
@@ -590,15 +547,11 @@ const en: AboutContent = {
     figure: {
       id: "C-01",
       src: "/images/corporate/about-field-band.webp",
+      generated: true,
       alt: "",
       ratio: "3 / 1",
       format: "3:1",
       tone: "dark",
-      temp: {
-        src: "/images/agritech/first-frame.avif",
-        alt: "",
-        caption: ["ADC / DIGITAL AGRICULTURE", "05.01 — DIGITAL AGRICULTURE"],
-      },
       caption: ["ADC / FIELD MONITORING", "05 — DIGITAL AGRICULTURE"],
       decorative: true,
     },
@@ -657,11 +610,8 @@ const en: AboutContent = {
     figure: {
       id: "D-01",
       src: "/images/corporate/about-conditioning.webp",
-      alt: "Agricultural produce conditioning line in natural light",
-      temp: {
-        src: "/images/export/packing.jpg",
-        alt: "Illustrative agricultural produce packing facility",
-      },
+      generated: true,
+      alt: "Worker sorting dates into produce crates",
       ratio: "16 / 9",
       format: "16:9",
       tone: "olive",
@@ -678,12 +628,8 @@ const en: AboutContent = {
     figure: {
       id: "E-01",
       src: "/images/corporate/about-harvest.webp",
+      generated: true,
       alt: "Hands holding produce at harvest",
-      temp: {
-        src: "/images/crops/wheat.jpg",
-        alt: "Golden wheat heads and curved rows of a wheat field",
-        caption: ["ADC / WHEAT", "08 — CROP FAMILIES"],
-      },
       ratio: "3 / 4",
       format: "3:4",
       tone: "sand",

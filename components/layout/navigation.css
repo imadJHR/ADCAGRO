@@ -20,7 +20,8 @@
 .adc-nav-mobile-parent > a { display: flex; align-items: center; min-height: 48px; padding-block: 18px; font-size: clamp(23px, 5vw, 32px); font-weight: 500; line-height: 1.45; }
 .adc-nav-mobile-parent .adc-nav-chevron { min-width: 44px; }
 .adc-nav-mobile-children { padding-inline-start: 18px; border-inline-start: 1px solid rgb(37 44 27 / 20%); margin-block: 8px; }
-.adc-site-navigation .adc-header-mobile-menu { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; overscroll-behavior: contain; }
+.adc-site-navigation .adc-header-mobile-menu { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; overscroll-behavior: contain; padding-block-end: max(20px, env(safe-area-inset-bottom)); }
+.adc-site-navigation :is(.adc-header-toggle, .adc-nav-chevron) { touch-action: manipulation; }
 html[dir="rtl"] .adc-nav-dropdown a svg, html[dir="rtl"] .adc-nav-mobile-children a svg { transform: scaleX(-1); }
 html[dir="rtl"] .adc-nav-mobile-parent > a { letter-spacing: normal; }
 #products, #contact, #vision, .adc-corp-page main section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }

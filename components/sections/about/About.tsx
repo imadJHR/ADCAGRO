@@ -18,17 +18,6 @@ export default function About({ locale }: { locale: Locale }) {
         <AboutContent locale={locale} />
       </div>
 
-      {/* Chapter indicator */}
-
-      <div
-        className="adc-about-chapter"
-        aria-hidden="true"
-      >
-        <span>02</span>
-        <span className="adc-about-chapter-line" />
-        <span>09</span>
-      </div>
-
     </section>
   );
 }

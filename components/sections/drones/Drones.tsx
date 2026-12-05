@@ -1,6 +1,7 @@
 import { tr, type Locale } from "@/lib/i18n";
 import DronesContent from "./DronesContent";
-import DronesVideo from "./DronesVideo";
+import SceneVideo from "@/components/media/SceneVideo";
+import { editorialLabel } from "@/lib/content/editorial-label";
 
 export default function Drones({ locale }: { locale: Locale }) {
   return (
@@ -13,16 +14,7 @@ export default function Drones({ locale }: { locale: Locale }) {
         {/* Section identification */}
 
         <div className="adc-drones-top">
-          <span className="adc-drones-eyebrow">{tr(locale, "04 — Agricultural Drones")}</span>
-
-          <div
-            className="adc-drones-chapter"
-            aria-hidden="true"
-          >
-            <span>04</span>
-            <span className="adc-drones-chapter-line" />
-            <span>09</span>
-          </div>
+          <span className="adc-drones-eyebrow">{editorialLabel(tr(locale, "04 — Agricultural Drones"))}</span>
         </div>
 
         {/* Editorial heading */}
@@ -36,7 +28,7 @@ export default function Drones({ locale }: { locale: Locale }) {
 
         {/* Cinematic experience */}
 
-        <DronesVideo locale={locale}
+        <SceneVideo scene="drones"
           src="/videos/drones/drone-scrub.mp4"
           poster="/images/drones/first-frame.webp"
         />
@@ -44,14 +36,6 @@ export default function Drones({ locale }: { locale: Locale }) {
         {/* Technical capabilities */}
 
         <DronesContent locale={locale} />
-
-        {/* Section footer */}
-
-        <div className="adc-drones-footer">
-          <span>{tr(locale, "Technology in service of agriculture.")}</span>
-
-          <span>{tr(locale, "ADC / Aerial Systems")}</span>
-        </div>
 
       </div>
     </section>

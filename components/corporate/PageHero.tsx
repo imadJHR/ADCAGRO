@@ -5,53 +5,31 @@ import { resolveCorporateMedia } from "./media";
 
 interface PageHeroProps {
   content: AboutContent["hero"];
+  locale: "ar" | "en";
+  layout?: "feature" | "panorama";
 }
 
-/*
- * Immersive photographic hero: editorial masthead, full-bleed image slot and a
- * single display headline over a controlled scrim. The slot renders the
- * commissioned photograph, or its plate until the asset is delivered.
- */
-export default function PageHero({ content }: PageHeroProps) {
+export default function PageHero({ content, locale, layout = "feature" }: PageHeroProps) {
   const media = resolveCorporateMedia(content.figure);
 
   return (
-    <section className="adc-corp-hero" aria-labelledby="adc-corp-hero-title">
-      <div className="adc-corp-container">
-        <div className="adc-corp-hero-top">
-          <span>{editorialLabel(content.chapter)}</span>
-          <strong>{content.meta[0]}</strong>
-          <span>{content.meta[1]}</span>
-        </div>
-      </div>
-
-      <div
-        className="adc-corp-hero-media"
-        data-corp-media
-        data-media={media ? "image" : "plate"}
-      >
-        <MediaSurface slot={content.figure} sizes="100vw" preload />
-
+    <section className="adc-corp-hero adc-corp-container" data-layout={layout} aria-labelledby="adc-corp-hero-title">
+      <div className="adc-corp-hero-grid">
         <div className="adc-corp-hero-copy">
-          <p className="adc-corp-hero-kicker">{content.kicker}</p>
-
+          <p className="adc-corp-hero-kicker">{editorialLabel(content.chapter)}</p>
           <h1 id="adc-corp-hero-title" className="adc-corp-hero-title">
-            {content.titleLines.map((line) => (
-              <span key={line} className="adc-corp-hero-line">
-                <span>{line}</span>
-              </span>
-            ))}
+            {content.titleLines.map((line) => <span key={line}>{line}</span>)}
           </h1>
-
           <p className="adc-corp-hero-standfirst">{content.standfirst}</p>
         </div>
-      </div>
-
-      <div className="adc-corp-container">
-        <div className="adc-corp-hero-caption">
-          <span>{editorialLabel(media?.caption[0] ?? content.figure.caption[0])}</span>
-          <span>{editorialLabel(media?.caption[1] ?? content.figure.caption[1])}</span>
-        </div>
+        <figure className="adc-corp-hero-figure">
+          <div className="adc-corp-hero-media" data-media={media ? "image" : "plate"}>
+            <MediaSurface slot={content.figure} sizes={layout === "panorama" ? "(max-width: 1760px) 90vw, 1600px" : "(max-width: 899px) 90vw, (max-width: 1760px) 52vw, 920px"} preload />
+          </div>
+          {media && content.figure.generated && <figcaption className="adc-corp-hero-caption">
+            {locale === "ar" ? "صور توضيحية مولّدة بالذكاء الاصطناعي" : "AI-generated illustrative imagery"}
+          </figcaption>}
+        </figure>
       </div>
     </section>
   );

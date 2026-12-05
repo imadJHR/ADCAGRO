@@ -1,0 +1,98 @@
+.adc-story-stage .adc-hero {
+  min-block-size: auto;
+}
+
+.adc-story-stage .adc-hero-content {
+  padding-block: calc(var(--header-height) + clamp(18px, 5vw, 48px)) 24px;
+  min-block-size: auto;
+}
+
+.adc-hero-intro .adc-hero-actions {
+  gap: 9px clamp(16px, 4vw, 28px);
+  margin-block-start: clamp(16px, 3vw, 28px);
+}
+
+.adc-entry-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 46px;
+  padding: 9px 15px;
+  background: var(--adc-dark);
+  color: var(--adc-ivory);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  touch-action: manipulation;
+}
+
+html[dir="rtl"] .adc-entry-action svg {
+  scale: -1 1;
+}
+
+.adc-story-stage .adc-hero-visual {
+  block-size: clamp(210px, 70vw, 470px);
+}
+
+.adc-story-stage .adc-hero-mask {
+  clip-path: ellipse(96% 91% at 70% 91%);
+}
+
+.adc-scroll-media {
+  isolation: isolate;
+}
+
+.adc-scroll-media > video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.adc-agritech-grid .adc-agritech-capability {
+  display: block;
+}
+
+main :is(#about, #activities, #farm-management, #agricultural-drones, #agritech, #export) {
+  scroll-margin-block-start: calc(var(--header-height) + 12px);
+}
+
+.adc-export .adc-export-step {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) and (min-height: 650px) {
+  .adc-story-stage .adc-hero-content {
+    min-block-size: 100svh;
+    padding-block: calc(var(--header-height) + 24px) 36px;
+  }
+
+  .adc-story-stage .adc-hero-visual {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .adc-story-stage .adc-hero-mask {
+    clip-path: url(#adc-hero-mask);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .adc-hero-runway {
+    min-block-size: 174svh;
+  }
+
+  .adc-hero-runway > .adc-hero {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .adc-entry-action:hover { background: #3c4827; }
+}
+
+@media (max-height: 599px) and (orientation: landscape) {
+  .adc-story-stage .adc-hero-visual { block-size: clamp(180px, 58svh, 320px); }
+}

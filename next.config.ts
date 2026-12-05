@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/",
-        headers: [{ key: "Link", value: heroPosterPreload }],
+        headers: [{ key: "Link", value: `${heroPosterPreload}, </fonts/noto-sans-arabic-site.woff2>; rel=preload; as=font; type=font/woff2; crossorigin` }],
       },
       {
         source: "/en",
