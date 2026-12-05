@@ -12,7 +12,7 @@ import path from "node:path";
  */
 
 const base = process.env.ADC_TEST_URL || "http://localhost:3000";
-const out = path.resolve("docs/perf-evidence/poster-lifecycle");
+const out = path.resolve(process.env.ADC_QA_OUT || "docs/perf-evidence/poster-lifecycle");
 await fs.mkdir(out, { recursive: true });
 
 const SCENES = {
@@ -125,33 +125,23 @@ async function desktopScenario() {
     await page.goto(base + "/", { waitUntil: "load", timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
 
-    await waitScene(page, "hero", (s) => s.hasSrc && s.readyState >= 2);
     await page.waitForTimeout(400);
     record.observations.push({ phase: "at-rest", hero: await readScene(page, "hero") });
-    // Documented P4 contract: the poster is only retired after a completed
-    // seek, so at rest (frame 0, no seek) it keeps covering the stage.
     assert(
-      isVisible(record.observations.at(-1).hero),
-      "hero poster covers the stage at rest before any seek",
+      isVisible(record.observations.at(-1).hero) && !record.observations.at(-1).hero.hasSrc,
+      "hero poster covers the stage at rest before the source is attached",
       record
     );
-
-    const luma = await meanLuma(page, SCENES.hero.video);
-    record.observations.push({ phase: "at-rest", heroMeanLuma: luma });
-    assert(luma !== null && luma > 12, "hero has a painted frame behind the poster", record);
     await page.screenshot({ path: path.join(out, "desktop-1366-at-rest.png") });
 
-    // The desktop stage is pinned for nine viewports; the About video only
-    // warms once the cinematic progress passes 0.16, so scroll well inside it.
-    await page.evaluate(() =>
-      window.scrollTo({
-        top: (document.documentElement.scrollHeight - window.innerHeight) * 0.25,
-        behavior: "instant",
-      })
-    );
-    await page.waitForTimeout(1200);
+    await page.evaluate(() => window.scrollTo(0, Math.round(innerHeight * 0.45)));
     await waitScene(page, "hero", (s) => s.hiddenAttr === "true", 15000);
     assert(true, "hero poster steps aside once scrolling drives the first seek", record);
+    const luma = await meanLuma(page, SCENES.hero.video);
+    record.observations.push({ phase: "scrolled", heroMeanLuma: luma });
+    assert(luma !== null && luma > 12, "hero has a visible decoded frame", record);
+
+    await page.locator("#about").evaluate((section) => section.scrollIntoView());
     await waitScene(page, "about", (s) => s.hasSrc && s.readyState >= 2);
     record.observations.push({ phase: "scrolled", hero: await readScene(page, "hero"), about: await readScene(page, "about") });
     await waitScene(page, "about", (s) => s.hiddenAttr === "true", 15000);
@@ -205,7 +195,8 @@ async function breakpointScenario() {
   try {
     await page.goto(base + "/", { waitUntil: "load", timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
-    await waitScene(page, "hero", (s) => s.hasSrc && s.readyState >= 2).catch(() => {});
+    await page.mouse.wheel(0, 280);
+    await waitScene(page, "hero", (s) => s.hasSrc && s.readyState >= 2);
     await page.waitForTimeout(500);
 
     await page.evaluate(() => {
@@ -219,7 +210,7 @@ async function breakpointScenario() {
           const video = document.querySelector(videoSel);
           const poster = document.querySelector(posterSel);
           if (!video || !poster) continue;
-          const hidden = poster.getAttribute("data-hidden") === "true";
+          const hidden = Number.parseFloat(getComputedStyle(poster).opacity) < 0.99;
           const canPaint =
             Boolean(video.currentSrc && video.getAttribute("src")) &&
             !video.error &&
@@ -255,7 +246,7 @@ async function breakpointScenario() {
     record.violations = violations;
     assert(
       violations.length === 0,
-      "poster never covered a video that could paint (no black frame window)",
+      "poster remains visible whenever the video cannot paint across breakpoints",
       record
     );
     assert(errors.length === 0, `no page errors across breakpoints (${errors.join("; ")})`, record);
@@ -291,7 +282,7 @@ async function mobileScenario() {
 
     // The hero is scrubbed on mobile: the video only attaches and seeks once
     // the visitor actually scrolls.
-    await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+    await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
     await waitScene(page, "hero", (s) => s.hasSrc && s.readyState >= 2);
     await waitScene(page, "hero", (s) => s.hiddenAttr === "true");
     record.observations.push({ phase: "scrolled-hero", hero: await readScene(page, "hero") });
@@ -345,10 +336,9 @@ async function reducedMotionScenario() {
     assert(!hero.hasSrc, "reduced motion never attaches a video source", record);
     assert(videoRequests.length === 0, "reduced motion requests no video file", record);
 
-    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
-    await page.waitForTimeout(800);
-    const about = await readScene(page, "about");
-    record.observations.push({ phase: "bottom", about, videoRequests: [...videoRequests] });
+    await page.locator("#about").evaluate((section) => section.scrollIntoView());
+    const about = await waitScene(page, "about", isVisible);
+    record.observations.push({ phase: "about", about, videoRequests: [...videoRequests] });
     assert(isVisible(about), "reduced motion keeps the about poster visible", record);
     assert(videoRequests.length === 0, "no video requested after scrolling in reduced motion", record);
   } finally {
