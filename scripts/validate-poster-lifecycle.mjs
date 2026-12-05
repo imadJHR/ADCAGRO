@@ -149,6 +149,8 @@ async function desktopScenario() {
     record.observations.push({ phase: "scrolled", about: await readScene(page, "about") });
 
     // Synthetic media failure: the poster must come back immediately.
+    await page.evaluate(() => window.scrollTo(0, Math.round(innerHeight * 0.45)));
+    await waitScene(page, "hero", (s) => s.currentTime > 0 && s.currentTime < 3);
     await page.evaluate((sel) => {
       document.querySelector(sel).dispatchEvent(new Event("error"));
     }, SCENES.hero.video);
@@ -159,7 +161,8 @@ async function desktopScenario() {
 
     // A later successful frame must hide it again.
     await page.evaluate((sel) => {
-      document.querySelector(sel).dispatchEvent(new Event("seeked"));
+      const video = document.querySelector(sel);
+      video.currentTime = Math.min(video.duration - 0.1, video.currentTime + 0.12);
     }, SCENES.hero.video);
     await waitScene(page, "hero", (s) => s.hiddenAttr === "true");
     assert(true, "hero poster hides again after a valid seeked frame", record);

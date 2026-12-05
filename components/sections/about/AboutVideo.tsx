@@ -27,19 +27,21 @@ export default function AboutVideo({ src }: AboutVideoProps) {
 
   return (
     <div ref={visualRef} className="adc-about-visual" aria-hidden="true">
-      <video
-        ref={videoRef}
-        className="adc-about-video"
-        data-src={src}
-        muted
-        playsInline
-        preload="none"
-        autoPlay={false}
-        controls={false}
-        disablePictureInPicture
-      />
-      {near && frame}
-      <noscript>{frame}</noscript>
+      <div className="adc-about-frame">
+        <video
+          ref={videoRef}
+          className="adc-about-video"
+          data-src={src}
+          muted
+          playsInline
+          preload="none"
+          autoPlay={false}
+          controls={false}
+          disablePictureInPicture
+        />
+        {near && frame}
+        <noscript>{frame}</noscript>
+      </div>
       <div className="adc-about-overlay" />
     </div>
   );

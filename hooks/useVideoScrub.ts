@@ -35,7 +35,6 @@ export function createVideoScrubber(
 ) {
   let desiredProgress = 0;
   let rafId = 0;
-  let retryId = 0;
   let cancelled = false;
   let attachedSource = false;
   let observer: IntersectionObserver | undefined;
@@ -71,31 +70,7 @@ export function createVideoScrubber(
       video.duration - FRAME_DURATION
     );
 
-    return desiredProgress * maxTime;
-  };
-
-  const clearRetry = () => {
-    if (!retryId) return;
-
-    window.clearTimeout(retryId);
-
-    retryId = 0;
-  };
-
-  const scheduleRetry = () => {
-    if (cancelled || retryId) return;
-
-    /*
-      Safety net: some browsers abort a seek without firing "seeked"
-      when the scroll changes while the seek is in flight. Retry
-      shortly after so the video always lands on the latest frame.
-    */
-
-    retryId = window.setTimeout(() => {
-      retryId = 0;
-
-      scheduleSeek();
-    }, 300);
+    return Math.min(maxTime, Math.round(desiredProgress * maxTime / FRAME_DURATION) * FRAME_DURATION);
   };
 
   const applySeek = () => {
@@ -103,11 +78,7 @@ export function createVideoScrubber(
 
     if (cancelled || !canSeek()) return;
 
-    if (video.seeking) {
-      scheduleRetry();
-
-      return;
-    }
+    if (video.seeking) return;
 
     const targetTime = getTargetTime();
 
@@ -119,8 +90,6 @@ export function createVideoScrubber(
     }
 
     video.currentTime = targetTime;
-
-    scheduleRetry();
   };
 
   const scheduleSeek = () => {
@@ -130,13 +99,11 @@ export function createVideoScrubber(
   };
 
   const handleReady = () => {
-    clearRetry();
 
     scheduleSeek();
   };
 
   const handleSeeked = () => {
-    clearRetry();
 
     if (!canSeek()) return;
 
@@ -146,10 +113,6 @@ export function createVideoScrubber(
     ) {
       scheduleSeek();
     }
-  };
-
-  const handleStalled = () => {
-    scheduleRetry();
   };
 
   const handleError = () => {
@@ -180,11 +143,6 @@ export function createVideoScrubber(
   video.addEventListener(
     "seeked",
     handleSeeked
-  );
-
-  video.addEventListener(
-    "stalled",
-    handleStalled
   );
 
   video.addEventListener(
@@ -221,8 +179,6 @@ export function createVideoScrubber(
       cancelled = true;
       observer?.disconnect();
 
-      clearRetry();
-
       if (rafId) {
         cancelAnimationFrame(rafId);
       }
@@ -248,11 +204,6 @@ export function createVideoScrubber(
       );
 
       video.removeEventListener(
-        "stalled",
-        handleStalled
-      );
-
-      video.removeEventListener(
         "error",
         handleError
       );
@@ -268,7 +219,7 @@ export function createVideoScrubber(
 }
 
 /** Scroll only changes the frame of the media that occupies this part of the page. */
-function connectSceneVideo(visual: HTMLElement, video: HTMLVideoElement) {
+function connectSceneVideo(visual: HTMLElement, video: HTMLVideoElement, start = "clamp(top 92%)") {
   const scrubber = createVideoScrubber(
     video,
     visual,
@@ -282,7 +233,7 @@ function connectSceneVideo(visual: HTMLElement, video: HTMLVideoElement) {
 
   ScrollTrigger.create({
     trigger: visual,
-    start: "clamp(top 92%)",
+    start,
     end: "clamp(bottom 12%)",
     onUpdate: render,
     onRefresh: render,
@@ -333,16 +284,29 @@ export function useVideoScrub(stageRef: RefObject<HTMLElement | null>) {
       const sticky = Boolean(conditions.sticky);
       const reveal = sticky ? gsap.timeline({ paused: true }) : null;
 
+      if (sticky) {
+        // The section itself leaves sticky normally. Hold its outgoing pixels
+        // in the same coordinates as the incoming plate until the edge exits.
+        gsap.to(".adc-hero-visual", {
+          y: () => window.innerHeight,
+          ease: "none",
+          scrollTrigger: { trigger: runway, start: "bottom bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+        });
+      }
+
       reveal
-        ?.to("#adc-hero-mask-path", { attr: { d: MASK_END }, duration: 0.67, ease: "power2.inOut" }, 0)
-        .to(".adc-hero-intro", { autoAlpha: 0, y: -16, duration: 0.3, ease: "power2.out" }, 0.05)
-        .to(".adc-hero-fullscreen-overlay", { autoAlpha: 1, duration: 0.38, ease: "power2.out" }, 0.19)
-        .to(".adc-hero-fullscreen-copy", { autoAlpha: 1, y: 0, duration: 0.31, ease: "power2.out" }, 0.39);
+        ?.to("#adc-hero-mask-path", { attr: { d: MASK_END }, duration: 0.78, ease: "power2.inOut" }, 0)
+        .to(".adc-hero-intro", { autoAlpha: 0, y: -16, duration: 0.34, ease: "power2.out" }, 0.06)
+        .to(".adc-hero-fullscreen-overlay", { autoAlpha: 1, duration: 0.43, ease: "power2.out" }, 0.22)
+        .to(".adc-hero-fullscreen-copy", { autoAlpha: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.44)
+        .to(".adc-hero-fullscreen-copy", { autoAlpha: 0, duration: 0.12, ease: "none" }, 0.88);
 
       const render = (trigger: ScrollTrigger) => {
+        // One scroll position drives the mask, titles and target video frame.
         reveal?.progress(trigger.progress);
+        const videoProgress = sticky ? clamp(trigger.progress / 0.88) : trigger.progress;
         if ((window.scrollY > 8 && trigger.isActive) || seed.hasAttribute("src")) {
-          scrubber.render(trigger.progress);
+          scrubber.render(videoProgress);
         }
       };
 
@@ -356,7 +320,20 @@ export function useVideoScrub(stageRef: RefObject<HTMLElement | null>) {
 
       const cleanups = [scrubber.destroy];
       for (const video of stage.querySelectorAll<HTMLVideoElement>(".adc-about-video, .adc-farm-video")) {
-        if (video.parentElement) cleanups.push(connectSceneVideo(video.parentElement, video));
+        const about = video.closest<HTMLElement>(".adc-about-visual");
+        const visual = about ?? video.parentElement;
+        if (!visual) continue;
+        cleanups.push(connectSceneVideo(visual, video, sticky && about ? "top 82%" : undefined));
+
+        if (sticky && about && video.parentElement) {
+          // About opens on the same seedling as the last Hero frame. Keep the
+          // incoming image in viewport coordinates while its section enters.
+          gsap.fromTo(video.parentElement, { y: () => -window.innerHeight }, {
+            y: 0,
+            ease: "none",
+            scrollTrigger: { trigger: about, start: "top bottom", end: "top top", scrub: true, invalidateOnRefresh: true },
+          });
+        }
       }
 
       requestRefresh();

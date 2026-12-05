@@ -42,6 +42,11 @@ html[dir="rtl"] .adc-entry-action svg {
   isolation: isolate;
 }
 
+.adc-about-frame {
+  position: absolute;
+  inset: 0;
+}
+
 .adc-scroll-media > video {
   position: absolute;
   inset: 0;
@@ -79,6 +84,10 @@ main :is(#about, #activities, #farm-management, #agricultural-drones, #agritech,
 }
 
 @media (min-width: 1024px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .adc-story-stage {
+    --adc-hero-handoff: 18svh;
+  }
+
   .adc-hero-runway {
     min-block-size: 174svh;
   }
@@ -86,6 +95,18 @@ main :is(#about, #activities, #farm-management, #agricultural-drones, #agritech,
   .adc-hero-runway > .adc-hero {
     position: sticky;
     inset-block-start: 0;
+  }
+
+  .adc-hero-runway + .adc-about {
+    /* The incoming edge covers the sticky Hero as its containing block ends. */
+    margin-block-start: calc(-1 * var(--adc-hero-handoff));
+    z-index: 1;
+    background: transparent;
+  }
+
+  .adc-hero-runway + .adc-about .adc-about-visual {
+    background: var(--adc-dark);
+    mask-image: linear-gradient(to bottom, transparent, black var(--adc-hero-handoff));
   }
 }
 
