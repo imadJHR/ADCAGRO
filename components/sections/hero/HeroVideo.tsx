@@ -12,7 +12,6 @@ interface HeroVideoProps {
 export default function HeroVideo({ src }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
-  const allowSrc = !reducedMotion;
   const posterVisible = useVideoPoster(videoRef, reducedMotion);
 
   return (
@@ -20,7 +19,7 @@ export default function HeroVideo({ src }: HeroVideoProps) {
       <video
         ref={videoRef}
         className="adc-hero-video"
-        data-src={allowSrc ? src : undefined}
+        data-src={src}
         muted
         playsInline
         preload="none"

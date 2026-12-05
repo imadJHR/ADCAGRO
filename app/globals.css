@@ -342,11 +342,16 @@ video {
   user-select: none;
 
   opacity: 1;
-  transition: opacity 220ms var(--adc-ease);
 }
 
 .adc-video-poster[data-hidden="true"] {
   opacity: 0;
+  transition: opacity 220ms var(--adc-ease);
+}
+
+video:not([src]) + .adc-video-poster {
+  opacity: 1;
+  transition: none;
 }
 
 .adc-hero-poster {
