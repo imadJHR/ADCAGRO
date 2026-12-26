@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { Locale } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 import "@/app/globals.css";
 import "@/app/rtl.css";
@@ -22,7 +23,10 @@ const geistMono = Geist_Mono({
 const baseMetadata: Metadata = {
   title: "ADC — Agricultural Development Company",
   description: "From Seed to World.",
-  metadataBase: new URL("https://www.adcagro.com"),
+  metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "3RtVtTldhqpUQFZO9MLfnGxFA-3tXcmYXfZRrBC9d3Q",
+  },
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/brand/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
