@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
+import { SITE_NAME_AR } from "@/lib/site";
 import { aboutContent } from "@/lib/content/about";
 import { corporatePath, type CorporateRoute } from "@/lib/content/corporate-routes";
 
@@ -30,15 +31,15 @@ export function corporateMetadata(locale: Locale, route: CorporateRoute, meta: {
       title: meta.title,
       description: meta.description,
       type: "website",
-      siteName: "ADC",
+      siteName: locale === "ar" ? SITE_NAME_AR : "ADC",
       locale: locale === "ar" ? "ar" : "en",
       url: path,
       images: [
         {
-          url: "/brand/social-logo.png",
-          width: 1200,
-          height: 630,
-          alt: "Agricultural Development Company logo",
+          url: "/brand/social-logo-holding.png",
+          width: 1731,
+          height: 909,
+          alt: locale === "ar" ? `شعار ${SITE_NAME_AR}` : "Agricultural Development Company logo",
         },
       ],
     },
@@ -46,7 +47,7 @@ export function corporateMetadata(locale: Locale, route: CorporateRoute, meta: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
-      images: ["/brand/social-logo.png"],
+      images: ["/brand/social-logo-holding.png"],
     },
   };
 }

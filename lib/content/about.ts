@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { SITE_NAME_AR } from "@/lib/site";
 
 /*
  * Corporate content — About page (phase C1).
@@ -118,14 +119,14 @@ export interface AboutContent {
 
 const ar: AboutContent = {
   meta: {
-    title: "من نحن | شركة التنمية الزراعية | ADC",
+    title: `من نحن | ${SITE_NAME_AR} | ADC`,
     description:
-      "شركة التنمية الزراعية: إدارة المزارع والإنتاج، والتقنيات الزراعية، والتصدير وسلاسل الإمداد.",
+      `${SITE_NAME_AR}: إدارة المزارع والإنتاج، والتقنيات الزراعية، والتصدير وسلاسل الإمداد.`,
   },
   skip: "الانتقال إلى المحتوى",
   hero: {
     chapter: "01 — من نحن",
-    kicker: "شركة التنمية الزراعية",
+    kicker: SITE_NAME_AR,
     titleLines: ["نعمل مع الطبيعة.", "ونستند إلى الخبرة."],
     standfirst:
       "من الإنبات إلى الإنتاج، نوظّف خبرتنا والتقنيات الحديثة لتطوير الزراعة وربطها بالأسواق العالمية.",

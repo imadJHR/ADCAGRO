@@ -3,7 +3,7 @@
 .adc-footer-top { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,2fr); align-items:start; gap:clamp(28px,6vw,100px); padding-bottom:clamp(32px,5vw,70px); }
 .adc-footer-brand-block { min-width:0; }
 .adc-footer-brand { display:inline-flex; }
-.adc-footer-brand img { width:clamp(100px,9vw,144px); height:auto; }
+.adc-footer-brand img { width:clamp(100px,9vw,144px); height:auto; filter:brightness(0) invert(1); }
 .adc-footer-brand-block > p { margin:20px 0 0; font-size:14px; line-height:1.5; color:var(--adc-ivory); opacity:.8; }
 .adc-footer-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .adc-footer-group { min-width:0; }

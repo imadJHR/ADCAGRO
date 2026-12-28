@@ -1,3 +1,5 @@
+import { SITE_NAME_AR } from "./site";
+
 export const restArabic: Record<string, string> = {
   "Dates": "التمور",
   "Date palms": "زراعة النخيل",
@@ -47,7 +49,7 @@ export const restArabic: Record<string, string> = {
   "A perspective beyond today": "نظرة إلى المستقبل",
   "Cultivating": "نحو زراعة",
   "tomorrow.": "أكثر استدامة",
-  "ADC / GROWTH IN BALANCE": "ADC / التنمية الزراعية",
+  "ADC / GROWTH IN BALANCE": `ADC / ${SITE_NAME_AR}`,
   "Illustrative cultivated agricultural landscape": "مشهد توضيحي لأراضٍ زراعية",
   "THE LAND": "الأرض",
   "THE NEXT GENERATION": "الجيل القادم",
@@ -89,7 +91,7 @@ export const restArabic: Record<string, string> = {
   "Your inquiry is ready. It has not been sent.": "تم إعداد رسالتك، ولم تُرسل بعد.",
   "Inquiry copied. It has not been sent.": "تم نسخ الرسالة، ولم تُرسل بعد.",
   "Please select and copy the prepared inquiry below.": "يرجى تحديد نص الرسالة أدناه ونسخه.",
-  "ADC inquiry — ": "استفسار إلى شركة التنمية الزراعية — ",
+  "ADC inquiry — ": `استفسار إلى ${SITE_NAME_AR} — `,
   "Name: ": "الاسم: ",
   "Email: ": "البريد الإلكتروني: ",
   "Company: ": "الشركة: ",
@@ -110,7 +112,7 @@ export const restArabic: Record<string, string> = {
   "Close menu": "إغلاق القائمة",
   "Open menu": "فتح القائمة",
   "ADC — Home": "ADC — الرئيسية",
-  "Agricultural Development Company": "شركة التنمية الزراعية",
+  "Agricultural Development Company": SITE_NAME_AR,
   "Language": "اللغة",
   "About ADC": "من نحن",
   "Our vision": "رؤيتنا",
@@ -118,9 +120,9 @@ export const restArabic: Record<string, string> = {
   "Our crops": "محاصيلنا",
   "Export & supply chain": "التصدير وسلاسل الإمداد",
   "Footer navigation": "روابط أسفل الصفحة",
-  "AGRICULTURAL DEVELOPMENT COMPANY": "شركة التنمية الزراعية",
+  "AGRICULTURAL DEVELOPMENT COMPANY": SITE_NAME_AR,
   "From seed": "من البذرة",
   "to world.": "إلى العالم.",
   "Back to top": "أعلى الصفحة",
-  "© ADC — Agricultural Development Company": "© ADC — شركة التنمية الزراعية"
+  "© ADC — Agricultural Development Company": `© ADC — ${SITE_NAME_AR}`
 };

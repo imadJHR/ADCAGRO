@@ -50,7 +50,7 @@ export default function CorporateFooter({ locale, route = "/about" }: { locale: 
           <div className="adc-footer-brand-block">
             <a href={home ? "#home" : homePath(locale)} className="adc-footer-brand" aria-label={tr(locale, "ADC — Home")}>
               <Image
-                src="/brand/logo-footer.png"
+                src="/brand/logo-footer-holding.png"
                 alt={tr(locale, "Agricultural Development Company")}
                 width={640}
                 height={468}

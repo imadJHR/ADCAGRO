@@ -93,7 +93,7 @@ export default function Header({ locale, route = "/" }: { locale: Locale; route?
         </button>
 
         <Link prefetch={false} href={nav.home.href} aria-label={tr(locale, "ADC — Home")} className="adc-header-logo" onClick={close}>
-          <Image src="/brand/logo-header.png" alt={tr(locale, "Agricultural Development Company")}
+          <Image src="/brand/logo-header-holding.png" alt={tr(locale, "Agricultural Development Company")}
             width={640} height={468} sizes="(min-width: 1200px) 93px, (max-width: 359px) 74px, 80px"
             loading="eager" className="adc-header-logo-image" />
         </Link>
